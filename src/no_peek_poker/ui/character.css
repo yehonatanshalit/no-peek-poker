@@ -1,0 +1,34 @@
+/* The character. Moves are transform only, and stop when the system asks for less motion. */
+.who-svg{display:block;width:100%;height:100%;overflow:visible}
+.who-svg g,.who-svg path{transform-box:view-box}
+.mover{transform-origin:210px 440px;animation:breathe 3.6s ease-in-out infinite}
+.eye{transition:transform .16s}.el{transform-origin:158px 212px}.er{transform-origin:262px 212px}
+.pupil{transition:transform .22s cubic-bezier(.3,1.5,.6,1)}.el .pupil{transform-origin:158px 212px}.er .pupil{transform-origin:262px 212px}
+.eyes{transform-origin:210px 212px;animation:blink 5.2s infinite}
+.brows path{transition:transform .18s}.bl{transform-origin:151px 142px}.br{transform-origin:269px 142px}
+.hand{transition:transform .26s cubic-bezier(.3,1.35,.6,1)}
+.hat{transform-origin:350px 160px;transition:transform .25s}.lk-respect .hat{transform:translate(8px,-46px) rotate(14deg)}
+.alt{transform-origin:210px 212px;animation:pop .2s}.mouth{transform-origin:210px 300px;animation:pop .2s}
+.spin{animation:spin 1s linear infinite;transform-box:fill-box!important;transform-origin:center}
+.tear{animation:tear 1.1s ease-in infinite}.t2{animation-delay:.45s}.pop{animation:pop .3s cubic-bezier(.3,1.8,.6,1);transform-origin:300px 100px}
+.puff{animation:puff .5s ease-in-out infinite alternate;transform-origin:210px 110px}.zzz{animation:rise 2.2s ease-in-out infinite}.rise{animation:rise 1.1s ease-in-out infinite}
+.drop{animation:drop .34s cubic-bezier(.3,1.4,.6,1)}.flip{animation:chip .7s ease-in-out infinite;transform-origin:352px 190px}
+.mv-bounce .mover{animation:bounce .42s ease-in-out infinite}.mv-giggle .mover{animation:giggle .16s ease-in-out infinite alternate}
+.mv-sway .mover{animation:sway 1.6s ease-in-out infinite alternate}.mv-tilt .mover{animation:tilt .3s forwards}.mv-lean .mover{animation:lean .5s forwards}
+.mv-jump .mover{animation:jump .5s cubic-bezier(.2,1.4,.5,1)}.mv-shake .mover{animation:shake .12s linear infinite}.mv-tremble .mover{animation:tremble .1s linear infinite alternate}
+.mv-droop .mover{animation:droop .5s forwards}.mv-sob .mover{animation:sob .5s ease-in-out infinite alternate}.mv-slam .mover{animation:slam .5s cubic-bezier(.2,1.5,.5,1)}
+.mv-shrug .mover{animation:shrug .8s}.mv-stretch .mover{animation:stretch 1.8s ease-in-out}.mv-snore .mover{animation:snore 2.6s ease-in-out infinite}
+.mv-dance .mover{animation:dance .8s ease-in-out infinite}.mv-bow .mover{animation:bow 1.4s ease-in-out}
+.hd-clap .hl{animation:clapl .22s ease-in-out infinite alternate}.hd-clap .hr{animation:clapr .22s ease-in-out infinite alternate}.hd-wave .hr{animation:wave .3s ease-in-out infinite alternate}
+@keyframes breathe{50%{transform:scale(1.012,.985)}}@keyframes blink{0%,95%,100%{transform:none}97.500%{transform:scaleY(.06)}}
+@keyframes pop{from{transform:scale(.4)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes tear{from{transform:translateY(-8px);opacity:1}to{transform:translateY(84px);opacity:.2}}
+@keyframes puff{to{transform:scale(1.14)}}@keyframes rise{0%{transform:translateY(24px);opacity:0}40%{opacity:1}100%{transform:translateY(-34px);opacity:0}}@keyframes drop{from{transform:translateY(-190px)}}
+@keyframes chip{0%,100%{transform:translateY(0) scaleY(1)}25%{transform:translateY(-76px) scaleY(.1)}50%{transform:translateY(-110px) scaleY(1)}75%{transform:translateY(-70px) scaleY(.1)}}
+@keyframes bounce{0%,100%{transform:scale(1.04,.95)}50%{transform:translateY(-22px) scale(.97,1.04)}}@keyframes giggle{from{transform:rotate(-1.500deg)}to{transform:rotate(1.500deg) translateY(-9px)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes tilt{to{transform:rotate(5deg)}}@keyframes lean{to{transform:translateX(-18px) rotate(-6deg)}}
+@keyframes jump{0%{transform:scale(1.06,.9)}45%{transform:translateY(-46px) scale(.95,1.08)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes tremble{to{transform:translateX(4px)}}
+@keyframes droop{to{transform:translateY(20px) scale(1.03,.95) rotate(-3deg)}}@keyframes sob{to{transform:translateY(12px) scale(1.02,.97)}}@keyframes slam{0%{transform:translateY(-60px)}50%{transform:translateY(16px) scale(1.08,.9)}}
+@keyframes shrug{40%,70%{transform:translateY(-16px) scale(.98,1.03)}}@keyframes stretch{50%{transform:translateY(-20px) scale(.96,1.06)}}@keyframes snore{50%{transform:translateY(14px) scale(1.04,.95)}}
+@keyframes dance{0%,100%{transform:rotate(-7deg) translateY(0)}25%,75%{transform:translateY(-20px)}50%{transform:rotate(7deg)}}@keyframes bow{40%,65%{transform:translateY(36px) scale(1.05,.9)}}
+@keyframes clapl{from{translate:-34px 0}}@keyframes clapr{from{translate:34px 0}}@keyframes wave{from{rotate:-16deg}to{rotate:16deg}}
+@media(prefers-reduced-motion:reduce){.who-svg *{animation:none!important;transition:none!important}}

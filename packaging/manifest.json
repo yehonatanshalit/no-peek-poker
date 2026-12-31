@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.4",
+  "name": "no-peek-poker",
+  "display_name": "No Peek Poker",
+  "version": "filled in by build_bundle.py",
+  "description": "Play heads-up poker against Claude, or learn the game from it. It never gets your cards.",
+  "long_description": "Say **\"Let's play poker\"** and a table opens in your browser. Claude bluffs, talks and makes faces, and it never gets your cards. When the match ends you can open every hand and get coaching.\n\nNever played? Say **\"Teach me poker\"** for six short lessons in your own language.\n\nPlay chips only. The table runs on your computer. The first start needs the internet and can take a minute.",
+  "author": { "name": "Yehonatan Shalit", "url": "https://github.com/yehonatanshalit" },
+  "homepage": "https://github.com/yehonatanshalit/no-peek-poker",
+  "repository": { "type": "git", "url": "https://github.com/yehonatanshalit/no-peek-poker" },
+  "support": "https://github.com/yehonatanshalit/no-peek-poker/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/no_peek_poker/__main__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--no-dev", "--frozen", "--directory", "${__dirname}", "no-peek-poker"]
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "python": ">=3.10" } },
+  "tools": [],
+  "keywords": ["poker", "texas holdem", "game", "learn poker"],
+  "license": "MIT"
+}

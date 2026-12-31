@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFC933">
+<title>No Peek Poker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 64C6 30 12 8 32 8s26 22 24 56z' fill='%235B6CFF' stroke='%2314213D' stroke-width='5'/%3E%3Crect x='14' y='22' width='17' height='24' rx='8' fill='%237C8AFF' stroke='%2314213D' stroke-width='4'/%3E%3Crect x='33' y='22' width='17' height='24' rx='8' fill='%237C8AFF' stroke='%2314213D' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/table.css"><link rel="stylesheet" href="/character.css"><link rel="stylesheet" href="/learn.css">
+</head>
+<body class="waiting">
+<main id="stage">
+  <div id="rays"></div>
+  <div id="guy"></div>
+  <div id="felt"></div>
+  <div id="slam" aria-hidden="true"></div>
+  <div id="bubble" dir="auto" hidden></div>
+
+  <section class="tag" id="t1" aria-label="Your AI"><div class="who">Your AI <em class="dealer" id="d1" hidden title="Dealer button">D</em></div><b class="stack" id="s1">0</b><div class="last" id="l1"></div></section>
+  <section class="tag" id="t0" aria-label="You"><div id="me"></div><div class="who">You <em class="dealer" id="d0" hidden title="Dealer button">D</em></div><b class="stack" id="s0">0</b><div class="last" id="l0"></div></section>
+  <div id="mybubble" dir="auto" hidden></div>
+
+  <nav id="top" aria-label="Table options">
+    <div id="info"></div>
+    <button id="learnb" class="ic" aria-label="Help: what beats what, and lessons">?</button>
+    <button id="soundb" class="ic" aria-label="Sound"></button>
+    <button id="bookb" class="ic" aria-label="Notebook: timing, hands and settings"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6"/></svg></button>
+  </nav>
+
+  <div class="cards" id="his"></div>
+  <div class="bet" id="b1"></div>
+  <div id="pot"><span class="pile"></span><b></b></div>
+  <div class="cards" id="board"></div>
+  <div id="odds" hidden><i></i><span class="o0"></span><span class="o1"></span></div>
+  <div id="status" role="status">Waiting for your AI to start a match</div>
+  <div class="bet" id="b0"></div>
+  <div class="cards" id="mine"></div>
+  <div id="made" hidden></div>
+
+  <div id="sizes" hidden><div id="presets"></div><input type="range" id="slide" aria-label="Raise size"><input type="text" inputmode="numeric" id="size" aria-label="Raise to" autocomplete="off"></div>
+  <div class="row" id="acts" hidden><button id="fold">Fold</button><button id="call">Check</button><button id="raise" class="hot">Raise</button></div>
+  <section id="lesson" hidden aria-live="polite"><header><b id="lwhere"></b><span id="ltitle" dir="auto"></span><button id="lplay" type="button" dir="auto"></button></header><p id="ltext" dir="auto"></p><p id="lwhy" dir="auto" hidden></p></section>
+  <div class="row" id="picks" hidden></div>
+  <div class="row" id="next" hidden><button id="show">Show my cards</button><button class="hot" id="deal">Deal next hand</button></div>
+
+  <form id="talk"><button type="button" id="emoteb" aria-label="Gestures" aria-expanded="false"></button><input type="text" id="msg" maxlength="280" dir="auto" placeholder="Table talk" aria-label="Table talk, your AI will read this" autocomplete="off"><button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></form>
+  <div id="emotes" hidden></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+</main>
+
+<section id="final" class="sheet" hidden aria-labelledby="ftitle"><h1 id="ftitle"></h1><p id="ftext"></p><div class="row"><button id="open">Open all cards and coach me</button><button class="hot" id="again">Rematch</button></div></section>
+
+<section id="lend" class="sheet" hidden aria-labelledby="ledone"><h1 id="ledone" dir="auto"></h1><ol id="ltrack"></ol><div class="row"><button id="lreal" dir="auto"></button><button class="hot" id="lagain" dir="auto"></button></div></section>
+
+<dialog id="learn"><header><h2>What beats what</h2><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div class="body">
+  <section><p class="small">Strongest first. Your hand is the best five cards out of your two and the shared five.</p><ol id="ranks"></ol></section>
+  <section><h3>New to poker?</h3><p class="small">Six short lessons on practice hands with all cards open. A running match waits for you.</p><div id="school"></div></section>
+</div></dialog>
+
+<dialog id="notebook"><header><h2>Notebook</h2><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div class="body">
+  <section><h3>This hand</h3><ul id="log"></ul></section>
+  <section><h3>Average thinking time</h3><table><thead><tr><th>Move</th><th>You</th><th>Your AI</th></tr></thead><tbody id="reads"></tbody></table><p class="small">Your AI has exactly the same table. It knows nothing else about how you play.</p></section>
+  <section><h3>Cards you have both seen</h3><div id="seen"></div></section>
+  <section><h3>Table</h3><label class="opt"><input type="checkbox" id="helper">Tell me what I have during the hand</label><label class="opt"><input type="checkbox" id="autodeal">Deal the next hand by itself</label><label class="opt"><input type="checkbox" id="inbb">Show chips in big blinds</label><label class="opt"><input type="checkbox" id="quick">Fast animations</label><a class="btn" id="save" href="/hands.txt" download>Save my hands as text</a></section>
+  <section class="keys"><h3>Keys</h3><p><kbd>F</kbd> fold <kbd>C</kbd> check or call <kbd>R</kbd> raise <kbd>1</kbd> to <kbd>5</kbd> sizes <kbd>↑</kbd><kbd>↓</kbd> change size <kbd>Space</kbd> next hand <kbd>S</kbd> show cards <kbd>T</kbd> talk <kbd>E</kbd> gestures <kbd>N</kbd> notebook <kbd>M</kbd> sound</p></section>
+</div></dialog>
+
+<dialog id="review"><header><h2>All cards open</h2><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div class="body"><section id="coach"></section><section id="hands"></section></div></dialog>
+<script src="/character.js"></script><script src="/sound.js"></script><script src="/table.js"></script><script src="/learn.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "no-peek-poker"
+version = "0.1.0"
+description = "MCP server: play heads-up poker against your AI. It never gets sent your cards."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Yehonatan Shalit" }]
+keywords = ["mcp", "model-context-protocol", "poker", "texas-holdem", "ai", "game"]
+dependencies = ["mcp>=1.10,<2"]
+
+[project.scripts]
+no-peek-poker = "no_peek_poker.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/yehonatanshalit/no-peek-poker"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/no_peek_poker"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
