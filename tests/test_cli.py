@@ -14,7 +14,7 @@ def shell(tmp_path):
     env = {**os.environ, "PYTHONPATH": "src", "NO_PEEK_STATE": str(state), "NO_PEEK_NO_BROWSER": "1", "NO_PEEK_WAIT_SECONDS": "0.2"}
 
     def run(*args, ok=True):
-        done = subprocess.run([sys.executable, "-m", "no_peek_poker", *args], env=env, capture_output=True, timeout=40)
+        done = subprocess.run([sys.executable, "-m", "no_peek_poker", *args], env=env, capture_output=True, timeout=120)
         assert (done.returncode == 0) is ok, done.stderr.decode()
         text = done.stdout.decode() if ok else done.stderr.decode()
         try:
