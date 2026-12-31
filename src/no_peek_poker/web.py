@@ -4,6 +4,7 @@ from __future__ import annotations
 import hmac
 import json
 import secrets
+import socketserver
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
@@ -34,6 +35,16 @@ PAGES = {
 }
 
 
+class LocalServer(ThreadingHTTPServer):
+    """Without the reverse DNS lookup of the standard server, which can hang for many seconds on a Mac."""
+
+    daemon_threads = True
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 class TableServer:
     """Listens on 127.0.0.1 only. A one-time link is exchanged for a cookie, so an old link is worthless."""
 
@@ -42,8 +53,7 @@ class TableServer:
         self._cookie = secrets.token_urlsafe(32)
         self._links: set[str] = set()
         self._lock = threading.Lock()
-        self._http = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
-        self._http.daemon_threads = True
+        self._http = LocalServer(("127.0.0.1", 0), self._handler())
         self.port = self._http.server_address[1]
         threading.Thread(target=self._http.serve_forever, daemon=True).start()
 

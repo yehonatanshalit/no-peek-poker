@@ -18,9 +18,10 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
+START_SECONDS = 90  # the first start on a slow computer
 IDLE_SECONDS = 3 * 3600  # a forgotten table closes itself
 GUIDE = """\
 You play from the shell. The human plays in the browser window that opened. Commands:
@@ -55,6 +56,7 @@ def serve() -> None:
     import anyio
 
     from .server import mcp, table
+    from .web import LocalServer
 
     key, used = secrets.token_urlsafe(32), [time.monotonic()]
 
@@ -86,8 +88,7 @@ def serve() -> None:
             self.end_headers()
             self.wfile.write(data)
 
-    http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    http.daemon_threads = True
+    http = LocalServer(("127.0.0.1", 0), Handler)
 
     def close_when_forgotten() -> None:
         while time.monotonic() - max(used[0], table.page_seen()) < IDLE_SECONDS:
@@ -109,17 +110,16 @@ def serve() -> None:
             pass
 
 
-def _launch() -> None:
+def _launch() -> subprocess.Popen:
     command = [sys.executable, "-m", "no_peek_poker", "_table"]
     quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "close_fds": True}
     if os.name != "nt":
-        subprocess.Popen(command, start_new_session=True, **quiet)
-        return
+        return subprocess.Popen(command, start_new_session=True, **quiet)
     flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
     try:  # outlive the shell of an AI that ends every command together with its children
-        subprocess.Popen(command, creationflags=flags | subprocess.CREATE_BREAKAWAY_FROM_JOB, **quiet)
+        return subprocess.Popen(command, creationflags=flags | subprocess.CREATE_BREAKAWAY_FROM_JOB, **quiet)
     except OSError:
-        subprocess.Popen(command, creationflags=flags, **quiet)
+        return subprocess.Popen(command, creationflags=flags, **quiet)
 
 
 # ---- the commands -----------------------------------------------------------------
@@ -151,13 +151,15 @@ def _open(tool: str, args: dict):
     try:
         return _call(tool, args)
     except NoTable:
-        _launch()
-    for _ in range(150):
+        table = _launch()
+    end = time.monotonic() + START_SECONDS
+    while time.monotonic() < end:
         time.sleep(0.1)
         try:
             return _call(tool, args)
         except NoTable:
-            pass
+            if table.poll() is not None:
+                break
     sys.exit("error: The table did not start. Try the MCP installation from the README.")
 
 
