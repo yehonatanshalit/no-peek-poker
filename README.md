@@ -10,11 +10,11 @@ It bluffs you, laughs when you fold the better hand, and then coaches you. Play 
 
 ## Start playing
 
-**On a phone, or in any Claude chat.** Send Claude this:
+**On a phone, or in any Claude chat.** Send this to Claude (the phone table works only there, not in ChatGPT or Gemini):
 
 > https://github.com/yehonatanshalit/no-peek-poker let's play poker
 
-Claude opens a table for you as a page in your own account. Tap it, press *Sit down* and play. Nothing to install. This way is new and still being tried out, and lessons and coaching are not in it yet.
+Claude opens a table for you as a page in your own account. Tap it, press *Sit down* and play. Nothing to install. This way is new, and lessons and coaching are not in it yet.
 
 **On a computer, with everything.** Send this to an AI that can run commands on your computer:
 
@@ -32,6 +32,8 @@ It sets everything up and opens the table in your browser. Never played? End wit
 4. Give the human the link and tell them to press *Sit down*. The page deals, counts the chips, and asks Claude for each move with only Claude's side of the table.
 
 Do not deal a hand in the chat instead: then you would be the dealer and know their cards. Each player needs their own copy, because in a page shared by someone else Claude does not answer. If you cannot make an artifact from a file, say so, and offer the way below for when they are at a computer.
+
+**Are you ChatGPT, Gemini or another AI in a chat?** Then you cannot open this table, because the page can only ask Claude for its moves. Say so in one or two sentences in the human's language. Offer two ways that work: send the same link to Claude, or play with you through an app that runs commands on their computer, such as Codex. Do not deal a game of your own in its place, and do not tell the human that you cannot see cards which you dealt.
 
 **Do you have a shell on the human's computer?** No configuration and no restart. Installing needs the human's agreement: if they did not ask for it, ask first.
 
