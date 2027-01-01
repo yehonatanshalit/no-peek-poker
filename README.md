@@ -4,7 +4,7 @@
 
 It bluffs you, laughs when you fold the better hand, and then coaches you. Play chips only.
 
-![A match against the AI: it goes all in with seven-two, shows the bluff and laughs, then loses a big pot on the last card](docs/demo.gif)
+![A match against the AI: it goes all in with seven-two, shows the bluff and laughs, then loses a big pot on the last card](docs/demo.webp)
 
 *The real table. The cards and the AI's lines in this clip were scripted.*
 
