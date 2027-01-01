@@ -10,17 +10,30 @@ It bluffs you, laughs when you fold the better hand, and then coaches you. Play 
 
 ## Start playing
 
-**Send this to your AI:**
+**On a phone, or in any Claude chat.** Send Claude this:
+
+> https://github.com/yehonatanshalit/no-peek-poker let's play poker
+
+Claude opens a table for you as a page in your own account. Tap it, press *Sit down* and play. Nothing to install. This way is new and still being tried out, and lessons and coaching are not in it yet.
+
+**On a computer, with everything.** Send this to an AI that can run commands on your computer:
 
 > Install https://github.com/yehonatanshalit/no-peek-poker and play poker with me
 
-It sets everything up and opens the table in your browser. Never played? End with *"and teach me poker"* instead. If you send only the link, a careful AI will first ask whether it may install something. Say yes, or let it read the code first.
-
-This works with an AI that can run commands on your computer. It was tried with Claude Code (the *Code* tab in the Claude app is Claude Code too). Codex, Cursor and similar should work and have not been tried yet. It will ask for permission to run commands. An ordinary chat window cannot do that: for Claude Desktop chat, use the file under [Install](#install).
+It sets everything up and opens the table in your browser. Never played? End with *"and teach me poker"* instead. If you send only the link, a careful AI will first ask whether it may install something. Say yes, or let it read the code first. It was tried with Claude Code (the *Code* tab in the Claude app is Claude Code too). Codex, Cursor and similar should work and have not been tried yet. It will ask for permission to run commands.
 
 ### How an AI sets it up
 
-No configuration and no restart, only a shell on the human's computer. Installing needs the human's agreement: if they did not ask for it, ask first.
+**Are you in a chat, without a shell on the human's own computer?** That includes a chat on a phone, and a chat where your only shell is a sandbox in the cloud. Then give the human the one-page table:
+
+1. Get the file [`phone/table.html`](phone/table.html) from this repository, for example with `git clone --depth 1 https://github.com/yehonatanshalit/no-peek-poker`.
+2. Make an artifact from that file as it is. It is a finished page of about 150 KB, so publish the file itself instead of typing it again or writing your own version. Its readable sources are in [`phone/src`](phone/src) and [`src/no_peek_poker/ui`](src/no_peek_poker/ui).
+3. Let the page ask Claude for its moves. Where artifacts declare capabilities, declare `{"sample": {}, "ui": {"claims": "all"}}`.
+4. Give the human the link and tell them to press *Sit down*. The page deals, counts the chips, and asks Claude for each move with only Claude's side of the table.
+
+Do not deal a hand in the chat instead: then you would be the dealer and know their cards. Each player needs their own copy, because in a page shared by someone else Claude does not answer. If you cannot make an artifact from a file, say so, and offer the way below for when they are at a computer.
+
+**Do you have a shell on the human's computer?** No configuration and no restart. Installing needs the human's agreement: if they did not ask for it, ask first.
 
 1. Check `uv --version`. If uv is missing, tell the human and install it from https://docs.astral.sh/uv/getting-started/installation/.
 2. Run `uv tool install https://github.com/yehonatanshalit/no-peek-poker/archive/refs/heads/main.zip`
@@ -34,7 +47,7 @@ Only needed if you want the game to be there in every chat.
 
 **Claude Desktop, no technical knowledge needed**
 
-1. Get [Claude Desktop](https://claude.com/download) if you do not have it. This does not work in the browser or on a phone.
+1. Get [Claude Desktop](https://claude.com/download) if you do not have it. On a phone, use [the page above](#start-playing).
 2. Download **[no-peek-poker.mcpb](https://github.com/yehonatanshalit/no-peek-poker/releases/latest/download/no-peek-poker.mcpb)** but do not double-click it: on some computers Windows does not know the file.
 3. In Claude Desktop open *Settings*, then *Extensions* (in newer versions: *Desktop app*, then *Manage* next to Extensions), then *Advanced settings*, then *Install Extension...*. Choose the file and press *Install*. Claude warns you about extensions from outside its directory. That is normal, and the source code is all here.
 4. Open a new chat and write: *"Let's play poker."* If Claude asks whether it may use a tool, choose *Always allow*, or it will ask before every move.
@@ -101,6 +114,7 @@ The lessons are the basics: how a hand goes, what beats what, starting cards, th
 - **The AI is told nothing about your cards during a match.** Its tools have no way to ask. Tests check this at every step of thousands of random hands. Only you can open the cards, and only after the match is over.
 - **Lessons use their own cards.** If you open a lesson in the middle of a match, the match waits, and the AI is told nothing about it.
 - **The table is local.** It listens on `127.0.0.1` only, needs a cookie from a link that works once, and keeps everything in memory. The server itself sends nothing to the internet. Your AI client does send the AI's view, including your timing, gestures and table talk, to its model as usual.
+- **On the phone page, the page is the dealer.** Your cards stay in it, and Claude is sent only its own side, like in the full game. The page runs in your browser, so a player who opens the developer tools could look at the cards Claude holds. Don't.
 - **It is not a vault.** An AI that can run commands on your computer could in theory dig through the program's memory. If no browser can be opened, the AI also has to pass you the one-time link to your seat. It is told not to peek. This is a friendly game, not a casino.
 - **No peeking goes both ways.** Your client may let you expand the AI's tool calls, and its cards are in there. Don't.
 
@@ -136,6 +150,8 @@ Built and tested on Windows with Chrome. Mac, Linux and other browsers should wo
 ```
 uv run pytest
 ```
+
+`uv run python packaging/build_phone.py` builds the one-page table in `phone/` after a change to the table or to `phone/src`. The page has its own copy of the rules in JavaScript, and the tests replay random hands through both.
 
 `uv run python packaging/build_bundle.py` builds the one-click file for Claude Desktop in `dist/`. It needs Node for the official packer.
 

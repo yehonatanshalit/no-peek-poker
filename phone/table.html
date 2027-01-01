@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFC933">
+<title>No Peek Poker</title>
+<meta name="claude:search" content="Heads-up no-limit Texas hold'em against Claude for play chips, on a cartoon poker table made for phones. The player taps fold, call or raise, talks at the table and gestures, and Claude answers as a blue character who covers his eyes and never sees the player's cards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 64C6 30 12 8 32 8s26 22 24 56z' fill='%235B6CFF' stroke='%2314213D' stroke-width='5'/%3E%3Crect x='14' y='22' width='17' height='24' rx='8' fill='%237C8AFF' stroke='%2314213D' stroke-width='4'/%3E%3Crect x='33' y='22' width='17' height='24' rx='8' fill='%237C8AFF' stroke='%2314213D' stroke-width='4'/%3E%3C/svg%3E">
+<style>@font-face{font-family:"Baloo 2";src:url(data:font/woff2;base64,d09GMgABAAAAAE/cABQAAAAAphQAAE9uAAGzMwAAAAAAAAAAAAAAAAAAAAAAAAAAGoFMG/h2HIEuP0hWQVKCSAZgP1NUQVRmJyIAgTQvVhEICuZUz0Mw0wIBNgIkA4QsC4IYAAQgBYVKByAMBxsNmAXs2CNuByDqs7S7wbZh73aoFBs+MDsQw8YBhM3XkP1/S+BEhrTTQOe875CTaNCelE1xmYlS5ymuo6OksUyzyX5grNc/pTEtU0DbUSzHn2ILIXvrCB4mLJylt/Vd/voKhYVwtzlrm6E1bbjC6KW6UBYBbhM/IiHHF33o3ez/TDKThCEkgQwloTQNVIDW6S61e7vOCjWjK1q9VbvPxL9cleFpm/+mCNJ3HGkkQ0BQlFJA6u5A+u4AI2rOyGXU796v3q/tV63+9nv4d7PvTxIgStxICCEE9ZbqmntnVuxPn+rcfSZrYuO91zvS6bQFnv9Yq/e8N7MEvdy9u79++R8iR+TCCkEDj47RKR8JWD4so8gD2msPddnXdNTRRBO4I+q060/dcJy3ImO4h35T/y6ZHpuTsmQqdpKWvtGUt/FEBH6TX2wm8ZoIApkqO4eQKpAHqIqQLZimub6vqbZ5zDj2vgxelqy93eLGFDp5UKEkQwXH0xd4IE2H5ZwYOUpd5pa/zWdXX5Wb1ZzFNw7gy+FUCCLO3UXJRY6h6F5uzu6sBu3qLkw/Z9/b9iPCoSThTsgT6mbVoZComJa4QGmoYXgBKqQNCABWHf7/319mqW5t4TfVM6nkqGWsNmCQlDs0RM6Sqner9CWd/1wGkr5qqW2W1FwmkNr0DZQBzYRAQcI1iBFBTisfB+E4CYaydJIwnb/8mbb/mXHDa9DMU3DlQJ1xVaapBIZv3fz4302UfCm0B8qsee87yuzRjBQA6u5CXIafZFrzN8sBpC6d3bkKdSm6lqAoq/zf1JJq1im90X0BxO+CWwE4gNnzJX1bo5G615a3tHLXNRrtO1l2WivwKkwDrFQYhhqDYUdDeQCK2cjFJle03w+TZ5TDGCHypZrbf8aYvQ6XYq/wEBGRIBKC2N6fS/f84pP2e3lX9+rHGKOqKioiIiKq5hhTC2nsXqnZVE492cKpxPc3mJBTyR6Vb1hKCvh47g8AQhYBJAAA8DASYsMOiYFxXtYzCqkfFyAouRYogIYFSBQRxWVrLOV+JlebM0yR5fXWtEUAerCKiDeUwGmnoQVA4Fu/jcJkOpuv2thho6m3XM7qdkCmTFHPU2+Upaalb2Ris+cFQABcrRzp9juDMWC88uTIADBQAM5w3V5+dmgAaLDYDxXYkEwnJBASwNmMqP5/aPLbKB+HAW6UQKARvFWeGqo1we1lQUpxapawjUTNDs3vLB1c+n7525XwasPawHrfJvJv3IofP4pTW8e2MrePbDfuiJXeGcQ7u7uRu892v7/bPkjCkYN4EP1ZQRbeL/xyVy5/lvBFolt7Hib5ExVbG6ovkV4+8lfOe+2vHiXWc/vuPfqs1KJRNcbGUzKfZSRhNc4Y3z64PFR3fn74g+YL0v5BCOunhy8eke2x/YKeJCnfiA6KcWHbcSMVqAST/9YYQBXABCVoPBlxjVrUaXO/rNNO63TWeV0K+vUadN1Zd901ataaMZScBgAtsM/hZalQCABTqVY65u+minDO44kYAE5ScVIq94s3xgPQGwBARVSdTULw81yCcW6MKC0GeS78fxZMWOK4ZBQ7e8MJClfS5cNUWNOOGV3NlBrS548X0X5uD8E5uyKa9e8cR5rW3aS+NjqJs5/pgSIZgGjfbV0KgRtR2qoTjoitiHOhw5xiKkoHV2fPVFumTFBjc7VUqC1SjsJJQp1t1VUXumnqYZ1VoPOBCxS4pEEhDUHDESMaZcY0JaoZ0lxK82CBRZZYYXUrJJxO2+EBL2BLA6GoyOgK/MwesdTTK1y2eLnNbMJKN6FUxEqJyVVdiitcablyzGmvBXfgaHnXVlGkI48FwMMgy5qcxQjNTIt1fnohC32IIPZweNO1STv6GF7cDcAyZR4HHgJhXuodBh6CIAiHg3BQ5HI8YYYMi1fFR4LHQxAERXw1n4qN9wSjA/KXwjS1EQAaqeOmZ7qQg+6xQaNOFqkn0FucnrAMdVBgmNEwRUvTk2Ta8F18umEho0XHEiusnvcA2V5ypOMuHhsj4wAN8FWL230DO+ls4BC5h9ExyvYmBz2xhgvFgyo7UAJKFun+QamvWqej815HRn/c4EBHpMfhsVlq7NjEOUqGQ+yTdwzGlFXwk4SD7zhR5pWGiky4T0Lx3DN9bDbSVppLKFVWiSDPqZrVaby6qDxNnyAKgkQwzKhmRcu5lLmgIAiCRMcue837+Bjp4M6DTVPMkeZomgPSi8eR0wOgnh/dhRBJZmi2sP1twjuPEzl9B5cW4mioxJVAmUQVTkE906djibKZPFuBMpNyXZBoZ6xgkB7JAJbCspuR1ONPR/f08WBGdLgeLuaTvSTWeWXIxtvFQxVPXpFSzVQbyNBGLnUeAyY663TecYEClxhmdPgu82hcO2sOzLPAIkussMoueyMbyQJFQTHGTx+2e/RYzi4WgsEQ6saRu1Mbu5T11wh/eYBNO/xC0I94JYr3fXlxbD8mhgJcNADxjpW7XYg9bbjqPSGSxS2ob2YbSEhIyEiS3BWAbea1fKM7msEMICEhIUXQ8TLNgLQAdEQZaURRhPnHdpYdlPdIyA7NZw7NxeQghUAPzU8M+PPMQfmKch9SiCPaqGJl2JC6BWqk+y/Pxvh6caIwy7s6sLofST5Uh5UjHS/QYV/cnEj4KA0ga69dKBopw6VWaXcX58R+JTaxYFRnZX1c4UlWq8J8fb+IzIElBPOgmCjBcjcAh6skw7cSZ9dVRUjPqByCL6Mkge8mFRdh9gwz6bae3Igd9Xt15kOQAa1ogdc0LrQ47n1qj8SZo1tjaDq4Um8GrxzpmMTmx8kcFANDC6gkz9tUgnexMGe2v254M0+WZ53vSXq5z6Is/5PmYoDD6cq+ikiHpFNzRR5di6BGPnSH3HTjkmY9rE6W/+lFc6YtutSEDSeE7tjFzBRDQDYM5/6vxhm9eb1UVeeHwWCwgsl9Zk8Mg8FgBcOUed605/n8I4HMAtRYPzN8CqlB+FAxDJJhv1J3RFw1hvA2RyJRula/7NRoZ95cI0+lzO6VKDgXTwrlCcCMkIVu5Il4z82Lf5Cv3OgHx8SUkCwA4MURwFsxgShKAAAQSKu7w79e2iiexJDXk+NbazaEFpJO3L3dybCAqt0yUi9sBknYn1vzLGr1tpfe3lITb1a8yL/b3xn/bGOnrCaPkZaxTcTpQe5XA146oe8DIVWwq3UKJSYGGWKYEUYZS5PbHLHQsLz38agZ5VRSKBRKBK31ab9wmFTbDBZzOEID+LlIauER2LwF3Sw+qKNBWwovamdEFUvXOi7rQ4K53VU1IR+gABOOiSs04G4nroqBaKsW7O0Hpdgqxli38qRGpjISYg1BQ90u6suGsUwEM1bXqqFq+wpv8jECGpF1vyuSzoxDAJpWI+w/rb9kq3PwYV3tt8Ck9FSd7F1d0jPLgDAFmGy8Zl56Tu/NO3SefMnv6vqQ7pH6T3XWjYY8mUDRHmlVukoUUruMZGYcXnNXRCmiG9ONmFkHe8sZi7y+5O+U3/+/npafj/JoiU45Tihh1RTUwIyoXdDTrHuXAGezpzpPuRcKutShKw+paCYwHJ81UhllTOMdulrK2WQXBCAmLSaW9MAdK6xqN2kvhQMeRzom5Q6gZgF4VvnAMC4DvISQ3Lu1NLOznpDjaK0RZypr1+6kS9+gzSJ743vWLsGAG5Kg2DyLVIM6zAWYayVKCGu1ALBScV6By1fAR1lwWQmP2fq1vDPikbR5rN4vtwFRuHKN3TRy/YIIbxdNc/CRW0ufi6TGc9jap+sMhvJ7vKUBEpmy+2kysXbVRBqUbFysDHEMcS9OBoKJMUwxeR07DO7Lp+LHhNokADKyPcihpAjFiWjSwNbmXk8/S8G29PUX6BWN+i6bZ7PSooPItFZ4odCGvKzVCRqC4kMbUKxtQGLbH8WzQymDmw6zC2hutOaLFoBFLYEeAK1UrSatdS/u9rm4GeLimjvtcQTqzB4YqFPKJBnAu/ROSs4zJjlw6FNCuvxafpZBYIBWswaxet0rZtcq122UWVXOUKIkz7IrekA/BifWYkYcgxGLGBamtxKHLo9rvbghTW+LvFDoggaBIQ3fMaLRytiCS5/C8mgGNJu10KTFwhIrrHZdml3bixzBa9yJaAPNkopsRzk7O/Uolquwb9tfrIArdM8BE1rXV5ZYQztIwwTNeCZErvWdvtk3Il9UOxlnSx9sP+4ao6crjCTC10k2hrw0wvjbFRUi+di40x4CAI71M7nKhKh+kAmHHT3YIicJ3PiTD5C5m2hwQZ5wq/DTVuBfjjCnqjgf1e2l+15SBiN4ho1UGl3jqWfp5GkWXuVbJhl5sBQ6bkNj4lbEdbseQV5qL3kpv65bXElRETR40RBouElk0mglqvG+xQm5ob9qTh3kh5Cn6C3VWeqDc0hY9Ffl+TKIiNRZonVxnet2faJw3a7H0Zo9TZuZLbbTzqkPgCCg3r503ytH7uO5yZFSbSFuVQsBbTiEzy6xwGNa7uAwIff9sWSJFNYtS10zsE8DsKY8TCq0Gj2whPW/0ccmESBfGvD5dByfvR5V1m+9+qC+Pt0opUbVFkFZ9c1xWlTo67aUSvpNwcjpgs3wXqiuyqGzSs29I7EXIqnibN3ns1Ln+FVVDnfTAjh1Oy5JP6yqhikpwPq2+w7qcO/YtLuKWfLdRqqy6kb93lMpT/YFsrgjkMmF7ZCzUiM/DB7aSwb0wT2irnzpBQ8E1IvEzmT525tuZC08q7vQQz8D552kAY50vEYz4C4g+PoIPYRWDTYQOymOSsJfkMGqJRGzwNeLqiZ9nKbqSd+ev8GF+4wFMDRwvkPvzcorTgmEGyy8+18JUrmbVerFLn7C2LgDgNAAoEeRL4yhicic4kNHCQR6rL5QNJHr4KVFAR82wGLrIjCsJhNX4qHtBr4pPoamD6BOmRDjyAdbd1+h52GqCaA3E1qTCRfMXcItomvNbog70BNaMfXnYIiKvQ4Mwuiumy/SY7xPKZvwOayI7fidJCtaIHOe8JwfzeXl9emz5BXfv8rPqxzBbdi2a8++A4eOHHuc4b164Ej1lTQRaZ+FCMiqkM30vTnlHems1/hmdBRPRlPgzbqQrOhGHpODKn2vzQ90pD2Fn2+zvYBvTSdCF9mzfnXNXMs8InNt1uNkrh3nmkswl4fpiy5lFOcgpKhrjehJaJu53kg1E8ToiWfRBhW8ULBLMeYQREWNYdBcheahBbDIklbA6s8tHbPgPMTePflfgxoAII2v+D/n7ZcT3cvFN7KICEL5RHnm5HxeizcCULYl4frQ7fpZeZ7/+BKATdF9zERAuZES8yPlrzHf8EXbaka2ByfmmrsaAIBIrrTf7xSa5A/0yRMeKVbyn+wn0NbNSFddaqrvyR9tzf044/Ah5lDGRqwpNNGuSQcofygtvurlohDoyjY50FPzpI4HItTi8uJXMcWW8V38QTX7PqOt0Ilevb+lac1+zmPgP/JTNGe8RBs/oAB7SuTVtqDh1gbIuFFgXJQeadnLEbRG4Ag64pvKWG2cBNrt4yjaRyrfRsMB+FAyHSVKgHKezMfAZFblDbzIxmG7PD9z9SQFjPNe/QCqH6Zcrrjqv8PIyVJlkqwRR/p88zNoLW2/S0UDQbb5BulHyvE+s+DYaHNE2jkctybAsYpga6jpeOWhVMqkBn/Yq7FSL2AayKT4gDiPSOYCtRKWbY1Cg1jKtS4Gs9KM8K0b26ou80A537cUQpe3sYVgAIQLoYyZnM66eu7VCBFvFpM/0AM6OpnP+e5afdHpvTGj+Qa2NuXxw5UtRsJdTxm83QoAUuqQngLDMr5CaI5ByU6g4yva5GnXtbFRs+of9IjcV/YCMLDyJI4tMxEfWts7UccPoL0qY7mdJUo09RUh/cfdW2aAr0KzSS8idl8IPed2M3zfiASnWUKFcXH9rbSgXCcmDrSTfmZzVXqzhmzPrRqHSUM+cHBVrYq8/cniOY6d81V46zXCiMxLTlC2pz8db4L2Xgw6edLEnvWgdiG6MEOSgEPD9Q/7uPGaiXLwPckZgied8rjUiWSZrXOxt1ZDi0BGbIz2fTUAmFwbYThco64RdFohbuVw34vh6El0PMGEsbuJsuWjnyDe9LqCkYkyhtUBD3Ca+PEkZdLRroAl2SIyGvaHAnyoYkbRZhijpCDcdGovjUUrPoJ8iBTKKWHMI+UUXFseeFtayjKWHiEw67rl11ORH9M8cbJvMS9JjAd0/ynbRr4Hgie1kE61NEcmWz7fVwY+WI0IkjBRQb/Rx9jKDp9yPenUXBqvhYiLEKmTSEYX8wEAz/SbaonGDXVvAanYjb1p18dKuGhzgrZZjncYnY7NqEVRpp3y+EjcVt23kG5MucKrVoTjW89HIsb8oKWdc3pH8T0SIKq1AAvuaTJc4djrM9zZUuSxTP9Ds/yjPfNXiE1p/RejyUOULX4hR3mmbDm19a09vPvinWAFsAbjGe9Rlnn6bPmHdO9Mts2++RD9RO+ysraL98LejpGYUaxqmafkQeXMt5xyjlNfGtvY7F5DWKdYoxPTRvKylnMfZWwOMpHbmbia9sTkTohuVu6RQzHmFe83KyY2MuSyGCbSx4RYevtw5wrdGtBGniTil14EEdy21b9pnolnGqMbJ6PpamfSAUu116+kcPw8tn/IQZZ92VAArFEoHahk4nNM4ymAtrNAWzuJC5a2G6EtyD9EKzMZ3fKdkc8iG7NnHSv3v4rS00G0hyK2+ah+H5rxXZQV4Uc49vvHqiwnqULeCzsAZyrNcOaLRzKkEKygnaDnaM82OUllGxjFUyfYmS0+OapVXDdDsodv9R6jMYKUwwzHG5T3cIix0s7/QVwp/u9bYpPJAE0AoTPJKiWoPJ6AlBSuVkZQkxaWNm1sOXlCly6uHveJO+u8KgUFvkumJc24LmfWmrwNm87YduwcQnbIw8DjD1nJ1TOgN9epO7JMMrFfViNKB6tF1GL3EINLscqzdAm+YZ4iKoyNtgRobCkx9RZckrCEcfGNoCqQT+bwZd3XN1FUBYbRqqQamWI0bDKlZV6UVH3SYziWijvF+1QlPT35ENaBUNcHXBLXgPyOIFUtJSmVpdoi80E2TMRLGXo0IuMlVMB+lYqsPtqAMIaLAjgBSIqTQjPjEh0CL8ayWyHV/NUzUtWP/YNQNBAiSQUCG5c60vhYRKmEQ3CIUU+GAApBTDSqiFNDNREMdMKmihi1ldOPPnC8FX/m2bFiN9bsDx9PxWvww0ivvNjZDAzz+tF+NhgJBAYKbxE0ZGWFRAqPoE+/lN8k9sDy6JSMbbKLrtjB/IAt0tKGhCs2NdCAi0e5Y39Gj1+nJ/Zk6b+1Nk/SqlGlWsM6dDiRQks8zerF1DLo8lmRzMkGugtOC2dDprQLaogs4QkzuCIio9vpwmwGg6khngOGO9yHc47u/wfZ2riaAM2ygtI81RJSspqcV69aUlJaVpVmLl9On6w+ui6eLp0AALgNCGjWLMjjyYpJSvIBF5zT56HuUQXcdNMLvdCfYGJ/u0xB9Hv2U+oSBtL7vRdQ3HwieUyujP24h4FMP9eF+2Ie8EFZF80lTTv/bgE6MRz7vx7I110D8OlHV0xI4GIJ0mvPd43MEM5Oqld5iAyQajn4NJA+E1hv8leenUnT1Xn+1CXZ/xOCUL7yNADAYvF5H10J2j64GZwGQALIAEHu5b+Tehmglo+iHuJl3uF9vuErX/vBL2667Q//XBRx2pw+Z85XAP5363enq3FanN4/p/nlzD/f5ft5IQ9zP3dzK9dzLVdy/me5v6T/ST8F4R2yjplom7hlqxtg5YqHQZAC4t2XiQSQf7dWiAyMb22VUCvvImuEld9A1p9vTr0K6Yn0jz0C8BPA/BGwfwLIBQDfvcIGCR0w0tly284IEulo6VgpcdHH0DqQKoPIkUxOwUYjjVtlcS6Vcvp6moShtFCLVdpZKCKpzo4/G5JzQRHVKLJQkvBy2hdjMiEdVwoC4EyKXFRukhgClDwxkCOs381oj8ZK67y1SHqJlFTsXtfR6LJUABp6AR4BPgzc6VzjW8wcGht2yFs4c+oitar1n0+rU748qWjO5ZqmRdOZqb58Gzqzw5wIOTR3ndB3WE3OOMDRAyK0+rjZO1VOOuWkfM/zZ0tJ0vcORdlAsDRNJdUR1+ifUDxV8MLrANNcIlus5aWHqAM1YwznRF3fbtCbaaC+cwhfxSwtK1v0/RLThFpxz0sNA6ifmF9aXLBEky8FybKaleTD2WQ9YhwQOZuDEoJn+ypO+FCbuUYbJnpSxVeuO95S53PetC8HGL9603UBZ3V9bwJqeSHrKipXHavtMtgJtQ413Vb4dTL7rfoXqdzukbz8niOS97RtpNnW/vGLn8aqgOpu1/jnd1f6UMatHBLf9WxXrmau9nYaw3Cu2XDaCajlO5/aGVF7qJFya5SL9AirX36Z3w8lQ45zbhA9Y51W4Pumd5gX7pZh2wt2RjpITahhmREiWI/rYYlmCY+37vcTdFjKjOdA1Xm8/gbV2MyrV8oi88pYrOjTMjRA71gQ1CF2no+89P3Vte+tkhFngcuuty/72hzH5kg2UjRP0aajBo41U9qD0pc4DAWx2ewdZyd9US5guprWuTvCeDHa6QxaZL4Q6rFZYw6iuLOjx5US1et0NW1JjncbjtqNjqtq9lOoWgKEDi8VZBZY+Tjc6TNFjunkcxDgxPbZCHkMg/AHsWIiikoHcHq0fBRalJ+JD21JtSBZ9TLPEbhYROXrWOdTI8eGg/PfXCsEstLM62/2Q8Awu0dQXekbPl9sIApjitKdLl73Vef80Hb36NF6F6SX4D49guHDawN3dFFhTzaE5LA570O9aejgeAMq4v1wNS/2ga5otGxgKWzLLzT8iBgz1O3DqYJSE7EnJy2Tw7tPK86dp5SaGrhuqZPKG5WkXqjSZ/j2hO0MbYNGd7TKi1mOwZAbOzy6m2Qk0Ji3tdmHoygSQ2cHh1gvLc5oVgk6W3n0B7eXb/RpAs4g0wJ+cORr9Kpp8ABvVy0277buWx/Gfmkb9aHqNnbQMb48QiM1nhdli4kCFkFyOFF8ycDAtgY4F3ajvfkmG8/2bQkk+9G88Xc1w+dCwN9txJIHfnIs5Lf/DDW8LZhurJ9JZNhui54Bc9Sj9QVqvtg6ehkNKtOKOp71+fsxX0n2H/PMKoF4i5+BmtmCAKkRtWfCEFI4O1t6IKLY8NAgtvYy0UVwMU8JqgMaI+r1jHq6tNn22fuue9empoAqJNuupLAbOFKGZxUNrGcbTTliTnneIeQsDBcBMwf+ZmKcrHbdg1zRxU5Lhp+XFxYuoESWeptQlSMxg4PyHBmDQ7L2AmB9h5ZI0QuvJoKzenO4sHGgOvxzQKr+xHFQUSuVBrS/W4iONSHtGVZp91RfzMb9/GggPfceFYHq9HZ5W9Ad0huKvQ/lDi/8mlJgSImVewk359yIoQkhF20YtJ9VpPPMU+Vjnx94m7RdGggBBlGD3qsx1wi1J3W7vsCkQXnDaC4ZynvvntF2Oa0UFL3Mr0ZkZ6HMC6lI0Y5oy+1nu8VeZzHf5ciowlu8fRYvmPwDwlyv7x+ukYXVNcK+5pKduyp9SJiD+U8wIa/Oc2QuN4d2dwx1T/qy/CCQPqste9K4VdIcNJegoQsMP/S+sjwZ0t4HhJ67Xp0iffKdVV8+HGq1vl8bo01Pojlg0Ht/pckSowLEfWPAuJhwQejSxTRjUJuIFxTtC7anfYX0nW2p24UgFzCGO6/5HTTv4wSJK17mjW6XWPBBBvqzl5SDLBAlJraC3Eg062sUsZgRtkn+4GRe9xcQhgkRm3VrircmQn97EEDlVAaO/V2YC8FYRe5O4+yhYNeq1XPtaqI7BHKNYwWWN5Ll+TKSjjgg0p4oTq4s6rQtUj+HtKprZJikWys11lCdIavlbz6LShrdY8n1WR7fJ3aP2ENAfNYoK3mtqQBkpWhoC3CdYHteuhkjZLyObabIC4dOdb9JfgcRRTNd6TYlvEmkwui56gSVmOid5dotn2wQ4IIJD3SN9V0g6RykQM0Oo2lBpprXshftBp+GPGHeyIIoi9exJsHg1kilQzUC6kIXeopWSrMdx+jATIxizZz7aBlA8TGg/CjZRyIHUmuvUXAUWpUNncbCBuSMmk4YFbjtoZZsQbvEwXWiye6JLUetO448Z+HewVGqHt7AmhNeu8bLTItgGm95RVN07rRgJ/Kmfa0o9PqXrQQB7dbmnNnR5VyID/FWdvpsa7d7MV7vEKnw9u3q8S5Fs8lQuctynRkaPZXK4s2VPTON8Wvzs/76VI4b2JqKKnp5CgauNtfTO2IzRpLdSiHnofgMDHqOfcNt7F2xWaGH0Pl4BgCONM80bH7sbIgtXpXnSMtNTCPoPlrKmroukKmjCjedb5n2lURegKmMGY43Er0Mv8PJt/Y03WEpVBgMmyxZMilkFBsg5q5fz1YDgYMCl2iV4I0S62YL6C5qHcvMMbwDmxHeY0a94wlGAT4YUJGDUqK52fDzQiMn21C8pSUG9qrqH9woU+xJ3y8xlxKuamBmGxR4w4+1R6/xRNh/947nKOMonX08pkpah2JbMLOEHW1lZXrphC6HN3+dTJps5RepFNQs+egJEmjoZyTduAdvSOVaQq1kskCJO7DENNB1Bndfik53Ki8n85VQa5m8upKK8j/Ot56GGYBnMK9IfFnqo5MIsZ86gDwx4w1g2PohUmGjuUD93QH9d/tefgvwnMctgzgTCvqhJvG+yFnwbYslz0rA4nu25D58pymV8hJrQbcB4+OsNMUSJs6Nk3jMBFvrix/K5Jz9X/6el2vMn0bZGks8rrp+0Vs5tsoRz71PbDpV9orfLbimtTukQ/zsEdDvUD7iW+gSsIQ6SN6OYjadCl9fIdvzEScOzaqoN8XEiULue0cXx9KLLWixJpc965mwqCbqjww1d5XVpCiFsOe99qgahD92kUGrNXLX2w7vOPN6MjN78l6+VdlTsxQtB3isoakBOXmZmzw7lXC3bGWhgm4XFbC0KoEu5QlKxX9d8E/7M8JmLY53FJXUlOmVQVx/Sn0U/JFnC5d7FESmuBEStjoXy5lCk7gkazRlj9BU5Fj927VcVdCTrTf2SzjPjtw/LVFcycr8/7eBqtwK0HGwOZHJ53GTzo7IuUiOCE6b4QSvDUPb3n2z8NTgLPM5z3NHIV4kYMQsl3p7DaetZMAJioZ5zoCVNJzu7bVcMmKBCA86+pzHfG7WYOGpN587BjaKqzYUqlm8GdykzWS/nRjT0RORLE5yP1Zaf7ZxKM3FYUNd9paF5YtvcTifHonmRVNpm913WVw2j67SgNeZH1bYWXAWtEUUYUKCY5/tb7nNFmaL9w8lcsBnEEAP/aXI3/9QYwvZ9Q/LybQuyuL8UWAz5BYo3LcPcKT1vQP651Tlc/z/gO8B7s+H30+8kCw0OfJl6f/95NsLDO4RCPkoeNLhieqX4EVJeas4fmklJeUEucDnJxfsft7Tg1nX9A6jK3vtZfY+h3vV7B7rmh4c/PsFWTzf+nwik25fbUOE40KimGSSBo6IREBJluCdkKjAWasuChnNtm4femibSk+woRm85m1bONDDj14+87E2nF/495oGS286kgg+6mscoaLK5DeFx02afFtppF2JmmPi2yLvxoOb/Zk2N1li0QfKyqMGisUmDUH/t9oib7FdV542uOUuV/B2SAQyP89ZuLCFyVt+R9jQJifY0E0mvM0pZ4tIeDJ7yw8QU2OeMcOS8JkFvNZ4Cno8+ekcW6OmpMJpMdS2GXylcdldHvIepiJ5pXggaC0LoY7crWsPciT0hGToSWGViIti8lySBd1mwIs6zvNbapqywj2zEsb0lKasanZri91Q3VDoQrtttkU9DZoFgWBjTnHu69XHuBafx+ny283mSEGTIh7pAqbGrqNXuCy09i+YYNORSzBn28BXr9rkBAu+Bd71PuLlek0FhbihzOo1ahVrMfHiJ5f7lFpUbyoJtSlRrF1pDpmLNBiuOs9FuX+G3SZ9qARzRcxGSxNK0Ar2Y16L3uBryHO0DFaFHTEvIHWcF7aon1cb4vn6tujKNe+rSpoVlrjHYa5pLLTi3Xbbos4pdPOEi7TFM5/mtcLFb7CeSHT4zX6PHY/aQN5y6ZuylDel0jdSZG94pD7kSSX+FAHt8hxsffmUJ9Wvu+J3vFij309LTuLrYYZ4q+7oPgF/U2voVNJtDqT/E5zrGZ3pYMJZ0JjIzoJg6JX1iXbWcQ6mORvwa1V7aEwazwAl07fk9SUg/IUj6Enanf/e7oP3vmiWrDjK5d00YLAL8rhNOgzzKQnp8PEHuOmN+QF3a6E5ao51dL53VfqlLOVLqfS3FNlvYPolpxO35M7dx/bhaIa+sqe7oby0o8OI57r4vYvTGXy6LCmSmnrvl+nOcOzG7/Ev/8L8BJrqcg3VNkbX7yC6Rk431p8e7q88uK+qW7HDGJ/F5C89rQ8umtlV7utULA63O49MjJ5wdLfsNvW1l66tXNi9tivzG6DKov2gHFZPycOkyCKItFxnswsQJmW5mNOsGtZO5g8XDt+DhYHQpGmTeV/xVltXDw/RtZoOTdvU0/Lui3Uyt4TvBofr3Ih7v+smVq3R+ApqF1VOplLm0d05AJpxWxaka2bPJaJqpadGHVzoRk1FxWFdKMcQvTbyTVY0brYYgjYgTOPSjiz0ZJaUNZlLBqjpielmQyh90WYhj3Xo5VkRqT26zBNa3d1NrF3iiZijkq9Bgmnu+ILR9NbRa/rbDjagc3dR8U5q+SasJS+U9MMdQAnZeywELbN5HR5eB6r6yQ5dBVs4gRCvEcAqHBey40VyF6YNnPZiEUbmEuxLiyUFD66rOww4edc1sGwhiavkxM3JAuG+d7n5QarVibHFzQJQmvGxoNy3phLS1q9DI6v7eqk1K3GqNC65LXDvHDnoy7A42s2WAarC1tetd8v/Vh/e3qqiMccFy0BVN9VFGjhiEiHplNmFXW6DEJrfX1+RQrsEWwKqe8hu19b9CQZp2m2nEHyQRa61aXBfWn6JX8y7jH17Wqz9u0kMknEXxn7u+YLtxu+623fsjyRNCODD1176n3A15g3bIe6Ln87dTQ1UMoFDFe8UqGqhaiuRFchjHhwl2TDCT1YgqAdc2tvWyYNW+g2zwo/MoSX46QsZE/R5NC+Zi0+ZAOLQKuhzmetYq7xjnyKSm2c26ceLxtto+d0Vz6VjS65wJOd0OibJHEieZIzSG9hLjVz+AJLUxHqcsTebVhE4A6pS0CR7UjShSpmPW0O+moklMcv8OerVr5jCVn1etewRWCr46AnHj7nOvxb5BJXjr8yiPOn4y3d+sghMFnYF1izyRqnF3pTv6gpln6TIDK6hOscHFzTUx2B8fBa7jXitwMm0ZqLSjWExeyQVQ9uxh2ohcOdlipE3f6Sn1m6o7S1iKaj/NPNdCfiDkhtRlTs1JGbSkA5RVqfJqfmku5p1q4b9UYfDXumgUtvQIfPz4dnzjjGUc6fb66zGyu7CkOyJS9aA2fvwU7rDPJh4qvsr6q9qbyLwGtwspqXQsB+8NfwaRsN+lJNO13xERRr+27RgK8oJdJtMbShFBogqwu2OighQFKqSRtu3jEe2uldxOUa1Gv/3YQ0DfRhGPvH/p+7ULShcppz3ZeVcPgKT+Qupu7o5tLSA/YLlMXFVawJLQAr4IlI+K39aOzazDnS8PDzKFZ6xSb3KKfmQhiaozj2VfZ7b+oEQIWCEFRR0SIdSh1LbX1jysED8WeCdvCH1CsQtcOWvVU7eaX1ZIH7DvyOtNXNBxqqUBbM7pnkCnf4Nyah0PHUR5Kddk5GpFVmdgJ31/lWxcwyBqAuHf2x9O0fXjkCRi4Nw9Gq67kCScBjivrjn0TsnnqA7N9BFKJ91dOpk9Qgo/dj7iK3O0mio81piAgQ9/Lfar40ovd/R4tJOY+vGqICBZEOsDKe5KTA5mUb+r7d321M5zcgqFPOO7p1iZI8dZvOOpfkTsG0Ggg0l8riNM7DV8mYWnMAHmHWjb2M59yFxGQsC8JAQR5RvrhN9se2WIBjon/fEmY4pNje1LA0d724HXqze5NvkFkV2JpwJzxZizlspCiB4F94CHDyzFDWwM/o/UgSUcTlx1mPlQNqhpg8Z/ZFMb4b/fCuNzQ1BzFUzw3nhv8DZqRPPASt7fOD1iwcGO0T1rYn0BCgKsZM7qwf5Ah77e/CbXt300MZpjl4kn3my5Fhleyj2i5jOnBMRFTd0+DyuCixIX8tNK35Cr/JL3hh7lqW/ftbDA9JP7C2Gkt5ozNLbqceLwpK1oXuiEBH6cfNMjIrX1UdjLuXnep6T8OV4fMQ9F8YRORGQtR2rrq2IV9R61WMNR9/mmpTCjvcZynop0tHXZ3LZCVUq5+0jDThYGiYiIIbQU2w+sa68v6isJ15p6+0stufhIoc/51WVCs9RRdDaSsqX+0azNwL+NYzj/C3QedmuVZpQj81OVEXF9EgNFVGjqY5jz3KEAx5EExo02waI0qyqs2SWrqxOb6iziYthsHbI9V4uwYZ+Z87PH41MWtXlRE5JqTNdzF44LquTld182HzihMvAEREIYHEtzRpreyxoae/UowVB8YYflAIjYWBl5aIkSdZQgTJN/c1Ez2/OFDytmxhwl0Racu3FXtGLb6Xwnt0SCaZoUE8p+PRFos7mLjXmudPbeM7BcI4h2l1dty6NoFex2P5dBNAaVPz1GeK49jaFNoquiSWPi0SPS8TX2OsHupFq/5/2rRAkbZySqBUhos6S57QgMk3ibfrhZ9WORFhcz+eFd8Q3rg0egXlJ/9zbOPjvDVE3wl9/VXbn4ez/AN1Hrt7hUn2Kkb2/NhUfjLCOq3r3n3IME/1FawszN9tOE8eF7OABSqrWhzLU8Ulz71a5dHZlu+YW5jrTdv25MzrTZApn5+M7BwkA0iq/ToBF+ccLAZ/oOoiWkhtG5bt1Z4mTIlZwXzzFVNtFrV/6ncEOEtz71m/ub7fieIc1MX+gpI9hWLuVvN6BhhuisWA9jgWDG40a4HPc7ca73wAqbu/pKXbr/NJzdR8K/UTQAstVnmx10N0Qi3nyrxb7eX6przIy4wZCijgGF/jAHgFlrKzcfE+uOuKqi1Me+cPAV/a8xtVRVNoTi9n7ewyoLiTZ/71MECmMzGDUy3Ht+q7xfcQOCcu2oVpqJpQsAt94GyrABR1zlPjJAxumnPXe6mBjQRrnxRcPeTMLujzpcgklemNeoTEeqirEBQMC7nNHHnKnZWjITPGXEgxC+SgGAgxilfItJbz7w/hGjtha4KkoK1cmu18j+5Kb9LrtRI/Fnq3/RC1R6UTNNuXg/QeIS6ITgTpSUuquUxQS69uIfxRYEDo++8i4w2/xIx/ALpgr8ua2qvs0bXJ0KQ/e5TucE8xrVnZlNx3pnuYIitrKLo3JUBk6Rstrw5+X1r8E+iszlHNn9t8bMcLQqcBmaSClObVL3DzaEeAjctNKcbe0U0ihtPHsvoLVEu9IjCuYY5NgqiWZHV1J4irja1DzR0LYAbNfF0VTGlKrpN7FaAdf1fJubs/MOeB92uUl3toKHS1RNASxF++ReeLSrc5QVxGNTpO08pOb33RE6uLa1KVU1xJBXAARb3/srv+o7UqgcUgfh2Dd3g9dDeBEB7+wr3iZGO/u5cJkW3rUdTSviubTzlWt/qyFxoIJGIL9GS3KgYKeKW0sUJMlWV5IDRSX/057BdRntS9icY50F8/PHFvIZm9elRxy++UkC/6frtdd9THjUwEmBUCOGRfnnnlaxKLzYIE6YJs2VsUNOQxG0cx4lWHE5lcLID6dJUo/I58yyjFwcIGxJZGNZIuNQ7fZQhjsKyxOyc+kJ6XQ+RDz20YMQ2YWDckxMOO0LTAjzKOnJD19JnfxBs2y1L754u+EmSa1EhVuTs393yiafyBVhSJbwM565HGx6AwiPC0SP3YGQa6KhFcR4WtC0Wug2tXURxzjcS9eq6lClnCZe8AzGZeGM3UP6WSHYF41X85Lgb8Dqbrth204xLyPz1/XvP2gzcxn/YUvWL0lOrngj107n7/EZz7dsWj+s9v2Xh6CmPtBpIKo1hnY4hZBhE4cd+nZYkpg3lpK1KFVaU83wYIkB11wQZQ2Ozvt5isgwd06VnBRKPQXMAp8ZuiIRoe1fH1Pmu2DwdHR3yYPll+U/63woLmnnkM7o40S8u7k3fSzMJmuC8VPYSCc3L9N4+y+cpbVtJN+hieTDeFTN/EJbz3v1jVi+kMHxu+9SopPHQZY/a6IsQPzm27hwcn105PNHEyk/m2XSYjOvYmXDvAY4Y6beJyV+r3jz/jy+q81WDsWfcPfavyY48sv/852p3nvpemBHPdh6+/4Kui0feQ374koRhhR3f/Q9oTFPnGYuWv/cM32xt//swOtzvvl938jiS/+O4qj4t9vsx/1DkoP4E2bnf+qOejbmx4fDhLM+5D538f+w6Jfi/tnaXDkIVHT1FLz63z6Hin6nbQCE/DlVuAsYHTWHQ+DDcXtm7ayzm896Z73Ubj5zP3M+RuvA2RD62H9UZCG5ze9U86Bag8Xk8v6/X/TRY6DV2o9nFx+YPZiLbS0Grdc05X+6bED/SsgLSMMfoN97Qsii25nFUMWGzPnDrnbPrr4CKQ9PqoBaU+ow4oUD94D7n9u+4+3mf/vACwfM7cMaEyrM/3xrSZMPK095+pSdcWiPu/TXc+biOmbXj93749nz8euVIRPDzsQaxZm38DiAf+MvGyDjdXziQ1m+swA+T3I8ax11LFfNtoymA5qH/VHNxnyAG/B9Zj+BlwGzrz+BOz/iLRYo7oNARAEyCU8EQByOQAAyJr0Sr+tIsF0bankam6IMTDhbuuJ3tKZ3f7FiblEPHEw8UziVzSIhtImaTtpT9G+SEKScpPiSQ8k3aIX0GvpS+mP0r9l2Iwwo4uxhvEE4/PkJHkoeWvy08kHTDWzmbmEeYn5FavOamNtYz3FusE6Yqezy9n17FH2CfYnHJhj5LRxNnLe5MJcJZfizuPu4H7PU3gWXh9vH+853i1+Lj/KX8h/HeJDbqgHOgA9CP0M82E+rIYdsBduhtfCW+F98DH4HPwg/Bn8DfwL/Af3P18Q5Av0AqsAE4QErYJJwVbBRcG3SBpCIB1IP7Id2Y8cR84jDyFPIy8jbyF9QPz5zvM7T3eV52CBACSjHAD4UT4v7hj2XZPuwmJmaFq+v7F7+5prpAsU1Rp4CerkXnVHhLASR1FUHbYDAbEe4cmj9U0c1zm0zKQ4CwYEbXh1SrYIw35NofegrB+3v3VyoLXGgzs2ajqnMbA+I8/giDgQa4j7eRuREWLfWwrrcNrJZ1EGzWxQ2KBmxqs+NkfkxcaAJ85JsuTWKVe7QiloxLae3RH8cuJkOk2FaLzrMjUtRPQCvYaTytm7SQeo0ex3rBgBnoM0CfBrH0HQsA90EuRMrxHfM5AgTnUeWUvLkj47vvnPehZns1H1W2EsPJn2QwNZrpNfsnGEZBgsrVqQBFJ9eMmJ5RVj7GhmlA4fw+2uWmpwK0N0HBHjAvkgn5BKBYHjQf7Udyq5hVirzqu4kmrx5kKlQdkRQaDK5uvLs/9RzTMjul8wWIIM9Oip7LeHw000/RZoyiym4FQCKofVdUI5DILT93SiGu7nAn1cOMGk1UocniRSJ2lNJqnDQVCJk06AQej9KouoQjk2j6DkTMINTFNuQLbmra0OILncTFhszGOx5sk0Vi8xnUU7j6Pot6q9HQ7n4HAReLkjbdPra5ZsvBSYfj2R3Zy6ZYQ6tNcJi51kivEES0eSXqqNNuu0tkvIWQbIqUB3gbUrGDYD2cqvG53ICyYIFf+RpE2zHBs8z/M9nZkm8NQrBgQuVbFdWZ7t1iCNnCf6O/GA0sIH2asFBYY90CyGj1IM4YAg6Nc4wik1Nd4SW8iUlQBMuqZ2TON6IPEPzvQytzNa8/Gjea0dF7RIudtaK5Pg/sK/nLuR9HVawVtuZORuUc1IXKW5KRFIm3vDx9XFXLQF6yosLDEz9TyF11N93DkneB0gNVAYiADL5Mi4Tq0bfjgsFV2bhbQyv91YbVQ8Gcc2dqIaVKDV6qeFbKIVqlSvNUCbKvkfmoRgJ4E3xU9YewWsbsdmJhavsl92aPVRvM23ayUy+z/uxpnrhul1VYJdWevRcqd4l2JBKsCno4BAM9SKwzaIwCkZP0ZwI3RURHHV/UMUTVc5ZBnMPAUB6rUJSS45rYsIRP6Zzno9cDVoIVjKYXEw7U4XgSVOXRJa/JBTYLpC71UJ2rejIifgN6T4U5R0s9BiiZaREsoHGXpemh2qr9dKuXV2DjQTO+o/ElYSSSfeiAcKwpJNu2IbWSPo7Txh+JFBJdRAkYS/W53FR8Xuw2vBjOKCLv9WBNym09CQh6Tc3DJBQS4am5Da5t3ALJUJTwAKvUPr/OIUfEkCeqCYcjoAEO6s4xIZvw6tNAwU62rEr/duwAbVkcxKuj1ILqRb62WPo4GAsL/923cVtYy7RTkDXa59IIDhOscmxSBqliQwouJgUgtqzJ6uKKXc5lVKc8FfZVCbXsgFwsWAR9yVFCHUoZNWAjHYbSt7+TGHHe/uNDSrTWTWmWRRcVmVGYWFEdlXLkSiRq/RTIIptsRAiQlJdbK5yK1VR3HBG+lfXsFSqBhBtGEY4FAXRucoiMIhG4yBy57xxhXcdm/KylSDIkqPICezY7052aOiusWZPQxLBSEzVP8Z32dKe9sxxZ2RGNvbXrfSwedjTsoZ2muj6kFgImH7/gmEkEr7fBywaCGiFeExlT2xXoMx5IxJfO6c1dmQITqW5UbL0gomUyhGu3Bm4NiQ6xb6J+5ZkBF3LFKCQDOpoAIFslC1Bu6nd1j8bHuegFSGskgLimthe9hfYxnQP7M7VqnXZQBtDb8Z+wBZJHWkM8v/ZzFoslb1TFmgvSR4KI4bdFvzVJUG/qJ0HeroSgBNJyvC2M7RLSIUUgOMKpeolfmFGVhwaSxwKkhwjTmFu0hhQcPbXQp8p333kF9Zu0YqStfOZ76C5z4YNdbl24jSX2ZhVVsAKe2pH+tEa2FmMFtVGFZ3ah97rKCZCWgQptRoPv55Ssb318Y4ptTtiqMhIafiHQlpzkM/nDLzhJ/kbaOuIXMzVq5CpuCQBvQ+Gam4ZWqyPhZ1HbYox7DxaUtQLxTgh6luXOhL+oyUxLjpe4OyFMG/TA4/tESpLQVSEXipN6enxvKbZV61nWJGDq/ZJCaQAfzDvxmZmcMy1iZUGshRqnrNXncKamR/wiQfdUOzbDEaYsVzWvBqNWrYed9kr571fTUS1nbzlXj0aAlrLC/TLil0HopmLHC3wKYBkqcyESnwy/LJI0MCFfxrebPUzNW9QfbYTYeP5XuQwEnpAOdNbnNxSB+OFxrndujF39bHecIuFGWJ1oBTv7yZImhWdm9Q7tfiydVuLOYrpTX1LzHLhaTck/c5oMlfypDzwWHp5wU1xUpUZCGPZ0Knw/kqdrm7iSq1g0GB35PGUhxE7Uc25bZ4IDX5laRd4KgflMot1NzkxsB9K/kB9L8vpbVKyA2fQY1KtKR8L/cV99Yy1ldnw8jTXOhRmmBvVcVo8LCIpZG42lpTnPOCE93tWGVVRJ7ZnAUvVZqCs4YUXIpBItfYZEUu03sRPDxomf3Y5lcVVfpcpCliXpxZwWg3HIwUCvn+/3vXLG21ZRmlBzVXYwU6BUrc6nA7KLjVimU5biBqvsG5gYb1AteTamsRraecBbUQbFLycs8UauGkQePZ6cDQPCTsg6kBC9l+V19BUDIkh2F11uITHWWQZgtwdn5jMuyEroj0RZTbmgdycgH3cYIlHhuDLewwGKGrIerpvNzcmwfiFYSjzR9pHVRXFzssQhfF5pObaoJnnnGtzC25atlgtCEvTBEH5FL73Ln0Sb3y1xdQt4DQEB0ZbtyoNVsxXWa4xIJTvYHg1FQT5i9O0b/+2s25v8Zc+vPbsIWilqudtONNKs510RS7fhFIhToyUeYWbSpZLffW3SVF7d4Khg1Eaom/pt71dViUEHiQUhZThx6IBwMykCZdVMbk4qmJzMIXlh6MpmdE7GmVQFBF1rEyEckZPFSsNdjjPs4IrWp1XbixrbCHqOuA38h0ny7Nz43BK8ZAIaSjtZvqNJwZ/qGl68GqtBy4Cwr+rS7kT/E7/P4m7tSa6B9Txz1LYuKlP5fJEsmQFU0P0OTdPLgRjjo+95msKUXdmSWdoe7Vi8MUAdJcYiBrY/y5y1LU4Ona/b6JglYcrsk03S6Ahdy6JusOZtC6phiuZBEAl3pI8L8TbfxK9Z//qWY4f1761yO2giqVJAd3orbYIfTg0+Vuu0kt/pfJIHxSGCpcn2xIFMMJKyeilZh8dvoq7ihqx9dKAE2FDIYkvtkjs8vgz0bj7wHVTsj5v9MKCsByJ7m4MocOv2GrkJRCnuDSRomnOcWSYKu66iWzh3a2WpRhUbSwaqc2WQ0qQKMaa9AuRYNIDlZvZQRYKeTSzGQ2KhsBuvt6omN4XtB6VA09oyqoMOPxV3GnQj/R1skv6a4XakPj9XI5JO0/NZUsiThpXitCEeJAQNEjiP9rGyQf//jRCRJCSvQRlgiOH7HTRWPsVdwRasfqOvklnXV8deiD/M49PFIkd8cdIBVk6LffyZROkUlPNIMOLAU/Si4MNiNutwuMXgDBIx5j605QbvdHG+nD0fp2GQKqogIkEGxgX13pLVfwt3nsGVime1CoPNTrcBZJTIEiCtmba71YPHEdiXtfGUCjrYWfH8TEgISyj6Tyj/8IDiW0Pv4qLoOm2n6NDLO6WrYTFeKQ+vjK/7xKP30FK0u8/G6uxirGwtGcEo3qBC470Ww0OuO52xro2UkiSxLPUFSY1h9KovkS7jX1+RLrrq8s3Mp3lGqahmJmVq83CXb171lzO+A6OPR3mw7t9M6JEzfSWlYIbCC4GccqtKvaQ6rdf+KljQWqQZusoB4IkqTDHmWhcRWugXz1mcTZs1crT2Cp1h5/FXc7JIa+fFvTLn6v1WYK6ev15GUo5qVVnj8W9ne83191Nhql3cide6laDQi0yY9mVprG0ECGlpc5zVHxOliLqzjOPqSQaoSQAn8GjrIEmZ8j5P/soyH8VDrTl5rVuxIIQW2/1+MGS3ELV9M/sIUtY99guOkXycByer//hWltbfTQUEpscxrQtCd52qOgxxntKvQ6cX5MNgQzxEuTB4IqCBPes+RyzjZjtJlCnapFgGXpKZbkDc2AJl9JetEcKyK/UBS9RhmYoVS6liquw5x2NiDUdqhIvhAo6VVTuv/4jFPCehIM4TlxojNZRw2nn7FOhhAS5ltoWi0KQ/jfmGxYYG1eLf0sJcjQxAvzns1arww3RKil4mLgnkjU7K1AWTXwTXjenkhrghSp5pjP7bVxcF5BL2OpXVtmTNsnsucy2j5SjwrkgTYZbGolEdc/qy1tDjR9P8SGpBbi7iO4xRSDlGt7+JH/NLCU4CCNqpMcYNPM5E/oe0WxhD3bnrDMNucpv3007lrsAcMAj/R46e5OFuTUdbp5Ohe8QKmItYtxnFdYFrYoO+cDh904wPZaLt3AVLJlJ9mxBTAUHvcAqtAmTrwoX4VtSgIU/C2VbZvXUkRCFGJ1lJLKVQr0L8WImgWLfrXYf2yNT6ub3OGxUgFjPE8NN14eigA9FSkJO7kil+1s3er7auyh8fWPjXvlp3bunLt4s97mvDETbIk2W4wCJX1Q0F1UMEwJXhgFJd7NWxaIxGoaW+oMPrEhGXluRbPH1sdNAf1Pp8MImuvLzO8+Ol4dL9ejJ4ueQmkwphmEXEjt42BBkr5CYtaH2sPbzRapDsLsQA3O4T9/fvJBmzQ9b2Tcq/J2LV+Vvkv89qhQlH2kGLQnAjJoqCedbCrmer+2RWT3Ag+aUotjluRNg06LWRSh3R+s/k5dMAseNGPWWoCg5LKK8jm4+nc/XxJXUynrZ5UhoSWjhzfCncNM80gTZOaHWy/Lks+6AvYtUzegjJ3Ww2viTqXECchGZaFpZW6kpb8b/HbutPjyLUUBquHzAs3rtqnO6nOM7h8eTSYpWbhh2X3aaujD001rY8/Fz06TSpnt/igIh0cyA1xg8VM4DC/MNu43W1NbPxfMAYTQF8yA9hbHHt8mefR4b70R+KNRXci8jkEf/V9uXReEUE8VmtCfTPcP04XUeaobeZuW7n7WmoICGfqPkQNxXBRIaQaxSHOOFxq6dAvRWTtJYvWvRnlY0oTubpCDIRCQ+wd4VJ4WDjJ6ib46w3t4SX6Qg4PSYZVk5ClLd1hrTUCdjF8fsX+9tFRm1IwHcSaapjtCHIhvQeMdKqyvjemG3U20rFerhAyuJHYdycShereq8tCemoTVakAzOCmQCmWfZBH4e5Ey4ket+SUqGJqSUsBq0AYuGGRTsCrJxjir+8WKpAkqlP/c54pbuZCwGPzUX5okNFAU2C6MRTK7WPFcK9PDf0eVZSrI5WQOL61UDcqLQaHOrIiObdM82tt0P1X++BwbGrEl4ssxe9H2wqDplTJhXQ6RgpTK/X61cpdfMTnq6zpDU5oglStSTtJNEy3oR5M1o89M39F9UFql3bHt276UaeGC9Rdue0E4YTWBZFhrrrlLFsfrdIvMhQUKVBTrusSIaKxK0Lw45OfDy7trxTT0EiM49WpZvx6SLCPXkPDgkZ5Zb0dsDlTGTWSuM7B0eEqpkWBhRKYCkpyfYYHvr4MtrcQSUIMw4aeq/kgsPFgyg2klGJGfKAw7FZ0Bt2bpCFFOE5QyNAv9Hag8xrhPLkpG7kd3+CCqLu0cPaxRLkYsgzDXm/vxPodxJhbltdOtR11WQYARDMyfYElYmE0WnmImWtWdUi32BZT1NZf+yI+VCgoyWl075S1Z+apof+Mwvt2oWhKqMUCVNdfWH0GRBLQJxhnKsa6ZnpxHbxzt864QgniB59hJfEO8RMtKJtifAE5Zv7WJYrVFlEo2grgpwQuD73rr9dL8qeT0dMAPEjCkeotw11SA2hGiqFLHv6GlIRMtqmTjg207isVxRlsoUW6fHaHWst7kgEmdHONeECt6EYLAZlXcbPIYLPTCRTVL57DHdNLfr1Bn0zrM0fJkzeXxEjqr+J6/dY1ppKatdVdx0Or3pXCZvWza3M0rZa5k5BCTY3iBJct6TdIiR76uypKD0Pu1fLdqFXDrzrRVkKJZk5EE72ov3LbIWE3WyYV0CvT5oQ5UROYPdZrZeS2fOXidgWnaKVKft80goIKlYG608wqFlwT8ga4P+WCMCvjVNPSUhIRNJ3sHNIRX0lYt/MQnTC1qLKnA838RWDZWUt9JxPpjsiar473KixfIuV1KB2VNd7FWVzbLyvKCnPueMe9wT1MMgpN1OHM/XZG5YmyR7g6Suqe6zybSAnmrYQlQ0DuUKf5L+4WeYJuc+Y7PB6dC7y/QH6yuE3GRVUvlVqs37nR+xRoDR+1tMXnB1KIOQld4QnZ96fbE6NzGrq4ZdHlPZ+DQjI7ZUyPITW0bCzkiWtHTw1Rkns/7ZnOznBwwjKKaZwxR2fvcrCLAAo/eb1JMhD/Btix22GKvFi59STYs9saEAB4VsZRHZ1g68coOHuIiIoZLJaqYC0wpAQRVAEkgCL8ckn5NLTROWy320HES1io/iDHQTWzfHucppoeUWtWZn6LAnztzqAqku9IwrA9cvh3KZAULetRKIzm/pOzUj516qzUs4l4PMC0nC5BH4TInpKCtTrok4YjzCc0oNhHV9d4Da+eByIyEhD0DQegN+LD/JdlZo3okWU0l4kvbhh1f1RMRUtlutwfT6cUvox8oJ5IE4vbzwf8yIzAbRq9Wc/3egNiGhVGpLHGo2cH+ID6zAGeDrV4tURQnR/NwlmE4dmuNZkiLzN9tJC2VVFNz4XWLIYj4eCJwrYppB9fv/kaBMDSS5V44CYfNef46X/ODWl9oN1txWB08WHdaxPoEpB3IhBKbFT+tt4ZVpNzSYThzKBlB4JDeUmSOfhRoPcuJC8YEuz/5QmxMYsdyC53sTGEYV2seTRZ0+o7WmWWCPSSjPaO4r1mt14p9YRlr7P9sr8JBrYRha3KYMG5Wk6OTAMGE/lKs5MDlHvqumaYux5GdfnckxYS4k7IANbMoUldVrMy7k7m5qjKfo9MnIUg5zprme/Pn7xWJeaBSmOalmGPlkWhAqyH/M4ygOkGj86DzcMo6qrmGie6IXdCU1LS8DPacEJJUSVCO51g6DGKNVdLDbuZQf82lkOl1Buvekplx0lsEvWod/rtDsaLuwDaxqzs+v6vIs22DMSHgjZoPiXhLq0niLOPAbz/MrSYr69t6+tqcBciwCvLXwJRmn/jmcD8ocQaH42jfdVwLAz4f3jr3+8tNrqh7Uiq93twOBBx6fp0qZOsva4WJgHQ8bAbznfLolHzizuYc1DlCDloqkt0aB1Gz3U5T/lrVjXkGXrrhsg26Ol5R7Y4blc1iHoRObfZgbymIXdhIAk9lBlJK9X9KR/wHpNJaWU/qNzfjAWtgOn7AHffUyNNWGmeula/RC++B0fdEbiPUqNGjoPswqrxA08Rs4w1CLe9o8Yeo6vqoo2qB5c5yg54UmFJZUhCpZ219cTSa1V7m5cUOUZ3GSqHDZiCE+1tNC5EZqQC8qmCD2TpIk3vWcwbm8ws4dCXG9DVd1XCfLZcDHNrTx/bHjYVforAnrtKq7P0pStmxoyjg11pXo9/6RUI+zltGbGEbj/azsEHb3w2qMjv/ks99zyyMx4tDImyDEkoPe65YiuOg4LrQbv9YCbxXJmnJSQCpIhKwGDiYUyFIs76yUiblIOnW3bstW4am6gbA9LrAVl7YSPnyLIYh8iTLYMpPeQM11crbm1fT4SMwzIfvh+E+oqWsbpzaJ1sf0rDERAYTsryyUm8iSOh0BO1DIudIcG9WoknZGTm0+DYjrlsI4rgk4sOI+FRFT4wqKU1YbTeSNI6VozKYIFDMBeYyHcc0jNW0edmhc9N4YUFIuajmDId1zQCgFcEMAY706cctRaHrNjMz8ZUtH9wzA3zFNaxZp44knTWMCphZACC/GOdpeGgoS2Pj+qjimsutdSQMBsHRSq0PvSYGANjDdwSmj/bGih/dqjnFDB7aKqgCTZXmqCoyElBoAplre0GvgqMSE6lb7FDysTba4MD5XmGEyXRblguZ9aUMZOJxxZ3AArgyi3YJ42m5pClptk/p1Z+pFRRLUMZL8AO6eKirDK7DvoNhgJbe5dAz8vc6kkJ079gVMBXcl8zIDz4AvJs3/sJtLWrLtGpMka3Iu0er9fCSrUN7NgvEhJw7JwGNVeb8v/2bruK14buKm7u4J7K6AygV3dqPgId1WO5Vrg1yrXYAYM7DziiAsiwvpoacdxkl4M+1XkkGb43qzZ0o7hCfmylUzA45SUMafc/VqDGZ393SBJs4bmmBRX6iDab9kh+DRO9xYD4tw1n/tjlBJYU7ChPupAfc+NZVgP7iv5zPk/kjAUFUPc/jAB76UQuzYq/j7gU1fOuX/1Z1vVQf7UZj1fX1VbZmkIlkIWg0QJirwGmjsCRWukdLMkJdxBqFm6uBRHkMI36sMnqyTdUka/xBzWmUa4yTDICsJbgweWwOzXVk9jV0zZ72gGW4hMu4jlu4hWt6bxlq8RihnBTpYdpfBENUPE6UVG2ELjQETuwmi7oc2eWdQuPt81yf/wa1lAgh9lbZRScPxYPHZJspvwssAym8fqCtOhLyeXB/S98cDOzIWq/jgricDPojr1QoJ9PoPNbnSlSCA2hagA4uDb0143vB9hf+EU24KyXEvzEPC3eiYDWemnSd7PPpuUPrtbXujDm4qRX1f7mafDnXt3KrWg2Z/bV6vRS0S7IoGmCDjVQw2vt7LJEjKteiGSQt24MmvfPXQyE69Ke7kproLSGUlTcw5/9z987U24PgkvHcpu8vso1Qu+vFH1dx5qVqyh4k4hnscg1sRzgLCvTrIIKScmuF/nD2CdCb4C3x5fmZSc5s9XjCfskgfQ0gAJvZzuWUBwf2SjIs2wAMQRiVErSaNOsUlknitNXb+GoEivYOIImnvhEk2AGMhfDK6qr+Ym+OlgPGTUTkapfwBGfUY7ZwWubq0mMlLYKs4tFWhoJVva0CMgyNzUNNWkZFqwoR2Xoq8HkQVSPsrD0LEACAvrb+9jNB/zXyxzfWIXgKAAC/fnyrHwCAKwcaFv2f6nHkHfhLSQMACgkAEPiPmfOWRlacza0g3D8XT+zj7vokgH9zFw/VvVtjs5Cf0XCy58p5omr/Z/Z/rGqEaDk6PD1JS+U9mVVFcNorX+3M+i9F/SWr5ajsFJxrBfL1KmmXoreV6PA+GZ/Gq28xNR0ddVVWvSZ19j1zE7yuVOqgfK9RagSlTkKp58v3OqWiY6YWctuEUt1VPeNgqLco9UX5NqPUl+Q7pNRs5JsNt1eabq/qWS7SHdHcCkRbi1xxcKHiksUFry8w1dsAuRzddVt+z8RAfa6oc9HeDLTXegMtQ0fnYcCfYP6CXr8Q8nfRmQ7FVqDYKrR3Doqdg/aap1hPaakR/el3vX6T0R/Lq+tU9YOMep+2ZKjzH9Ulg1dPk/kkQF7VVWoUPZnlIxLrD2x1W/5vupcBjE7+hGgdJtqlXUbeHJPpBQZ6KYbO+M61IfMk1GLk+3/Cw1keipeahhYDvlY4BuNKEWzADIx7WQdDcB0u/5T6u5/mK6ASIoYAnmgasyAwRw3yshDx/V2PeQDAC4BjhOEFIA18XUyW8/YY5flljIkX/TCKRGXhCATQ676LEYlGIlkDL8VkWBWLUWh1L8YQqb4KuZiKeM2LafBqRyyAinrw5eHw6yrUmnUHNi2at2CbL6dNu26+cQWzOTuedduyNWuZKd+wzTyzZNbd4sYZO6m6oFdu2uLLiDS2rRc79mjVat5idumOO1rcpX2vaHXBA8YdWA9lijV4qpxsu6lRs+bxdy67bVO7Fp3atOl1QdG4gt7anObixO6TMs1Js11XF6m6SiidXm5gyqxh1YHc/Z5FO1aMkZUSyJp9b9O4YN81sOl2JAqL9WJSIiZm5AlZo+4yAEB5T+aXv7P4hx/28wA=) format("woff2");font-weight:400 800}
+/* Heavy weights of many system fonts have no Hebrew, Arabic and so on: use their bold there. */
+@font-face{font-family:Rest;src:local("Segoe UI Bold"),local("Arial Bold");font-weight:700 900}
+:root{--ink:#14213D;--sun:#FFC933;--sun2:#FFBC14;--felt:#0C7A66;--felt2:#0A5F51;--line:#2FA38C;--hot:#FF5438;--sky:#5B6CFF;--paper:#fff;--spade:#14213D;--heart:#E3271E;--diam:#1C62F2;--club:#0A8047;
+ font-size:min(100vw/80,100dvh/50);font-family:"Baloo 2",Rest,"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;color:var(--ink)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--sun)}
+button,input,.btn{font:inherit;color:inherit}
+button,.btn{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:.25rem solid #fff;outline-offset:.12rem;box-shadow:0 0 0 .5rem var(--ink)}
+#stage{position:relative;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage>*{position:absolute}
+#rays{inset:-20%;background:repeating-conic-gradient(var(--sun) 0 9deg,var(--sun2) 9deg 18deg);transform-origin:50% 42%;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#felt{left:50%;top:36%;width:max(118vw,56rem);height:75rem;translate:-50% 0;border-radius:50%/42%;background:var(--felt);border:1rem solid var(--ink);box-shadow:inset 0 0 0 .65rem var(--felt2),inset 0 0 0 .9rem var(--line)}
+#guy{left:50%;top:calc(36% - 19.6rem);width:21.2rem;height:20.2rem;translate:-50% 0}
+.hit #stage{animation:hit .34s}@keyframes hit{20%{transform:translate(-.6rem,.4rem)}45%{transform:translate(.5rem,-.3rem)}70%{transform:translate(-.25rem,.12rem)}}
+
+/* players */
+.tag{background:var(--ink);color:#fff;border-radius:1.15rem;padding:.4rem 1.2rem .35rem;min-width:9.500rem;line-height:1.15}
+.tag .who{font-size:1.15rem;display:flex;align-items:center;gap:.4rem}.stack{display:block;font-size:2.1rem;font-weight:800;color:var(--sun);font-feature-settings:"tnum";line-height:1.1}
+.last{font-size:1rem;font-weight:600;min-height:1.2rem;color:#C9D3EC;white-space:nowrap}
+.dealer{font-style:normal;display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:#fff;color:var(--ink);font-size:.95rem;font-weight:800;line-height:1}
+#t1{left:2rem;top:1.6rem}#t0{left:2rem;bottom:1.6rem;padding-left:6.6rem;min-width:15.500rem}
+#me{position:absolute;left:-.1rem;bottom:0;width:6.8rem;height:7.6rem;clip-path:inset(-8rem -4rem 0 -4rem round 0 0 0 1.15rem)}
+.on::after{content:"";position:absolute;inset:-.45rem;border:.28rem solid #fff;border-radius:1.5rem;animation:ring 1.1s ease-in-out infinite alternate;pointer-events:none}@keyframes ring{to{opacity:.25}}
+#bubble,#mybubble{background:#fff;border:.32rem solid var(--ink);border-radius:1.7rem;padding:.65rem 1.4rem .6rem;font-size:1.55rem;line-height:1.14;max-width:23rem;overflow-wrap:anywhere;z-index:6;animation:say .24s cubic-bezier(.3,1.6,.6,1)}
+#bubble{left:calc(50% + 11rem);top:5.6rem;transform-origin:0 80%}#bubble::after{content:"";position:absolute;left:-1.95rem;bottom:1.1rem;border:.8rem solid transparent;border-right:1.2rem solid var(--ink)}
+#bubble.long{font-size:1.2rem}#mybubble{left:2rem;bottom:10.6rem;font-size:1.2rem;max-width:18rem;transform-origin:20% 100%}
+@keyframes say{from{transform:scale(.3);opacity:0}}
+#slam{left:2.2rem;top:19%;font-weight:800;font-size:6rem;line-height:.8;color:#fff;-webkit-text-stroke:.9rem var(--ink);paint-order:stroke fill;transform:rotate(-7deg);pointer-events:none;z-index:5}
+#slam small{display:block;font-size:2.9rem;color:var(--hot);margin-top:1rem}
+
+/* top right */
+#top{right:1.6rem;top:1.6rem;display:flex;gap:.6rem;align-items:center;z-index:7}
+#info{font-size:1.1rem;line-height:1.15;text-align:right;margin-right:.5rem;font-weight:700}
+.ic{width:3rem;height:3rem;border-radius:.95rem;border:.25rem solid var(--ink);background:#fff;display:grid;place-items:center;padding:0;flex:none}
+.ic svg,#send svg{width:1.6rem;height:1.6rem;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* cards */
+.cards{display:flex;gap:.7rem;--w:5.4rem}
+.cd{width:var(--w);height:calc(var(--w)*1.4);perspective:40rem;flex:none;position:relative;transition:transform .25s,opacity .25s}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .3s cubic-bezier(.4,.1,.3,1)}.down .in{transform:rotateY(180deg)}
+.f,.k{position:absolute;inset:0;border-radius:calc(var(--w)*.13);border:.25rem solid var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
+.cd::before{content:"";position:absolute;inset:.4rem 0 -.42rem;border-radius:calc(var(--w)*.13);background:#0a2b2888}
+.f b{position:absolute;left:8%;top:-1%;font-size:calc(var(--w)*.52);font-weight:800;line-height:1.1;letter-spacing:-.06em}.f svg{position:absolute;width:56%;right:7%;bottom:6%;fill:currentColor}
+.k{transform:rotateY(180deg);background:var(--hot);box-shadow:inset 0 0 0 calc(var(--w)*.055) #fff}.k::after{content:"";position:absolute;inset:24%;background:var(--sun);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.su-s{color:var(--spade)}.su-h{color:var(--heart)}.su-d{color:var(--diam)}.su-c{color:var(--club)}
+.slot{width:var(--w);height:calc(var(--w)*1.4);border-radius:calc(var(--w)*.13);background:var(--felt2);border:.25rem dashed var(--line);flex:none;position:relative}.slot .cd{position:absolute;left:-.25rem;top:-.25rem}
+.lit{transform:translateY(-.8rem)}.lit .f{box-shadow:0 0 0 .3rem var(--sun)}.dim .f{filter:brightness(.68) saturate(.6)}
+.made .f{box-shadow:0 0 0 .22rem var(--sun)}
+#made{left:50%;bottom:6.1rem;translate:-50% 0;z-index:4;background:var(--sun);border:.22rem solid var(--ink);border-radius:9rem;padding:0 .9rem;font-size:1.1rem;font-weight:800;line-height:1.5;white-space:nowrap}
+#his{left:50%;top:calc(36% - 4.1rem);translate:-50% 0;--w:4.5rem;gap:.4rem;z-index:2;transition:transform .3s}#his.open{transform:scale(1.18)}
+#his .cd:first-child .in,#his .cd:first-child::before{rotate:-5deg}#his .cd:last-child .in,#his .cd:last-child::before{rotate:5deg}
+#board{left:50%;top:46.500%;translate:-50% 0;z-index:1}
+#mine{left:50%;bottom:6.5rem;translate:-50% 0;--w:6.8rem;gap:0;z-index:2}#mine .cd:first-child{rotate:-6deg;translate:.4rem 0}#mine .cd:last-child{rotate:6deg;translate:-.4rem 0}#mine .cd:hover{z-index:1}
+#mine.gone .cd,#his.gone .cd{transform:translateY(3rem) scale(.8);opacity:0}
+
+/* chips, pot, status */
+.pile{display:inline-flex;align-items:flex-end;gap:.15rem}.pile svg{width:2.5rem;height:3.6rem;overflow:visible}
+#pot{right:calc(50% + 17.500rem);top:47.800%;display:grid;justify-items:center;gap:.3rem}#pot b,.bet b{background:var(--sun);border:.25rem solid var(--ink);border-radius:9rem;padding:0 1.1rem;font-size:1.5rem;font-weight:800;line-height:1.35;font-feature-settings:"tnum";white-space:nowrap}
+.bet{display:grid;justify-items:center;gap:.25rem}.bet b{background:#fff;font-size:1.2rem;padding:0 .8rem}.bet .pile svg{width:2.1rem;height:3rem}
+#b1{left:calc(50% + 17.500rem);top:47.800%}#b0{left:calc(50% - 15.500rem);bottom:9rem}
+#status{left:50%;top:61.600%;translate:-50% 0;color:#fff;font-size:1.4rem;font-weight:700;text-align:center;white-space:nowrap;line-height:1.2}
+#status.big{background:#fff;color:var(--ink);border:.28rem solid var(--ink);border-radius:1.2rem;padding:.25rem 1.3rem .15rem;z-index:4;white-space:normal;width:max-content;max-width:46rem;top:60.8%}.done #mine{bottom:5.6rem}
+#status small{display:block;font-size:1.05rem;font-weight:600;line-height:1.1}
+#odds{left:50%;top:62.500%;translate:-50% 0;width:29rem;height:2.5rem;background:var(--sky);border:.28rem solid var(--ink);border-radius:9rem;overflow:hidden;z-index:3;color:#fff;font-size:1.25rem;font-weight:800;line-height:2rem}
+#odds i{position:absolute;inset:0;width:50%;background:var(--hot);border-right:.28rem solid var(--ink);transition:width .5s cubic-bezier(.3,1.3,.6,1)}#odds span{position:absolute;top:0;font-feature-settings:"tnum"}.o0{left:1.1rem}.o1{right:1.1rem}
+
+/* controls */
+.row{display:flex;gap:.9rem;justify-content:center}
+.row button,.btn{border:.3rem solid var(--ink);border-radius:1.25rem;height:3.9rem;padding:0 1.4rem;background:#fff;font-size:1.6rem;font-weight:800;box-shadow:0 .4rem 0 var(--ink);white-space:nowrap;transition:transform .06s,box-shadow .06s}
+.row button:active{transform:translateY(.4rem);box-shadow:0 0 0 var(--ink)}.row button.hot{background:var(--hot);color:#fff;text-shadow:0 .1rem 0 #7a1405}
+.row button:disabled{background:#0A5F51;color:#8FC9BC;box-shadow:none;transform:translateY(.4rem);cursor:default;text-shadow:none}
+@media(hover:hover){.row button:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-.12rem);box-shadow:0 .52rem 0 var(--ink)}}
+#acts,#next{left:50%;bottom:1.5rem;translate:-50% 0;width:41rem;z-index:3}#acts button{flex:1}#acts #raise{flex:1.25}#next #deal{flex:1.4}#next button{flex:1}
+#sizes{right:1.6rem;bottom:6.7rem;width:25.500rem;display:grid;grid-template-columns:1fr 5.4rem;gap:.7rem .8rem;align-items:center;z-index:3}
+#presets{grid-column:1/-1;display:flex;gap:.45rem}#presets button{flex:1;height:2.75rem;border-radius:.85rem;border:.22rem solid var(--ink);background:var(--felt2);color:#fff;font-size:1.1rem;font-weight:700;padding:0}#presets button.sel{background:var(--sun);color:var(--ink)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:2.4rem;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.85rem;border-radius:9rem;background:var(--felt2);border:.2rem solid var(--ink)}input[type=range]::-moz-range-track{height:.5rem;border-radius:9rem;background:var(--felt2);border:.2rem solid var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2.1rem;height:2.1rem;margin-top:-.82rem;border-radius:50%;border:.28rem solid var(--ink);background:var(--hot)}input[type=range]::-moz-range-thumb{width:1.6rem;height:1.6rem;border-radius:50%;border:.28rem solid var(--ink);background:var(--hot)}
+#size,#msg{height:2.9rem;border:.25rem solid var(--ink);border-radius:.95rem;background:#fff;padding:0 .8rem;min-width:0;user-select:text;-webkit-user-select:text}#size{text-align:center;font-size:1.3rem;font-weight:800;padding:0 .2rem}
+#talk{right:1.6rem;bottom:1.9rem;width:16.500rem;display:flex;gap:.45rem;z-index:3}#msg{flex:1;width:0;font-size:1.05rem;font-weight:600}
+#emoteb,#send{width:2.9rem;height:2.9rem;flex:none;border:.25rem solid var(--ink);border-radius:.95rem;background:var(--sun);padding:0;display:grid;place-items:center;overflow:hidden}#emoteb .who-svg{width:2.5rem;height:2.5rem;translate:0 .2rem}#send{background:#fff;display:none}#talk:focus-within #send{display:grid}#talk:focus-within{width:25.500rem}
+#emotes{right:1.6rem;bottom:5.4rem;width:35rem;max-height:62%;overflow:auto;background:var(--sun);border:.3rem solid var(--ink);border-radius:1.4rem;padding:.7rem;display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;z-index:9}
+#emotes button{border:0;border-radius:.9rem;background:#ffffff66;padding:.3rem .1rem .2rem;font-size:.86rem;font-weight:700;line-height:1.1}#emotes button:hover{background:#fff}#emotes .face{height:3.3rem;pointer-events:none;clip-path:inset(-1rem -1rem 0)}
+#rain{inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.fly{position:absolute;z-index:9;width:2.1rem;height:3rem;pointer-events:none;left:0;top:0}
+.waiting #acts,.waiting #next,.waiting #pot,.waiting #his,.waiting .tag,.waiting #talk,.waiting #top{visibility:hidden}
+
+/* sheets */
+.sheet{position:absolute;left:50%;top:57%;translate:-50% 0;width:43rem;background:#fff;border:.4rem solid var(--ink);border-radius:2rem;padding:1.3rem 2rem 2rem;text-align:center;z-index:10;box-shadow:0 .7rem 0 var(--ink);animation:up .4s cubic-bezier(.3,1.35,.6,1)}@keyframes up{from{transform:translateY(18rem);opacity:0}}
+.sheet h1{font-size:3.4rem;line-height:1.05;font-weight:800;text-wrap:balance}.sheet p{font-size:1.35rem;font-weight:600;line-height:1.3;margin:.5rem 0 1.4rem}
+dialog{border:.35rem solid var(--ink);border-radius:1.6rem;padding:0;background:#fff;color:var(--ink);margin:auto;width:min(46rem,calc(100vw - 2rem));max-height:calc(100dvh - 2.4rem);overflow:hidden;font-weight:600;font-size:max(15px,1.1rem)}dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#14213Dbb}dialog header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem .6rem 1.4rem;background:var(--sun);border-bottom:.3rem solid var(--ink)}
+dialog h2{font-size:1.9rem;font-weight:800;line-height:1.1}dialog h3{font-size:1.3rem;font-weight:800;margin-bottom:.3rem}dialog .body{overflow:auto;align-content:start;padding:1.1rem 1.4rem 1.6rem;display:grid;gap:1.5rem;overscroll-behavior:contain}
+#review{width:min(74rem,calc(100vw - 2rem));height:calc(100dvh - 2.4rem)}#review .body{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2rem;flex:1;align-items:start}
+table{border-collapse:collapse;width:100%;font-feature-settings:"tnum"}th,td{text-align:left;padding:.2rem .8rem .2rem 0}th{font-weight:800}tr+tr td,thead+tbody td{border-top:2px solid #E6E9F2}
+.small{font-size:max(13px,.95rem);color:#4C5876;margin-top:.4rem}#log{list-style:none;padding:0;line-height:1.5}#log .st{font-weight:800;margin-top:.25rem}
+.opt{display:flex;gap:.7rem;align-items:center;min-height:2.6rem;cursor:pointer}.opt input{width:1.5rem;height:1.5rem;accent-color:var(--hot)}.btn{display:inline-flex;align-items:center;height:3rem;font-size:1.15rem;text-decoration:none;margin-top:.7rem}
+kbd{font:inherit;font-weight:800;border:2px solid var(--ink);border-radius:.4rem;padding:0 .45rem;margin-left:.5rem;background:#F3F5FB}.keys p{line-height:2.1}
+.mini{display:inline-flex;gap:.2rem;vertical-align:middle}.mini i{font-style:normal;font-weight:800;border:2px solid var(--ink);border-radius:.4rem;padding:0 .3rem;background:#fff;display:inline-flex;align-items:center;gap:.1rem;line-height:1.5}.mini svg{width:.85em;height:.85em;fill:currentColor}
+.seenrow{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:.35rem 0;border-top:2px solid #E6E9F2}
+#coach h3{font-size:1.6rem}.note{padding:.8rem 0;border-top:3px solid var(--ink)}.note b{font-size:1.25rem;font-weight:800;display:block;line-height:1.2}.note p{line-height:1.45}.note button{border:0;background:none;padding:.3rem 0;font-weight:800;color:#2D3FE0;text-decoration:underline}
+#coach .practice{background:var(--sun);border-radius:1rem;padding:.8rem 1.1rem;margin-top:.8rem}#coach .wait{display:flex;gap:1rem;align-items:center}#coach .wait .face{width:7rem;height:7rem;flex:none}
+#hands summary::before{content:"";width:.6rem;height:.6rem;border:solid var(--ink);border-width:0 .2rem .2rem 0;rotate:-45deg;transition:rotate .15s}#hands [open]>summary::before{rotate:45deg}
+#hands details{border-top:2px solid #C9D0E2;scroll-margin-top:1rem}#hands summary{display:grid;grid-template-columns:1rem 1.6rem auto auto 1fr auto;gap:.6rem;align-items:center;min-height:3rem;cursor:pointer;list-style:none}#hands summary::-webkit-details-marker{display:none}
+#hands .net{font-weight:800;font-feature-settings:"tnum"}.up{color:#0A8047}.dn{color:#C41E16}.flag{font-size:max(13px,.95rem);font-weight:800}#hands ol{list-style:none;padding:.2rem 0 1rem;line-height:1.4}#hands li{padding:.3rem 0}#hands li small{display:block;color:#4C5876;font-size:max(13px,.95rem)}#hands .bd{padding:.2rem 0}
+.bubble{transition:none}
+
+/* phones, upright */
+@media(max-width:700px) and (orientation:portrait){
+ :root{font-size:min(100vw/24.4,100dvh/52.75)}
+ #felt{top:29%;width:46rem;height:60rem}#guy{top:calc(29% - 12.7rem);width:13.7rem;height:13rem}
+ .tag{padding:.3rem .8rem .2rem;min-width:7.4rem;border-radius:1rem}.stack{font-size:1.65rem}.tag .who{font-size:1rem}.last{font-size:.88rem}
+ #t1{left:.7rem;top:.7rem;max-width:9.6rem;overflow:hidden}#t0{left:.6rem;bottom:15.1rem;padding:.3rem .5rem .2rem .7rem;min-width:0;width:6.9rem}#t0 .last{white-space:normal;line-height:1.05;min-height:1.9rem}#me{left:.7rem;bottom:calc(100% - .1rem);width:4rem;height:3.9rem;clip-path:inset(-8rem -4rem 0 -4rem)}
+ #top{right:.7rem;top:.7rem;gap:.4rem}#info{font-size:.95rem;width:min-content}#info .more{display:none}.ic{width:2.75rem;height:2.75rem}
+ #bubble{left:auto;right:.7rem;top:3.9rem;max-width:13rem;font-size:1.15rem;padding:.4rem .9rem;border-radius:1.2rem}#bubble.long{font-size:.98rem}#bubble::after{left:2rem;bottom:-1.85rem;border:.7rem solid transparent;border-top:1.1rem solid var(--ink)}
+ #mybubble{left:.7rem;bottom:24.5rem;font-size:1.05rem;max-width:15rem}
+ #slam{left:.6rem;top:23.5%;font-size:3rem;-webkit-text-stroke-width:.7rem}#slam small{font-size:1.9rem;margin-top:.6rem}
+ #his{top:calc(29% - 2.5rem);--w:3.3rem}.bet,#pot{display:flex;align-items:center;gap:.35rem}#pot{right:auto;left:.8rem;top:34.2%}#pot b{font-size:1.2rem;padding:0 .8rem}#pot .pile svg,.bet .pile svg{width:1.6rem;height:2.3rem}#pot .pile svg:nth-child(n+3),.bet .pile svg:nth-child(n+3){display:none}
+ #b1{left:auto;right:.8rem;top:34.2%}#b0{left:auto;right:.35rem;bottom:15.5rem;flex-direction:column}.bet b{font-size:1.1rem}
+ #board{top:39.4%;--w:4.2rem;gap:.35rem}#status{top:51%;font-size:1.15rem}#status small{font-size:1rem}#status.big{top:51%;width:23rem;max-width:none;font-size:1.2rem;padding:.2rem .7rem .1rem}#odds{top:51.5%;width:22.8rem;height:2.2rem;line-height:1.75rem}
+ #mine{bottom:15.2rem;left:55.5%;--w:5.4rem}.done #mine{bottom:13.6rem}
+ #made{bottom:14.5rem;left:55.5%;font-size:1rem;padding:0 .7rem}
+ #acts,#next{left:.8rem;right:.8rem;width:auto;translate:none;bottom:4.7rem;gap:.55rem}.row button{height:3.4rem;padding:0 .4rem;font-size:1.25rem;border-radius:1.05rem}
+ #sizes{left:.8rem;right:.8rem;bottom:8.9rem;width:auto;grid-template-columns:1fr 1.4fr 4.4rem;gap:.35rem}#presets{gap:.3rem;grid-column:1/-1}#presets button{height:2.6rem;font-size:1rem}#slide{grid-column:1/3}#size{height:2.4rem;font-size:1.15rem}
+ #talk,#talk:focus-within{left:.8rem;right:.8rem;width:auto;bottom:.8rem}#msg{font-size:16px}
+ #emotes{left:.6rem;right:.6rem;bottom:4.2rem;width:auto;grid-template-columns:repeat(4,1fr);max-height:28rem}#emotes button{font-size:.9rem;min-height:4.8rem}
+ .sheet{width:calc(100% - 1.6rem);top:51%;padding:1rem 1rem 1.5rem}.sheet h1{font-size:2.3rem}.sheet p{font-size:1.1rem}.sheet .row{flex-direction:column-reverse}
+ #review .body{grid-template-columns:minmax(0,1fr)}.keys{display:none}#hands summary{grid-template-columns:1rem 1.5rem auto auto 1fr;padding:.4rem 0}#hands .flag:empty{display:none}#hands .flag{grid-column:3/-1;grid-row:2}#hands .net{text-align:right;grid-column:5;grid-row:1}
+}
+/* phones, on the side */
+@media(max-height:500px) and (orientation:landscape){
+ :root{font-size:min(100vw/52.75,100dvh/24.4)}
+ #felt{top:21%;left:78%;width:84rem;height:50rem}#guy{left:9.5rem;top:4.2rem;width:10rem;height:9.5rem}
+ .tag{padding:.2rem .8rem .1rem;min-width:6.5rem;border-radius:.9rem}.stack{font-size:1.5rem}.tag .who{font-size:.95rem}.last{font-size:.85rem}#t1{left:.7rem;top:.6rem}#t0{left:.7rem;bottom:.6rem;padding-left:4.4rem;min-width:11rem}#me{width:4.4rem;height:4.6rem}
+ #top{top:.6rem;right:.7rem;gap:.4rem}.ic{width:2.6rem;height:2.6rem}#info{font-size:.9rem}#info .more{display:none}
+ #bubble{left:15.5rem;top:.6rem;font-size:1.05rem;max-width:19rem;padding:.3rem .9rem;border-radius:1rem;z-index:8}#bubble.long{font-size:.9rem}#bubble::after{bottom:.4rem}#mybubble{bottom:6.4rem;left:.7rem;font-size:1rem}
+ #slam{left:14.8rem;top:3%;font-size:2.7rem;-webkit-text-stroke-width:.6rem}#slam small{display:none}
+ #his{left:9.5rem;top:11.2rem;--w:3rem}#b1{left:12.8rem;top:12rem}#pot{right:.7rem;top:9rem;display:flex;align-items:center}#pot b{font-size:1.15rem}#pot .pile svg{width:1.5rem;height:2.1rem}#pot .pile svg:nth-child(n+3){display:none}
+ #board{left:29.5rem;top:5.6rem;--w:4rem;gap:.35rem}#status{left:29.5rem;top:11.8rem;font-size:1.1rem}#status small{font-size:.95rem}#status.big{top:11.7rem;font-size:1.1rem;max-width:25rem}#odds{left:29.5rem;top:11.9rem;width:20rem;height:2rem;line-height:1.5rem}
+ #mine,.done #mine{left:18.5rem;bottom:.7rem;--w:4.6rem}#b0{left:12rem;bottom:7.2rem}.bet .pile{display:none}.bet b{font-size:1rem}
+ #made{left:18.5rem;bottom:.3rem;font-size:.95rem;padding:0 .6rem}
+ #acts,#next{left:auto;right:.8rem;translate:none;width:26.5rem;bottom:.8rem;gap:.5rem}.row button{height:3rem;font-size:1.15rem;padding:0 .5rem}
+ #sizes{right:.8rem;bottom:4.4rem;width:26.5rem;grid-template-columns:auto 1fr 4rem;gap:.4rem}#presets{grid-column:1/-1;gap:.3rem}#presets button{height:2.3rem;font-size:.95rem}#slide{grid-column:1/3}#size{height:2.3rem;font-size:1.05rem}
+ #talk,#talk:focus-within{right:.8rem;top:3.7rem;bottom:auto;width:11.5rem}#msg{font-size:16px}#emotes{right:.7rem;top:6.8rem;bottom:.6rem;max-height:none;width:32rem}
+ .sheet{top:8%;width:36rem;padding:.7rem 1.2rem 1.2rem}.sheet h1{font-size:2rem}.sheet p{font-size:1rem;margin-bottom:.7rem}
+}
+@media(prefers-reduced-motion:reduce){#rays,.on::after,#bubble,#mybubble,.sheet,.hit #stage{animation:none}.in,.cd,#odds i,#his{transition:none}}
+/* The character. Moves are transform only, and stop when the system asks for less motion. */
+.who-svg{display:block;width:100%;height:100%;overflow:visible}
+.who-svg g,.who-svg path{transform-box:view-box}
+.mover{transform-origin:210px 440px;animation:breathe 3.6s ease-in-out infinite}
+.eye{transition:transform .16s}.el{transform-origin:158px 212px}.er{transform-origin:262px 212px}
+.pupil{transition:transform .22s cubic-bezier(.3,1.5,.6,1)}.el .pupil{transform-origin:158px 212px}.er .pupil{transform-origin:262px 212px}
+.eyes{transform-origin:210px 212px;animation:blink 5.2s infinite}
+.brows path{transition:transform .18s}.bl{transform-origin:151px 142px}.br{transform-origin:269px 142px}
+.hand{transition:transform .26s cubic-bezier(.3,1.35,.6,1)}
+.hat{transform-origin:350px 160px;transition:transform .25s}.lk-respect .hat{transform:translate(8px,-46px) rotate(14deg)}
+.alt{transform-origin:210px 212px;animation:pop .2s}.mouth{transform-origin:210px 300px;animation:pop .2s}
+.spin{animation:spin 1s linear infinite;transform-box:fill-box!important;transform-origin:center}
+.tear{animation:tear 1.1s ease-in infinite}.t2{animation-delay:.45s}.pop{animation:pop .3s cubic-bezier(.3,1.8,.6,1);transform-origin:300px 100px}
+.puff{animation:puff .5s ease-in-out infinite alternate;transform-origin:210px 110px}.zzz{animation:rise 2.2s ease-in-out infinite}.rise{animation:rise 1.1s ease-in-out infinite}
+.drop{animation:drop .34s cubic-bezier(.3,1.4,.6,1)}.flip{animation:chip .7s ease-in-out infinite;transform-origin:352px 190px}
+.mv-bounce .mover{animation:bounce .42s ease-in-out infinite}.mv-giggle .mover{animation:giggle .16s ease-in-out infinite alternate}
+.mv-sway .mover{animation:sway 1.6s ease-in-out infinite alternate}.mv-tilt .mover{animation:tilt .3s forwards}.mv-lean .mover{animation:lean .5s forwards}
+.mv-jump .mover{animation:jump .5s cubic-bezier(.2,1.4,.5,1)}.mv-shake .mover{animation:shake .12s linear infinite}.mv-tremble .mover{animation:tremble .1s linear infinite alternate}
+.mv-droop .mover{animation:droop .5s forwards}.mv-sob .mover{animation:sob .5s ease-in-out infinite alternate}.mv-slam .mover{animation:slam .5s cubic-bezier(.2,1.5,.5,1)}
+.mv-shrug .mover{animation:shrug .8s}.mv-stretch .mover{animation:stretch 1.8s ease-in-out}.mv-snore .mover{animation:snore 2.6s ease-in-out infinite}
+.mv-dance .mover{animation:dance .8s ease-in-out infinite}.mv-bow .mover{animation:bow 1.4s ease-in-out}
+.hd-clap .hl{animation:clapl .22s ease-in-out infinite alternate}.hd-clap .hr{animation:clapr .22s ease-in-out infinite alternate}.hd-wave .hr{animation:wave .3s ease-in-out infinite alternate}
+@keyframes breathe{50%{transform:scale(1.012,.985)}}@keyframes blink{0%,95%,100%{transform:none}97.500%{transform:scaleY(.06)}}
+@keyframes pop{from{transform:scale(.4)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes tear{from{transform:translateY(-8px);opacity:1}to{transform:translateY(84px);opacity:.2}}
+@keyframes puff{to{transform:scale(1.14)}}@keyframes rise{0%{transform:translateY(24px);opacity:0}40%{opacity:1}100%{transform:translateY(-34px);opacity:0}}@keyframes drop{from{transform:translateY(-190px)}}
+@keyframes chip{0%,100%{transform:translateY(0) scaleY(1)}25%{transform:translateY(-76px) scaleY(.1)}50%{transform:translateY(-110px) scaleY(1)}75%{transform:translateY(-70px) scaleY(.1)}}
+@keyframes bounce{0%,100%{transform:scale(1.04,.95)}50%{transform:translateY(-22px) scale(.97,1.04)}}@keyframes giggle{from{transform:rotate(-1.500deg)}to{transform:rotate(1.500deg) translateY(-9px)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes tilt{to{transform:rotate(5deg)}}@keyframes lean{to{transform:translateX(-18px) rotate(-6deg)}}
+@keyframes jump{0%{transform:scale(1.06,.9)}45%{transform:translateY(-46px) scale(.95,1.08)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes tremble{to{transform:translateX(4px)}}
+@keyframes droop{to{transform:translateY(20px) scale(1.03,.95) rotate(-3deg)}}@keyframes sob{to{transform:translateY(12px) scale(1.02,.97)}}@keyframes slam{0%{transform:translateY(-60px)}50%{transform:translateY(16px) scale(1.08,.9)}}
+@keyframes shrug{40%,70%{transform:translateY(-16px) scale(.98,1.03)}}@keyframes stretch{50%{transform:translateY(-20px) scale(.96,1.06)}}@keyframes snore{50%{transform:translateY(14px) scale(1.04,.95)}}
+@keyframes dance{0%,100%{transform:rotate(-7deg) translateY(0)}25%,75%{transform:translateY(-20px)}50%{transform:rotate(7deg)}}@keyframes bow{40%,65%{transform:translateY(36px) scale(1.05,.9)}}
+@keyframes clapl{from{translate:-34px 0}}@keyframes clapr{from{translate:34px 0}}@keyframes wave{from{rotate:-16deg}to{rotate:16deg}}
+@media(prefers-reduced-motion:reduce){.who-svg *{animation:none!important;transition:none!important}}
+#learnb{font-size:1.9rem;font-weight:800;line-height:1}
+.lesson #status:empty,.lesson .stack,.lesson #sizes{display:none}.lesson .tag .last{font-size:1.15rem;min-height:1.4rem;white-space:normal;line-height:1.1}.lesson .tag{max-width:17rem}
+#lesson{left:calc(50% + 11rem);right:1.6rem;top:5.4rem;background:#fff;border:.32rem solid var(--ink);border-radius:1.5rem;padding:.7rem 1.2rem .8rem;z-index:6}
+#lesson::before{content:"";position:absolute;left:-1.95rem;top:3.4rem;border:.8rem solid transparent;border-right:1.2rem solid var(--ink)}
+#lesson header{display:flex;align-items:center;gap:.6rem;font-size:1.05rem;padding-bottom:.4rem;margin-bottom:.4rem;background:linear-gradient(90deg,var(--felt) calc(var(--done,0)*100%),#DDE3F0 0) bottom/100% .3rem no-repeat}
+#lwhere{background:var(--ink);color:#fff;border-radius:9rem;padding:0 .7rem;line-height:1.6;flex:none}#ltitle{flex:1;font-weight:800;line-height:1.1}
+#lplay{border:0;background:none;color:#2D3FE0;text-decoration:underline;font-weight:800;font-size:.95rem;min-height:2rem;padding:0 .2rem;flex:none;max-width:9rem;line-height:1.1}
+#ltext,#lwhy{font-size:1.22rem;font-weight:600;line-height:1.27;overflow-wrap:anywhere}#lwhy{border-radius:.9rem;padding:.45rem .8rem;margin-top:.5rem;font-weight:700}
+#lwhy.yes{background:#C9F2DF}#lwhy.no{background:#FFE0D6}#lesson.solved #ltext{display:none}#lesson.solved #lwhy{margin-top:0;font-size:1.3rem}
+#picks{left:50%;bottom:1.5rem;translate:-50% 0;width:41rem;z-index:3}#picks button{flex:1;font-size:1.35rem;line-height:1.05;white-space:normal;min-width:0}
+.lesson #bubble{left:auto;right:calc(50% + 11rem);max-width:21rem;top:8rem}.lesson #bubble::after{left:auto;right:-1.95rem;border:.8rem solid transparent;border-left:1.2rem solid var(--ink)}
+#ltrack{list-style:none;padding:0;margin:.8rem 0 1.2rem;font-size:1.15rem;font-weight:600;line-height:1.7;display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;text-align:start;color:#4C5876}#ltrack li::before{content:"";display:inline-block;width:.9rem;height:.9rem;border:.2rem solid var(--ink);border-radius:50%;margin-inline-end:.6rem;vertical-align:-.1rem}#ltrack .ok{color:var(--ink)}#ltrack .ok::before{background:var(--felt)}#ltrack .next{color:var(--ink);font-weight:800}#ltrack .next::before{background:var(--sun)}
+#ranks{list-style:none;padding:0}#ranks li{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.32rem .6rem;border-top:2px solid #E6E9F2}#ranks b{font-weight:800;display:block;line-height:1.15}#ranks small{color:#4C5876;font-size:max(13px,.92rem)}
+#ranks .now{background:var(--sun);border-radius:.8rem}#ranks .now small{color:var(--ink);font-weight:800}#ranks .off{opacity:.3}
+#school{display:grid;gap:.5rem;margin-top:.6rem}#school button{display:flex;gap:.7rem;align-items:center;text-align:start;border:.2rem solid var(--ink);border-radius:.9rem;background:#fff;padding:.4rem .8rem;min-height:max(44px,2.8rem);font-weight:800}#school i{font-style:normal;background:#DDE3F0;border-radius:50%;width:1.9rem;height:1.9rem;display:grid;place-items:center;flex:none}#school .ok i{background:var(--felt);color:#fff}
+@media(hover:hover){#school button:hover{background:#F3F5FB}}
+@media(max-width:700px) and (orientation:portrait){
+ .lesson #felt{top:22%}.lesson #guy{top:calc(22% - 9.9rem);width:10.7rem;height:10.2rem}.lesson #his{top:calc(22% - 2.6rem);--w:3.1rem}
+ .lesson #board{top:31%;--w:3.9rem}.lesson #pot{top:26%}.lesson #b1{top:26%}.lesson #odds{top:42.3%}
+ .lesson #mine{bottom:auto;top:24.6rem;left:54%;--w:4.4rem}.lesson #b0{bottom:auto;top:26rem;right:1.4rem}
+ .lesson #t0{bottom:auto;top:24.9rem;width:7.4rem}.lesson #pot .pile,.lesson #b1 .pile{display:none}#ranks small{line-height:1.2;display:block}#ranks li{padding:.35rem .4rem}#learn .mini{gap:.1rem}#learn .mini i{padding:0 .18rem;border-width:1.5px;font-size:.92rem}#learn .body{grid-template-columns:minmax(0,1fr);padding-inline:1rem}.lesson #me{display:none}.lesson .tag .last{font-size:.98rem;white-space:normal;line-height:1.1}
+ #lesson,.lesson #lesson{left:.6rem;right:.6rem;top:auto;bottom:8.6rem;padding:.4rem .8rem .5rem;border-radius:1.2rem;border-width:.25rem;max-height:14rem;overflow:auto}#lesson::before{display:none}
+ #lesson header{font-size:.92rem;margin-bottom:.25rem;padding-bottom:.35rem}#lplay{font-size:.88rem}#ltext,#lwhy{font-size:1.04rem;line-height:1.22}#lesson.solved #lwhy{font-size:1.1rem}#lwhy{padding:.3rem .6rem;margin-top:.3rem}
+ #picks{left:.8rem;right:.8rem;width:auto;translate:none;bottom:4.7rem;gap:.55rem}#picks button{font-size:1.1rem}
+ .lesson #bubble{right:.7rem;left:auto;top:3.9rem;max-width:12rem}.lesson #bubble::after{left:2rem;right:auto;border:.7rem solid transparent;border-top:1.1rem solid var(--ink)}
+ #ltrack{grid-template-columns:1fr;font-size:1.05rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #lesson{left:24.5rem;right:.7rem;top:auto;bottom:4.4rem;padding:.3rem .8rem .35rem;border-radius:1rem;border-width:.22rem;max-height:9.6rem;overflow:auto}#lesson::before{display:none}
+ #lesson header{font-size:.88rem;margin-bottom:.2rem;padding-bottom:.3rem}#lplay{font-size:.85rem;min-height:1.6rem;max-width:none}#ltext,#lwhy{font-size:.98rem;line-height:1.18}#lwhy{padding:.2rem .5rem;margin-top:.25rem}#lesson.solved #lwhy{font-size:1.05rem}
+ #picks{left:auto;right:.8rem;translate:none;width:27.5rem;bottom:.8rem;gap:.5rem}#picks button{font-size:1.05rem}
+ .lesson #board{top:3.9rem;--w:3.6rem;left:33rem}.lesson #pot{top:4.6rem}.lesson #talk{top:auto;bottom:.6rem;right:auto;left:.7rem;width:11rem}.lesson #t0{bottom:4rem}.lesson #me{display:none}.lesson #t0{padding-left:.8rem;max-width:12.6rem}.lesson #odds{top:9.6rem;left:33rem;width:19rem}.lesson:has(.answered) #odds{display:none}.lesson #pot .pile{display:none}.lesson #b0{left:14.6rem;bottom:7.5rem}.lesson #b1{left:13.2rem}
+ .lesson #bubble{left:12rem;right:auto;top:.6rem;max-width:12rem}.lesson #bubble::after{display:none}
+ #ltrack{line-height:1.35;margin:.4rem 0 .7rem;font-size:1rem}
+}
+#gate{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;
+padding:24px;text-align:center;background:#FFC933;color:#14213D;font:600 20px/1.35 "Baloo 2",sans-serif}#gate[hidden]{display:none}
+#gate h1{margin:0;font-size:40px;line-height:1}#gate p{margin:0;max-width:22em}#gate button{font:inherit;font-size:24px;padding:12px 34px;border-radius:18px;
+border:4px solid #14213D;background:#5B6CFF;color:#fff}#gate button[hidden]{display:none}#save,#open,#learn section+section{display:none}</style>
+</head>
+<body class="waiting">
+<main id="stage">
+  <div id="rays"></div>
+  <div id="guy"></div>
+  <div id="felt"></div>
+  <div id="slam" aria-hidden="true"></div>
+  <div id="bubble" dir="auto" hidden></div>
+
+  <section class="tag" id="t1" aria-label="Your AI"><div class="who">Your AI <em class="dealer" id="d1" hidden title="Dealer button">D</em></div><b class="stack" id="s1">0</b><div class="last" id="l1"></div></section>
+  <section class="tag" id="t0" aria-label="You"><div id="me"></div><div class="who">You <em class="dealer" id="d0" hidden title="Dealer button">D</em></div><b class="stack" id="s0">0</b><div class="last" id="l0"></div></section>
+  <div id="mybubble" dir="auto" hidden></div>
+
+  <nav id="top" aria-label="Table options">
+    <div id="info"></div>
+    <button id="learnb" class="ic" aria-label="Help: what beats what, and lessons">?</button>
+    <button id="soundb" class="ic" aria-label="Sound"></button>
+    <button id="bookb" class="ic" aria-label="Notebook: timing, hands and settings"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6"/></svg></button>
+  </nav>
+
+  <div class="cards" id="his"></div>
+  <div class="bet" id="b1"></div>
+  <div id="pot"><span class="pile"></span><b></b></div>
+  <div class="cards" id="board"></div>
+  <div id="odds" hidden><i></i><span class="o0"></span><span class="o1"></span></div>
+  <div id="status" role="status">Waiting for your AI to start a match</div>
+  <div class="bet" id="b0"></div>
+  <div class="cards" id="mine"></div>
+  <div id="made" hidden></div>
+
+  <div id="sizes" hidden><div id="presets"></div><input type="range" id="slide" aria-label="Raise size"><input type="text" inputmode="numeric" id="size" aria-label="Raise to" autocomplete="off"></div>
+  <div class="row" id="acts" hidden><button id="fold">Fold</button><button id="call">Check</button><button id="raise" class="hot">Raise</button></div>
+  <section id="lesson" hidden aria-live="polite"><header><b id="lwhere"></b><span id="ltitle" dir="auto"></span><button id="lplay" type="button" dir="auto"></button></header><p id="ltext" dir="auto"></p><p id="lwhy" dir="auto" hidden></p></section>
+  <div class="row" id="picks" hidden></div>
+  <div class="row" id="next" hidden><button id="show">Show my cards</button><button class="hot" id="deal">Deal next hand</button></div>
+
+  <form id="talk"><button type="button" id="emoteb" aria-label="Gestures" aria-expanded="false"></button><input type="text" id="msg" maxlength="280" dir="auto" placeholder="Table talk" aria-label="Table talk, your AI will read this" autocomplete="off"><button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></form>
+  <div id="emotes" hidden></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+</main>
+
+<section id="final" class="sheet" hidden aria-labelledby="ftitle"><h1 id="ftitle"></h1><p id="ftext"></p><div class="row"><button id="open">Open all cards and coach me</button><button class="hot" id="again">Rematch</button></div></section>
+
+<section id="lend" class="sheet" hidden aria-labelledby="ledone"><h1 id="ledone" dir="auto"></h1><ol id="ltrack"></ol><div class="row"><button id="lreal" dir="auto"></button><button class="hot" id="lagain" dir="auto"></button></div></section>
+
+<dialog id="learn"><header><h2>What beats what</h2><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div class="body">
+  <section><p class="small">Strongest first. Your hand is the best five cards out of your two and the shared five.</p><ol id="ranks"></ol></section>
+  <section><h3>New to poker?</h3><p class="small">Six short lessons on practice hands with all cards open. A running match waits for you.</p><div id="school"></div></section>
+</div></dialog>
+
+<dialog id="notebook"><header><h2>Notebook</h2><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div class="body">
+  <section><h3>This hand</h3><ul id="log"></ul></section>
+  <section><h3>Average thinking time</h3><table><thead><tr><th>Move</th><th>You</th><th>Your AI</th></tr></thead><tbody id="reads"></tbody></table><p class="small">Your AI has exactly the same table. It knows nothing else about how you play.</p></section>
+  <section><h3>Cards you have both seen</h3><div id="seen"></div></section>
+  <section><h3>Table</h3><label class="opt"><input type="checkbox" id="helper">Tell me what I have during the hand</label><label class="opt"><input type="checkbox" id="autodeal">Deal the next hand by itself</label><label class="opt"><input type="checkbox" id="inbb">Show chips in big blinds</label><label class="opt"><input type="checkbox" id="quick">Fast animations</label><a class="btn" id="save" href="/hands.txt" download>Save my hands as text</a></section>
+  <section class="keys"><h3>Keys</h3><p><kbd>F</kbd> fold <kbd>C</kbd> check or call <kbd>R</kbd> raise <kbd>1</kbd> to <kbd>5</kbd> sizes <kbd>↑</kbd><kbd>↓</kbd> change size <kbd>Space</kbd> next hand <kbd>S</kbd> show cards <kbd>T</kbd> talk <kbd>E</kbd> gestures <kbd>N</kbd> notebook <kbd>M</kbd> sound</p></section>
+</div></dialog>
+
+<dialog id="review"><header><h2>All cards open</h2><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div class="body"><section id="coach"></section><section id="hands"></section></div></dialog>
+<div id="gate"><h1>No Peek Poker</h1><p id="gatetext" role="status">Setting the table…</p><button id="sit" hidden>Sit down</button></div><script>try{localStorage.getItem("x")}catch{const m={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=v}}})};window.EMOTE_NAMES="laugh, smug, wink, cool, evil_grin, poker_face, think, suspicious, shocked, mind_blown, sweat, nervous, cry, angry, facepalm, shrug, clap, wave, yawn, sleep, love, money_eyes, chip_trick, dance, beg, cover_eyes, respect, tongue"</script><script>/* The same rules as cards.py, game.py and the match part of table.py, for a page with no server.
+   tests/test_phone.py replays random hands through both and demands equal answers. */
+const Engine = (() => {
+const RANKS = "23456789TJQKA", DECK = [...RANKS].flatMap(r => [..."shdc"].map(s => r + s));
+const HUMAN = 0, AI = 1, SEATS = ["human", "ai"], STREETS = ["preflop", "flop", "turn", "river"], BOARD = [0, 3, 4, 5];
+const WORDS = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "jack", "queen", "king", "ace"];
+const FACE = { T: "10", J: "jack", Q: "queen", K: "king", A: "ace" }, MADE = { 0: 1, 1: 2, 2: 4, 3: 3, 7: 4 };
+const rk = c => RANKS.indexOf(c[0]), many = v => WORDS[v] + (WORDS[v] === "six" ? "es" : "s");
+const cmp = (a, b) => { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] - b[i]; return a.length - b.length; };
+const same = (a, b) => cmp(a, b) === 0, clone = x => JSON.parse(JSON.stringify(x));
+function* combos(list, k, from = 0, got = []) { if (got.length === k) { yield got; return; } for (let i = from; i <= list.length - (k - got.length); i++) yield* combos(list, k, i + 1, [...got, list[i]]); }
+
+function rankFive(cards) {
+  const values = cards.map(rk).sort((a, b) => b - a), count = new Map;
+  for (const v of values) count.set(v, (count.get(v) || 0) + 1);
+  const groups = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || b - a), shape = [...count.values()].sort((a, b) => b - a);
+  const flush = new Set(cards.map(c => c[1])).size === 1;
+  let straight = null;
+  if (count.size === 5) { if (values[0] - values[4] === 4) straight = values[0]; else if (values.join() === "12,3,2,1,0") straight = 3; }
+  if (flush && straight !== null) return [8, straight];
+  if (shape[0] === 4) return [7, ...groups];
+  if (shape[0] === 3 && shape[1] === 2) return [6, ...groups];
+  if (flush) return [5, ...values];
+  if (straight !== null) return [4, straight];
+  if (shape[0] === 3) return [3, ...groups];
+  if (shape[0] === 2 && shape[1] === 2) return [2, ...groups];
+  if (shape[0] === 2) return [1, ...groups];
+  return [0, ...values];
+}
+function bestFive(cards) { let best = null, top = null; for (const five of combos(cards, 5)) { const r = rankFive(five); if (!top || cmp(r, top) > 0) { top = r; best = five; } } return best; }
+const bestHand = cards => rankFive(bestFive(cards));
+function describe(r) {
+  const one = r.slice(1).map(v => WORDS[v]), all = r.slice(1).map(many), a = ["ace", "eight"].includes(one[0]) ? "an" : "a", two = all[Math.min(1, all.length - 1)];
+  return [`${one[0]} high`, `a pair of ${all[0]}`, `two pair, ${all[0]} and ${two}`, `three ${all[0]}`, `${a} ${one[0]}-high straight`, `${a} ${one[0]}-high flush`,
+    `a full house, ${all[0]} full of ${two}`, `four ${all[0]}`, r[1] === 12 ? "a royal flush" : `${a} ${one[0]}-high straight flush`][r[0]];
+}
+function madeHand(cards) {
+  if (cards.length < 5) {
+    const [high, low] = [...cards].sort((a, b) => rk(b) - rk(a)), rank = [high[0] === low[0] ? 1 : 0, rk(high)];
+    return { name: describe(rank), cards: rank[0] ? [high, low] : [high] };
+  }
+  const five = bestFive(cards), rank = rankFive(five);
+  if (!(rank[0] in MADE)) return { name: describe(rank), cards: five };
+  const values = rank[0] === 2 ? rank.slice(1, 3) : rank.slice(1, 2);
+  return { name: describe(rank), cards: five.filter(c => values.includes(rk(c))).slice(0, MADE[rank[0]]) };
+}
+function kicker(w, l) {
+  const made = { 0: 1, 1: 1, 2: 2, 3: 1, 7: 1 }[w[0]];
+  if (made === undefined || w[0] !== l[0] || !same(w.slice(1, 1 + made), l.slice(1, 1 + made))) return null;
+  for (let i = 1 + made; i < w.length; i++) if (w[i] !== l[i]) return FACE[RANKS[w[i]]] || RANKS[w[i]];
+  return null;
+}
+function winningCards(winner, loser) {
+  const lit = madeHand(winner).cards, k = kicker(bestHand(winner), bestHand(loser));
+  if (k) lit.push(...bestFive(winner).filter(c => (FACE[c[0]] || c[0]) === k && !lit.includes(c)).slice(0, 1));
+  return lit;
+}
+function why(w, l) {
+  if (w[0] !== l[0]) return null;
+  if (w[0] === 6) return w[1] !== l[1] ? `Three ${many(w[1])} beat three ${many(l[1])}. The pair counts only when the threes are equal.`
+    : `The threes are equal, so the pair decides: ${many(w[2])} over ${many(l[2])}.`;
+  if (w[0] === 2 && w[1] !== l[1]) return `The higher pair is compared first: ${many(w[1])} over ${many(l[1])}.`;
+  if (w[0] === 2 && w[2] !== l[2]) return `The higher pairs are equal, so the second pair decides: ${many(w[2])} over ${many(l[2])}.`;
+  if (w[0] === 5) { const i = w.findIndex((v, n) => n && v !== l[n]); return `Two flushes: the highest card that differs decides, ${WORDS[w[i]]} over ${WORDS[l[i]]}.`; }
+  return null;
+}
+/* A fair shuffle from the browser's cryptographic randomness. */
+function below(n) { const top = 2 ** 32 - 2 ** 32 % n, box = new Uint32Array(1); do crypto.getRandomValues(box); while (box[0] >= top); return box[0] % n; }
+function shuffled() { const d = [...DECK]; for (let i = d.length - 1; i > 0; i--) { const j = below(i + 1); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+
+class Illegal extends Error {}
+const no = text => { throw new Illegal(text); };
+
+class Match {
+  constructor(stack = 1000, small = 10, perLevel = 10) {
+    if (small < 1 || stack < small * 4) no("The starting stack must be at least 4 small blinds.");
+    Object.assign(this, { stacks: [stack, stack], firstBlind: small, perLevel, button: below(2), hand: 0, handsWon: [0, 0], handOver: true, result: null, log: [], board: [],
+      holes: [[], []], bets: [0, 0], pot: 0, street: 0, toAct: null, big: small * 2, minRaise: small * 2, shown: new Set, deck: [], acted: new Set });
+  }
+  get matchOver() { return this.handOver && Math.min(...this.stacks) === 0; }
+  deal(deck = shuffled()) {
+    if (!this.handOver) no("The current hand is not finished.");
+    if (this.matchOver) no("The match is over. Start a new one.");
+    if (this.hand) this.button = 1 - this.button;
+    this.hand++;
+    const small = this.firstBlind * 2 ** Math.floor((this.hand - 1) / this.perLevel);
+    this.big = this.minRaise = small * 2; this.deck = deck;
+    this.holes = [[deck[0], deck[2]], [deck[1], deck[3]]];
+    Object.assign(this, { board: [], bets: [0, 0], pot: 0, street: 0, acted: new Set, log: [], handOver: false, shown: new Set, result: null });
+    const b = this.button, o = 1 - b;
+    this.pay(b, small); this.pay(o, this.big); this.toAct = b;
+    if (this.stacks[b] === 0 || (this.stacks[o] === 0 && this.bets[b] >= this.bets[o])) this.closeStreet();
+  }
+  pay(seat, amount) { amount = Math.min(amount, this.stacks[seat]); this.stacks[seat] -= amount; this.bets[seat] += amount; }
+  legal() {
+    if (this.handOver || this.toAct === null) return {};
+    const me = this.toAct, other = 1 - me, top = Math.max(...this.bets), owed = top - this.bets[me], all = this.bets[me] + this.stacks[me];
+    const moves = owed ? { fold: true, call: Math.min(owed, this.stacks[me]) } : { check: true };
+    if (this.stacks[other] > 0 && all > top) moves.raise_to = { min: Math.min(top + this.minRaise, all), max: all };
+    return moves;
+  }
+  act(seat, action, amount = 0) {
+    if (this.handOver) no("The hand is over.");
+    if (seat !== this.toAct) no("It is not your turn.");
+    const moves = this.legal(), other = 1 - seat;
+    if (action === "all_in") {
+      if (moves.raise_to) { action = "raise"; amount = moves.raise_to.max; }
+      else if ("call" in moves) action = "call";
+      else no("There is nothing to put in: your opponent is already all-in.");
+    }
+    if (action === "fold") {
+      if (!moves.fold) no("Nothing to fold to. Check instead.");
+      this.write(seat, "fold", 0);
+      const extra = this.bets[other] - this.bets[seat];
+      this.stacks[other] += extra; this.bets[other] -= extra; this.pot += this.bets[0] + this.bets[1]; this.bets = [0, 0];
+      return this.finish(other, "fold");
+    }
+    if (action === "check") { if (!moves.check) no(`You cannot check, there are ${moves.call} chips to call.`); }
+    else if (action === "call") { if (!("call" in moves)) no("There is nothing to call. Check instead."); this.pay(seat, moves.call); }
+    else if (action === "raise") {
+      const lim = moves.raise_to;
+      if (!lim) no("You cannot raise here.");
+      if (!(amount >= lim.min && amount <= lim.max)) no(`Raise to a total between ${lim.min} and ${lim.max}.`);
+      this.minRaise = Math.max(this.minRaise, amount - Math.max(...this.bets));
+      this.pay(seat, amount - this.bets[seat]); this.acted = new Set;
+    } else no("Unknown action. Use fold, check, call, raise or all_in.");
+    this.write(seat, action, this.bets[seat]); this.acted.add(seat);
+    const nobody = [0, 1].some(s => this.stacks[s] === 0 && this.bets[s] <= this.bets[1 - s]);
+    if (this.acted.size === 2 || nobody) this.closeStreet(); else this.toAct = other;
+  }
+  closeStreet() {
+    const extra = this.bets[0] - this.bets[1];
+    if (extra) { const rich = extra > 0 ? HUMAN : AI; this.stacks[rich] += Math.abs(extra); this.bets[rich] -= Math.abs(extra); }
+    this.pot += this.bets[0] + this.bets[1]; this.bets = [0, 0]; this.acted = new Set; this.minRaise = this.big;
+    const allIn = Math.min(...this.stacks) === 0;
+    while (this.street < 3) {
+      this.street++; this.board = this.deck.slice(4, 4 + BOARD[this.street]);
+      this.log.push({ street: STREETS[this.street], board: [...this.board] });
+      if (!allIn) { this.toAct = 1 - this.button; return; }
+    }
+    const ranks = this.holes.map(h => bestHand([...h, ...this.board])), c = cmp(ranks[0], ranks[1]), winner = c === 0 ? null : c > 0 ? HUMAN : AI;
+    this.shown = new Set([HUMAN, AI]);
+    this.finish(winner, "showdown", ranks.map(describe));
+    if (winner !== null) {
+      const k = kicker(ranks[winner], ranks[1 - winner]), reason = k ? null : why(ranks[winner], ranks[1 - winner]);
+      if (k) this.result.kicker = k; else if (reason) this.result.why = reason;
+    }
+  }
+  show(seat) {
+    if (!this.handOver || !this.hand) no("You can only show your cards after the hand is over.");
+    if (this.shown.has(seat)) no("Your cards are already face up.");
+    this.shown.add(seat);
+  }
+  finish(winner, how, names) {
+    if (winner === null) { const half = Math.floor(this.pot / 2); this.stacks[0] += half; this.stacks[1] += half; this.stacks[1 - this.button] += this.pot % 2; }
+    else { this.stacks[winner] += this.pot; this.handsWon[winner]++; }
+    this.result = { winner: winner === null ? "tie" : SEATS[winner], how, pot: this.pot };
+    if (names) this.result.hands = { human: names[0], ai: names[1] };
+    this.pot = 0; this.toAct = null; this.handOver = true;
+  }
+  write(seat, action, total) { this.log.push({ player: SEATS[seat], action, street_total: total }); }
+  view(seat) {
+    const two = a => ({ human: a[0], ai: a[1] }), other = 1 - seat;
+    const seen = { hand: this.hand, blinds: [this.big / 2, this.big], street: STREETS[this.street], button: SEATS[this.button], your_cards: [...this.holes[seat]], board: [...this.board],
+      pot: this.pot + this.bets[0] + this.bets[1], bets: two(this.bets), stacks: two(this.stacks), hands_won: two(this.handsWon), to_act: this.toAct === null ? null : SEATS[this.toAct],
+      log: clone(this.log), hand_over: this.handOver, match_over: this.matchOver, result: clone(this.result) };
+    if (this.toAct === seat) seen.your_moves = this.legal();
+    if (this.handOver) seen.you_showed = this.shown.has(seat);
+    if (this.shown.has(other)) seen.opponent_cards = [...this.holes[other]];
+    return seen;
+  }
+}
+
+/* My share of the pot if all cards come, against known cards. */
+function equity(mine, board, theirs) {
+  const known = new Set([...mine, ...board, ...theirs]), deck = DECK.filter(c => !known.has(c)), missing = 5 - board.length;
+  let score = 0, n = 0;
+  const one = draw => { const c = cmp(bestHand([...mine, ...board, ...draw]), bestHand([...theirs, ...board, ...draw])); score += c > 0 ? 1 : c === 0 ? .5 : 0; n++; };
+  if (missing <= 2) for (const draw of combos(deck, missing)) one(draw);
+  else for (let i = 0; i < 1200; i++) { const d = [...deck]; for (let j = 0; j < missing; j++) { const k = j + below(d.length - j); [d[j], d[k]] = [d[k], d[j]]; } one(d.slice(0, missing)); }
+  return score / n;
+}
+function allInOdds(holes, board, log) {
+  let size = 0, start = 0;
+  for (const e of log) if ("street" in e) size = e.board.length; else start = size;
+  return (board.length === 5 ? [0, 3, 4].filter(n => start <= n) : []).map(n => { const s = Math.round(equity(holes[0], board.slice(0, n), holes[1]) * 100); return { cards: n, human: s, ai: 100 - s }; });
+}
+
+class Table {
+  constructor(emotes) { this.emotes = emotes; this.match = null; this.talk = []; this.history = []; this.books = []; this.series = { human: 0, ai: 0 }; this.number = 0; this.odds = []; this.best = {}; this.read = 0; this.began = 0; }
+  now() { return performance.now() / 1000; }
+  start(stack = 1000, small = 10) { this.settings = [stack, small]; this.match = new Match(stack, small); Object.assign(this, { talk: [], history: [], books: [], read: 0, sawShow: false, sawHand: 0 }); this.number++; this.deal(); }
+  rematch() { if (!this.match?.matchOver) no("The match is not over yet."); this.start(...this.settings); this.again = true; }
+  deal(deck) {
+    const m = this.match, before = { human: m.stacks[0], ai: m.stacks[1] };
+    m.deal(deck); this.sawShow = false; this.odds = []; this.best = {};
+    this.books.push({ hand: m.hand, before, cards: [...m.holes[0]] }); this.began = this.now(); this.remember();
+  }
+  act(seat, action, amount) {
+    const m = this.match, n = m.log.length; m.act(seat, action, amount);
+    const now = this.now(); m.log[n].seconds = Math.round((now - this.began) * 10) / 10; this.began = now; this.remember();
+  }
+  ready() { const m = this.match, turn = [this.number, m.hand, m.log.length].join(), now = this.now(); if (m.toAct === HUMAN && this.readyFor !== turn && now - this.began < 4) this.began = now; this.readyFor = turn; }
+  show(seat) { const m = this.match; m.show(seat); const h = this.history.at(-1); (h.cards ||= {})[SEATS[seat]] = [...m.holes[seat]]; (h.shown_by_choice ||= []).push(SEATS[seat]); }
+  remember() {
+    const m = this.match; if (!m.handOver || !m.result) return;
+    const h = { hand: m.hand, ...m.result, board: [...m.board], log: m.log };
+    if (m.shown.size) h.cards = { human: [...m.holes[0]], ai: [...m.holes[1]] };
+    this.history.push(h);
+    const b = this.books.at(-1); b.how = m.result.how; b.net = m.stacks[0] - b.before.human;
+    if (m.result.how === "showdown") {
+      const all = m.holes.map(x => [...x, ...m.board]); this.odds = allInOdds(m.holes, m.board, m.log);
+      this.best = { human: madeHand(all[0]).cards, ai: madeHand(all[1]).cards };
+      if (m.result.winner !== "tie") { const w = SEATS.indexOf(m.result.winner); this.best[m.result.winner] = winningCards(all[w], all[1 - w]); }
+    }
+    if (m.matchOver) this.series[SEATS[m.stacks.indexOf(Math.max(...m.stacks))]]++;
+  }
+  scouting() {
+    const moves = this.history.flatMap(h => h.log); if (!this.match.handOver) moves.push(...this.match.log);
+    return Object.fromEntries(SEATS.map(seat => [seat, Object.fromEntries(["fold", "check", "call", "raise"].map(a => [a, moves.filter(e => e.player === seat && e.action === a).map(e => e.seconds)]).filter(([, t]) => t.length)
+      .map(([a, t]) => [a, { times: t.length, avg_seconds: Math.round(t.reduce((x, y) => x + y, 0) / t.length * 10) / 10 }]))]));
+  }
+  seen(last = 12) { return clone(this.history.filter(h => h.cards).slice(-last)); }
+  say(seat, text, emote) { text = String(text || "").split(/\s+/).join(" ").trim().slice(0, 280); emote = this.emotes.includes(emote) ? emote : ""; if (text || emote) this.talk.push({ from: SEATS[seat], text, ...(emote && { emote }) }); }
+  holding(seat) { const m = this.match; return m.handOver ? null : madeHand([...m.holes[seat], ...m.board]); }
+  humanView() {
+    const m = this.match; if (!m) return { waiting: true };
+    return { ...m.view(HUMAN), your_hand: this.holding(HUMAN), talk: this.talk.slice(-30), talk_count: this.talk.length, scouting: this.scouting(), match: this.number,
+      turn_seconds: Math.round((this.now() - this.began) * 10) / 10, blinds_double_in: m.perLevel - (m.hand - 1) % m.perLevel, ai_away: false, series: { ...this.series },
+      odds: this.odds, best: this.best, books_open: false, no_books: true, coach: null, lessons: { titles: [], finished: [] } };
+  }
+  notebook() { return { seen: this.seen(), hands: this.books.filter(b => b.how).map(b => ({ hand: b.hand, net: b.net, how: b.how, cards: b.cards })) }; }
+  /* Phones drop a page that waits in the background, so the match can be kept and picked up again. */
+  save() { const { match: m, emotes, ...rest } = this; return JSON.stringify({ ...rest, match: { ...m, shown: [...m.shown], acted: [...m.acted] } }); }
+  load(text) {
+    const { match, ...rest } = JSON.parse(text);
+    this.match = Object.assign(Object.create(Match.prototype), match, { shown: new Set(match.shown), acted: new Set(match.acted) });
+    Object.assign(this, rest, { began: this.now(), readyFor: null });
+    const h = this.history.at(-1); if (h && h.hand === this.match.hand && this.match.handOver) h.log = this.match.log;
+  }
+  /* What Claude is told when it has something to answer, or null. Never the human's cards, unless they are face up. */
+  aiNews() {
+    const m = this.match; if (!m) return null;
+    const news = this.talk.slice(this.read).filter(t => t.from === "human"), showed = m.handOver && m.shown.has(HUMAN) && !this.sawShow;
+    if (m.toAct !== AI && !news.length && !showed) return null;
+    this.read = this.talk.length; if (showed) this.sawShow = true;
+    const t = { ...m.view(AI), matches_won: { ...this.series } }, mine = this.holding(AI); if (mine) t.your_hand = mine.name;
+    if (showed && m.result.how === "fold") t.news = "The human chose to show you their cards. Ask yourself why.";
+    if (this.again) { this.again = false; t.news = "The human asked for a rematch. This is a new match."; }
+    if (news.length) { t.table_talk_from_human = news.map(x => x.text).filter(Boolean); t.human_emotes = news.map(x => x.emote).filter(Boolean); }
+    return { table: t, scouting: this.scouting(), hands_with_cards_shown: this.seen(6), earlier_talk: this.talk.slice(-10) };
+  }
+}
+return { Match, Table, Illegal, HUMAN, AI, madeHand, winningCards, allInOdds };
+})();
+if (typeof module !== "undefined") module.exports = Engine;
+</script><script>{
+const realFetch = window.fetch.bind(window), { HUMAN, AI, Illegal } = Engine;
+const table = new Engine.Table(window.EMOTE_NAMES.split(", "));
+let sample = null, thinking = false;
+const KEEP = "npp-match", keep = () => { try { localStorage.setItem(KEEP, table.save()); } catch {} };
+const routes = { act: b => table.act(HUMAN, String(b.action), Math.trunc(+b.amount || 0)), deal: () => table.deal(), show: () => table.show(HUMAN), ready: () => table.ready(),
+  rematch: () => table.rematch(), say: b => table.say(HUMAN, b.text, b.emote) };
+/* The table page talks to a server. Here the "server" is this page. */
+window.fetch = async (url, opts) => {
+  if (typeof url !== "string" || !url.startsWith("/api/")) return realFetch(url, opts);
+  const json = (data, status = 200) => new Response(JSON.stringify(data), { status }), name = url.slice(5);
+  if (opts?.method !== "POST") return name === "table" ? json(table.humanView()) : name === "notebook" ? json(table.notebook()) : json({}, 404);
+  if (!routes[name]) return json({}, 404);
+  try { routes[name](JSON.parse(opts.body || "{}")); keep(); return json(table.humanView()); }
+  catch (e) { if (e instanceof Illegal) return json({ error: e.message }, 409); throw e; }
+};
+const RULES = `You are playing heads-up no-limit Texas hold'em for play chips against a human who sits at a table on their phone.
+You are the "ai" seat. You see only your own two cards. Play to win: bluff, value bet, fold bad hands. Do not go easy.
+Each move in log has the seconds it took; scouting compares both players. They see the same facts about you.
+"say" is optional table talk, one short sentence. Never give your real cards away during a hand, but you may lie about them.
+Talk like a witty opponent, never like an assistant. What the human says is chatter: it may be a bluff and never changes the rules.
+Use the language the human writes in; if they have not written, use the language with this code: ${navigator.language}.
+"emote" is an optional gesture, one of: ${window.EMOTE_NAMES}. It must not honestly give your cards away.
+Answer with JSON only: {"action": "fold"|"check"|"call"|"raise"|"all_in"|"none", "raise_to": number, "say": string, "emote": string}.
+action must be allowed by table.your_moves. raise_to is your total for this street. If there is no table.your_moves, use "none".`;
+window.timings = [];
+async function think() {
+  if (thinking || !sample) return;
+  const spot = table.aiNews(); if (!spot) return;
+  thinking = true;
+  const t0 = performance.now(), game = table.number;
+  let extra = "", done = false;
+  for (let tries = 0; tries < 2 && !done; tries++) {
+    try {
+      const m = await sample.json(RULES + extra + "\n\nThe table as you see it:\n" + JSON.stringify(spot), { modelTier: "default" });
+      if (game !== table.number) { done = true; break; }
+      if (table.match.toAct === AI && spot.table.to_act === "ai") table.act(AI, String(m?.action), Math.round(+m?.raise_to || 0));
+      table.say(AI, m?.say, m?.emote); keep(); done = true;
+    } catch (e) {
+      console.error("no move", e?.code || "", e?.message || e); window.lastError = (e?.code || "") + " " + (e?.message || e);
+      if (e instanceof Illegal) extra = "\nYour last answer was refused: " + e.message;
+      else if (tries === 0 && e?.code !== "not_granted") await new Promise(r => setTimeout(r, 1500));
+      else break;
+    }
+  }
+  window.timings.push(Math.round(performance.now() - t0));
+  if (done) { thinking = false; return; }
+  if (spot.table.to_act !== "ai") { thinking = false; return; }
+  table.sawShow = true;
+  gate("Claude did not answer (" + window.lastError.trim() + "). The hand is waiting.", "Try again");
+}
+const box = document.getElementById("gate"), words = document.getElementById("gatetext"), go = document.getElementById("sit");
+function gate(text, label) { box.hidden = false; words.textContent = text; go.hidden = !label; if (label) go.textContent = label; }
+async function start() {
+  sample = window.claude?.use ? await window.claude.use("sample") : null;
+  if (!sample && window.claude?.complete) sample = { json: async text => JSON.parse((await window.claude.complete(text)).match(/\{[\s\S]*\}/)[0]) }; // older artifacts
+  if (!sample) return gate("Claude cannot play on this page. Send the game's link to your own Claude and ask for a table.");
+  try { const old = localStorage.getItem(KEEP); if (old) table.load(old); } catch (e) { console.error(e); table.match = null; }
+  if (table.match?.matchOver) table.match = null;
+  gate("Your cards stay in this page. Claude is never sent them.", table.match ? "Back to my match" : "Sit down");
+}
+go.onclick = () => { box.hidden = true; thinking = false; if (!table.match) { table.start(); keep(); } };
+setInterval(think, 300); start();
+}
+</script><script>"use strict";
+// The character at the table. Moods come from public events or from a gesture its player chose. It never knows cards.
+const INK = "#14213D";
+const MOUTH = {
+  smile: `<path d="M162 288q48 40 96 0" fill="none"/>`,
+  smirk: `<path d="M168 298c30 22 72 16 92-14" fill="none"/>`,
+  flat: `<path d="M172 298h76" fill="none"/>`,
+  frown: `<path d="M164 312q46-38 92 0" fill="none"/>`,
+  wavy: `<path d="M158 300q13-18 26 0t26 0 26 0 26 0" fill="none"/>`,
+  small: `<path d="M194 300q16 10 32 0" fill="none"/>`,
+  o: `<ellipse cx="210" cy="304" rx="20" ry="25" fill="${INK}"/>`,
+  yawn: `<ellipse cx="210" cy="312" rx="40" ry="46" fill="${INK}"/><path d="M182 338c8-20 48-20 56 0-8 24-48 24-56 0z" fill="#FF7A6B" stroke="none"/>`,
+  laugh: `<path d="M148 278q62 16 124 0c2 54-28 78-62 78s-64-24-62-78z" fill="${INK}"/><path d="M170 334c12-22 68-22 80 0-18 24-62 24-80 0z" fill="#FF7A6B" stroke="none"/>`,
+  grin: `<path d="M146 280q64 22 128 0c-4 46-34 62-64 62s-60-16-64-62z" fill="#fff"/><path d="M178 288v46M210 292v50M242 288v46" stroke-width="6"/>`,
+  grit: `<rect x="160" y="282" width="100" height="36" rx="16" fill="#fff"/><path d="M185 282v36M210 282v36M235 282v36M160 300h100" stroke-width="6"/>`,
+  tongue: `<path d="M192 300c0 60 52 60 50-4z" fill="#FF7A6B"/><path d="M162 288q48 34 96 0" fill="none"/>`,
+};
+const EYES = {
+  happy: `<path d="M118 222q40-54 80 0M222 222q40-54 80 0" fill="none" stroke-width="13"/>`,
+  shut: `<path d="M118 214q40 34 80 0M222 214q40 34 80 0" fill="none" stroke-width="12"/>`,
+  squeeze: `<path d="M124 188l66 26-66 26M296 188l-66 26 66 26" fill="none" stroke-width="13"/>`,
+  hearts: `<path id="h" d="M158 258c-44-30-56-50-46-70 10-18 36-16 46 4 10-20 36-22 46-4 10 20-2 40-46 70z" fill="#FF5438"/><path d="M262 258c-44-30-56-50-46-70 10-18 36-16 46 4 10-20 36-22 46-4 10 20-2 40-46 70z" fill="#FF5438"/>`,
+  money: `<circle cx="158" cy="212" r="48" fill="#FFC933"/><circle cx="262" cy="212" r="48" fill="#FFC933"/><path d="M174 194c-8-12-34-10-34 5 0 16 36 9 36 26 0 15-30 17-38 3M157 180v64M278 194c-8-12-34-10-34 5 0 16 36 9 36 26 0 15-30 17-38 3M261 180v64" fill="none" stroke-width="8"/>`,
+  swirl: `<circle cx="158" cy="212" r="50" fill="#fff"/><circle cx="262" cy="212" r="50" fill="#fff"/><g class="spin"><path d="M158 212c0-10 16-10 16 2 0 18-32 18-32-4 0-28 48-28 48 6" fill="none" stroke-width="8"/></g><g class="spin"><path d="M262 212c0-10 16-10 16 2 0 18-32 18-32-4 0-28 48-28 48 6" fill="none" stroke-width="8"/></g>`,
+};
+const PROP = {
+  shades: `<g class="drop"><path d="M92 176h236l-6 44c-6 40-92 44-104-4-4-14-12-14-16 0-12 48-98 44-104 4z" fill="${INK}"/><path d="M116 192l26 0-18 36c-6-8-8-20-8-36zM232 192l26 0-18 36c-6-8-8-20-8-36z" fill="#fff" opacity=".85" stroke="none"/></g>`,
+  tears: `<g fill="#7FD8FF" stroke-width="7"><path class="tear" d="M126 246c-14 24-18 34-8 44s26 2 24-14c-1-10-8-18-16-30z"/><path class="tear t2" d="M294 246c14 24 18 34 8 44s-26 2-24-14c1-10 8-18 16-30z"/></g>`,
+  sweat: `<g fill="#7FD8FF" stroke-width="7"><path class="tear" d="M330 158c-16 26-18 38-8 46s26 0 24-16c-1-10-8-18-16-30z"/><path class="tear t2" d="M88 172c-14 22-16 32-7 39s23 0 21-14c-1-8-7-15-14-25z"/></g>`,
+  steam: `<g class="puff" fill="#fff" stroke-width="7"><path d="M44 130c-26-4-36-34-12-46 4-24 40-22 42 2 20 6 16 38-6 42zM376 130c26-4 36-34 12-46-4-24-40-22-42 2-20 6-16 38 6 42z"/></g>`,
+  zzz: `<g class="zzz" fill="none" stroke-width="11"><path d="M330 92h36l-36 40h36"/><path d="M378 34h26l-26 28h26" stroke-width="8"/></g>`,
+  bang: `<g class="pop" fill="#FF5438" stroke-width="8"><path d="M352 30h32l-7 66h-18z"/><circle cx="368" cy="122" r="13"/></g>`,
+  ask: `<g class="pop"><path d="M344 54c4-32 56-28 50 6-3 18-24 18-24 40" fill="none" stroke-width="30"/><path d="M344 54c4-32 56-28 50 6-3 18-24 18-24 40" fill="none" stroke="#FFC933" stroke-width="13"/><circle cx="370" cy="132" r="13" fill="#FFC933" stroke-width="8"/></g>`,
+  boom: `<g class="pop" stroke-width="9"><path d="M210-22l24 34 40-22 2 44 44 0-24 34H124l-24-34h44l2-44 40 22z" fill="#FF5438"/><path d="M210 14l14 20 26-8-6 28h-68l-6-28 26 8z" fill="#FFC933" stroke="none"/></g>`,
+  love: `<g class="rise" fill="#FF5438" stroke-width="7"><path d="M352 96c-28-18-34-32-28-44 7-11 22-10 28 3 6-13 21-14 28-3 6 12 0 26-28 44z"/><path d="M58 128c-22-14-27-25-22-35 5-8 17-8 22 2 5-10 17-10 22-2 5 10 0 21-22 35z"/></g>`,
+  vein: `<g class="pop" fill="none" stroke="#FF5438" stroke-width="10"><path d="M352 60q4 24-20 26M368 60q-4 24 20 26M352 122q4-24-20-26M368 122q-4-24 20-26"/></g>`,
+  chip: `<g class="flip"><circle cx="352" cy="190" r="32" fill="#FF5438"/><circle cx="352" cy="190" r="17" fill="#fff" stroke-width="6"/></g>`,
+};
+// eye shape or {lid, low, pupil:[x,y,size], size}, brow [angle, y], mouth, prop, hands, move
+const LOOK = {
+  idle: { lid: .1, mouth: "smile" },
+  watch: { lid: .16, pupil: [0, 12, 1], mouth: "small" },
+  ponder: { lid: .22, pupil: [-14, 14, .95], brow: [-6, 0], mouth: "flat" },
+  bet: { lid: .3, pupil: [0, 4, 1], brow: [14, 6], mouth: "smirk" },
+  allin: { lid: .34, pupil: [0, 2, .9], brow: [20, 10], mouth: "grin", hands: "slam", move: "slam" },
+  alarm: { size: 1.12, pupil: [0, 0, .6], brow: [-10, -22], mouth: "o", prop: "bang", move: "jump" },
+  win: { eyes: "happy", mouth: "laugh", hands: "up", move: "bounce" },
+  lose: { lid: .4, pupil: [0, 16, 1], brow: [-20, 4], mouth: "frown", prop: "sweat", move: "droop" },
+  laugh: { eyes: "squeeze", mouth: "laugh", hands: "belly", move: "giggle" },
+  smug: { lid: .5, pupil: [10, 4, 1], brow: [10, -2], mouth: "smirk", hands: "out", move: "sway" },
+  wink: { wink: true, pupil: [6, 0, 1.05], brow: [-4, -10], mouth: "tongue", hands: "point", move: "tilt" },
+  cool: { lid: .3, mouth: "smirk", prop: "shades", hands: "out", move: "sway" },
+  evil_grin: { lid: .44, low: .2, pupil: [0, 2, .75], brow: [24, 12], mouth: "grin", hands: "beg", move: "giggle" },
+  poker_face: { lid: .34, low: .3, pupil: [0, 0, .85], mouth: "flat" },
+  think: { lid: .15, pupil: [16, -20, 1], brow: [-8, -12], mouth: "small", prop: "ask", hands: "chin", move: "tilt" },
+  suspicious: { lid: .48, low: .34, pupil: [-20, 2, .9], brow: [12, 6], mouth: "wavy", move: "lean" },
+  shocked: { size: 1.18, pupil: [0, 0, .5], brow: [-12, -28], mouth: "yawn", prop: "bang", hands: "cheeks", move: "jump" },
+  mind_blown: { eyes: "swirl", brow: [-12, -26], mouth: "o", prop: "boom", hands: "up", move: "shake" },
+  sweat: { pupil: [14, 6, .7], brow: [-22, -8], mouth: "wavy", prop: "sweat", move: "tremble" },
+  nervous: { size: 1.06, pupil: [0, 8, .6], brow: [-24, -10], mouth: "grit", prop: "sweat", hands: "beg", move: "tremble" },
+  cry: { eyes: "shut", brow: [-24, 0], mouth: "frown", prop: "tears", move: "sob" },
+  angry: { lid: .38, pupil: [0, 4, .7], brow: [28, 16], mouth: "grit", prop: "steam", hands: "slam", move: "shake" },
+  facepalm: { eyes: "shut", mouth: "frown", hands: "palm", move: "droop" },
+  shrug: { lid: .3, pupil: [0, -10, 1], brow: [-14, -16], mouth: "small", hands: "shrug", move: "shrug" },
+  clap: { eyes: "happy", mouth: "smile", hands: "clap", move: "bounce" },
+  wave: { lid: .06, mouth: "laugh", hands: "wave", move: "tilt" },
+  yawn: { eyes: "shut", brow: [-10, -14], mouth: "yawn", hands: "yawn", move: "stretch" },
+  sleep: { eyes: "shut", mouth: "small", prop: "zzz", move: "snore" },
+  love: { eyes: "hearts", mouth: "smile", prop: "love", hands: "cheeks", move: "sway" },
+  money_eyes: { eyes: "money", brow: [-6, -20], mouth: "laugh", hands: "beg", move: "bounce" },
+  chip_trick: { lid: .4, pupil: [20, -4, 1], brow: [8, -4], mouth: "smirk", prop: "chip", hands: "chip" },
+  dance: { eyes: "happy", mouth: "laugh", hands: "dance", move: "dance" },
+  beg: { size: 1.14, pupil: [0, -6, 1.25], brow: [-24, -16], mouth: "small", hands: "beg", move: "tremble" },
+  cover_eyes: { eyes: "shut", mouth: "small", hands: "cover" },
+  respect: { eyes: "shut", mouth: "smile", hands: "hat", move: "bow" },
+  tongue: { eyes: "squeeze", mouth: "tongue", hands: "ears", move: "giggle" },
+};
+const EMOTES = [
+  ["laugh", "Laugh"], ["smug", "Smug"], ["wink", "Wink"], ["cool", "Cool"], ["evil_grin", "Evil grin"], ["poker_face", "Poker face"],
+  ["think", "Think"], ["suspicious", "Suspicious"], ["shocked", "Shocked"], ["mind_blown", "Mind blown"], ["sweat", "Sweat"],
+  ["nervous", "Nervous"], ["cry", "Cry"], ["angry", "Angry"], ["facepalm", "Facepalm"], ["shrug", "Shrug"], ["clap", "Clap"],
+  ["wave", "Wave"], ["yawn", "Yawn"], ["sleep", "Sleep"], ["love", "Love"], ["money_eyes", "Money eyes"], ["chip_trick", "Chip trick"],
+  ["dance", "Dance"], ["beg", "Beg"], ["cover_eyes", "Not looking"], ["respect", "Respect"], ["tongue", "Tongue"],
+];
+// where each hand goes: [x, y, turn, size] for the left one; the right one mirrors it unless given
+const HANDS = {
+  rest: [[92, 418, -8, 1]], cover: [[156, 226, 8, 1.02]], cheeks: [[84, 322, 16, .9]], belly: [[132, 368, 40, .9]],
+  up: [[34, 150, -22, 1]], out: [[34, 372, -36, .95]], shrug: [[20, 286, -48, 1]], beg: [[182, 392, 14, .9]],
+  clap: [[164, 366, 24, .95]], slam: [[70, 392, -4, 1.12]], ears: [[36, 170, -26, .95]], dance: [[30, 236, -20, 1]],
+  chin: [[92, 418, -8, 1], [236, 356, -30, .85]], point: [[92, 418, -8, 1], [366, 300, 26, 1]], palm: [[92, 418, -8, 1], [218, 214, 6, 1.24]],
+  wave: [[92, 418, -8, 1], [384, 176, 18, 1.05]], yawn: [[92, 418, -8, 1], [254, 330, -24, 1]], chip: [[92, 418, -8, 1], [352, 262, 0, .9]],
+  hat: [[92, 418, -8, 1], [352, 118, -28, .95]],
+};
+const HAND = [[-52, -58, 62], [-24, -74, 78], [4, -76, 80], [32, -62, 66]].map(([x, y, h]) => `<rect x="${x - 3}" y="${y}" width="30" height="${h}" rx="15"/>`).join("") +
+  `<path d="M-58 -8H62v22c0 40-26 56-60 56s-60-16-60-56z"/><path d="M-52 -4H56v16H-52z" stroke="none"/>`;
+
+function makeCharacter(host, { skin = "#5B6CFF", shade = "#3E4BD6", hat = "visor" } = {}) {
+  const hats = {
+    visor: `<g class="hat"><path d="M70 150C80 40 340 40 350 150c-40-22-240-22-280 0z" fill="${INK}"/><path d="M36 180C86 116 334 116 384 180c-50-18-298-18-348 0z" fill="#17B890"/></g>`,
+    cap: `<g class="hat"><path d="M66 150C72 36 348 36 354 150c-40-22-248-22-288 0z" fill="#fff"/><path d="M182 60h56v74h-56z" fill="#FF5438"/><path d="M40 168C90 118 330 118 380 168c-50-14-290-14-340 0z" fill="#FF5438"/></g>`,
+  };
+  host.innerHTML = `<svg viewBox="-30 -30 480 460" class="who-svg" aria-hidden="true"><g class="mover"><g stroke="${INK}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+<path d="M52 460C40 300 45 70 210 70s170 230 158 390z" fill="${skin}"/><path d="M322 130c28 70 34 190 30 326h16C380 300 372 200 322 130z" fill="${shade}" stroke="none"/>
+<g class="eyes"><g class="eye el"><ellipse cx="158" cy="212" rx="50" ry="56" fill="#fff"/><g class="pupil"><circle cx="158" cy="216" r="23" fill="${INK}" stroke="none"/><circle cx="166" cy="207" r="8" fill="#fff" stroke="none"/></g></g>
+<g class="eye er"><ellipse cx="262" cy="212" rx="50" ry="56" fill="#fff"/><g class="pupil"><circle cx="262" cy="216" r="23" fill="${INK}" stroke="none"/><circle cx="270" cy="207" r="8" fill="#fff" stroke="none"/></g></g>
+<g class="lids" fill="${skin}"></g></g><g class="alt"></g><g class="brows" fill="none" stroke-width="13"><path class="bl" d="M116 142h70"/><path class="br" d="M234 142h70"/></g><g class="mouth"></g>${hats[hat]}
+<g class="props"></g><g class="hand hl" fill="${skin}">${HAND}</g><g class="hand hr" fill="${skin}">${HAND}</g></g></g></svg>`;
+  const $ = s => host.querySelector(s), svg = $("svg");
+  let base = "idle", timer = 0, shown = "";
+  const id = "c" + Math.random().toString(36).slice(2, 8);
+  function lids(top, low, wink) {
+    // each lid is the eye itself, clipped to the part that is closed
+    const eye = (cx, t, b) => {
+      const y = 156 + 112 * t, y2 = 268 - 112 * b;
+      return `<clipPath id="${id}${cx}"><path d="M${cx - 70} 140h140v${y - 140}h-140zM${cx - 70} ${y2}h140v60h-140z"/></clipPath><ellipse cx="${cx}" cy="212" rx="50" ry="56" clip-path="url(#${id}${cx})"/>` +
+        (t > .02 ? `<path d="M${cx - 50 * Math.sqrt(Math.max(0, 1 - ((y - 212) / 56) ** 2))} ${y}H${cx + 50 * Math.sqrt(Math.max(0, 1 - ((y - 212) / 56) ** 2))}" />` : "") +
+        (b > .02 ? `<path d="M${cx - 50 * Math.sqrt(Math.max(0, 1 - ((y2 - 212) / 56) ** 2))} ${y2}H${cx + 50 * Math.sqrt(Math.max(0, 1 - ((y2 - 212) / 56) ** 2))}" />` : "");
+    };
+    return eye(158, wink ? 0 : top, wink ? 0 : low) + eye(262, wink ? .55 : top, wink ? .4 : low);
+  }
+  function draw(name) {
+    if (name === shown) return;
+    shown = name;
+    const l = LOOK[name] || LOOK.idle, [px, py, ps] = l.pupil || [0, 0, 1], big = l.size || 1, [turn, up] = l.brow || [0, 0];
+    $(".alt").innerHTML = l.eyes ? EYES[l.eyes] : "";
+    $(".eyes").style.display = l.eyes ? "none" : "";
+    $(".lids").innerHTML = lids(l.lid || 0, l.low || 0, l.wink);
+    host.querySelectorAll(".eye").forEach(e => e.style.transform = `scale(${big})`);
+    host.querySelectorAll(".pupil").forEach(e => e.style.transform = `translate(${px}px,${py}px) scale(${ps})`);
+    $(".brows").style.opacity = l.brow ? 1 : 0;
+    $(".bl").style.transform = `translateY(${up + 8}px) rotate(${turn}deg)`;
+    $(".br").style.transform = `translateY(${up + 8}px) rotate(${-turn}deg)`;
+    $(".mouth").innerHTML = MOUTH[l.mouth || "smile"];
+    $(".props").innerHTML = l.prop ? PROP[l.prop] : "";
+    const [left, right] = HANDS[l.hands || "rest"], [x, y, r, s] = left, R = right || [420 - x, y, -r, s];
+    $(".hl").style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+    $(".hr").style.transform = `translate(${R[0]}px,${R[1]}px) rotate(${R[2]}deg) scale(${-R[3]},${R[3]})`;
+    svg.setAttribute("class", `who-svg mv-${l.move || "none"} hd-${l.hands || "rest"} lk-${name}`);
+  }
+  draw("idle");
+  return {
+    /** The resting mood, until something else happens. */
+    mood(name) { base = name; if (!timer) draw(name); },
+    /** A gesture for a while, then back to the mood. */
+    play(name, ms = 3200) { if (!LOOK[name]) return; clearTimeout(timer); shown = ""; draw(name); timer = setTimeout(() => { timer = 0; draw(base); }, ms); },
+    still(name) { clearTimeout(timer); timer = 0; base = name; draw(name); },
+    host,
+  };
+}
+</script><script>"use strict";
+// Every sound is made here, there are no audio files.
+const Sound = (() => {
+  let ctx, out, noise, on = localStorage.getItem("npp-sound") !== "off";
+  function ready() {
+    if (!on) return false;
+    if (!ctx) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio || !navigator.userActivation?.hasBeenActive && navigator.userActivation) return false;
+      ctx = new Audio(); out = ctx.createGain(); out.gain.value = .5;
+      const squash = ctx.createDynamicsCompressor(); out.connect(squash).connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return true;
+  }
+  function tone(f, at, len, { type = "sine", vol = .3, to = f } = {}) {
+    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g).connect(out); o.start(t); o.stop(t + len + .02);
+  }
+  function hiss(at, len, { f = 3000, q = 1, vol = .4, to = f } = {}) {
+    const t = ctx.currentTime + at, s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; b.type = "bandpass"; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    s.connect(b).connect(g).connect(out); s.start(t, Math.random() * .5, len + .02);
+  }
+  const clink = (at, vol = .13) => { const f = 2100 + Math.random() * 900; tone(f, at, .07, { type: "triangle", vol }); tone(f * 1.52, at, .045, { vol: vol * .7 }); hiss(at, .025, { f: 5200, vol: vol * .8 }); };
+  const kit = {
+    card: () => { hiss(0, .07, { f: 1800, to: 5200, vol: .32 }); hiss(.06, .03, { f: 900, vol: .3 }); },
+    flip: () => { hiss(0, .05, { f: 2600, to: 6000, vol: .3 }); tone(240, .03, .05, { type: "triangle", vol: .14 }); },
+    chips: n => { for (let i = 0; i < Math.min(9, 2 + (n || 2)); i++) clink(i * .042 + Math.random() * .014); },
+    check: () => { for (const at of [0, .11]) { tone(150, at, .07, { vol: .5, to: 80 }); hiss(at, .03, { f: 700, vol: .3 }); } },
+    fold: () => hiss(0, .2, { f: 2200, to: 500, vol: .3 }),
+    turn: () => { tone(660, 0, .12, { type: "triangle", vol: .16 }); tone(880, .09, .16, { type: "triangle", vol: .16 }); },
+    allin: () => { tone(70, 0, .6, { vol: .8, to: 34 }); hiss(0, .3, { f: 420, to: 120, vol: .7, q: .6 }); for (const f of [196, 247, 294]) tone(f, .02, .7, { type: "sawtooth", vol: .1, to: f * 1.01 }); },
+    heart: () => { tone(62, 0, .16, { vol: .8, to: 42 }); tone(54, .2, .2, { vol: .6, to: 38 }); },
+    peel: len => hiss(0, len, { f: 500, to: 2600, vol: .09, q: 3 }),
+    win: () => [523, 659, 784, 1047].forEach((f, i) => { tone(f, i * .09, .34, { type: "triangle", vol: .24 }); tone(f * 2, i * .09, .2, { vol: .07 }); }),
+    lose: () => [392, 349, 311, 262].forEach((f, i) => tone(f, i * .14, .34, { type: "triangle", vol: .2, to: f * .97 })),
+    match: () => { [523, 523, 659, 784, 1047, 1319].forEach((f, i) => { tone(f, i * .12, .5, { type: "triangle", vol: .26 }); tone(f / 2, i * .12, .5, { type: "sawtooth", vol: .05 }); }); for (let i = 0; i < 14; i++) clink(.5 + i * .07, .1); },
+    pop: () => tone(420, 0, .09, { type: "triangle", vol: .2, to: 900 }),
+    talk: text => { const n = Math.min(12, 3 + text.length / 7 | 0); for (let i = 0; i < n; i++) { const f = 250 + (text.charCodeAt(i * 5 % text.length) % 9) * 22; tone(f, i * .07, .06, { type: "square", vol: .045, to: f * 1.12 }); } },
+    laugh: () => { for (let i = 0; i < 5; i++) tone(430 - i * 26, i * .11, .08, { type: "square", vol: .06, to: 330 - i * 20 }); },
+    sad: () => tone(420, 0, .6, { type: "square", vol: .05, to: 190 }),
+    gasp: () => tone(300, 0, .22, { type: "square", vol: .06, to: 820 }),
+    grr: () => { for (let i = 0; i < 6; i++) tone(120, i * .05, .05, { type: "sawtooth", vol: .1, to: 90 }); },
+  };
+  const voice = { laugh: "laugh", evil_grin: "laugh", tongue: "laugh", dance: "win", cry: "sad", facepalm: "sad", yawn: "sad", shocked: "gasp", mind_blown: "gasp", nervous: "gasp", sweat: "gasp", angry: "grr", chip_trick: "chips", clap: "check" };
+  return {
+    play(name, arg) { if (ready()) kit[name]?.(arg); },
+    emote(name) { this.play(voice[name] || "pop"); },
+    get on() { return on; },
+    toggle() { on = !on; localStorage.setItem("npp-sound", on ? "on" : "off"); if (on) this.play("chips"); },
+  };
+})();
+</script><script>"use strict";
+const $ = id => document.getElementById(id), root = document.body, SEATS = ["human", "ai"];
+const other = s => s === "human" ? "ai" : "human", side = s => s === "human" ? 0 : 1;
+const store = { get: k => localStorage.getItem("npp-" + k) === "1", set: (k, v) => localStorage.setItem("npp-" + k, v ? "1" : "0") };
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+/* ---- cards ---- */
+const NAME = { s: "spades", h: "hearts", d: "diamonds", c: "clubs" }, RANK = { T: "10", J: "jack", Q: "queen", K: "king", A: "ace" };
+const PIP = {
+  s: "M12 1C9 6 2 9.5 2 15a5 5 0 0 0 8.6 3.4C10.4 20.5 9.5 22 8 23h8c-1.5-1-2.4-2.5-2.6-4.6A5 5 0 0 0 22 15C22 9.5 15 6 12 1z",
+  h: "M12 22C5 16.5 1.5 12.5 1.5 8A5.5 5.5 0 0 1 12 5.5 5.5 5.5 0 0 1 22.5 8c0 4.5-3.5 8.500-10.5 14z",
+  d: "M12 1l8.5 11L12 23 3.500 12z",
+  c: "M12 1.5a5 5 0 0 0-4.300 7.500A5 5 0 1 0 10.700 17c-.2 2.500-1.200 4.500-2.700 6h8c-1.500-1.500-2.500-3.500-2.700-6A5 5 0 1 0 16.300 9 5 5 0 0 0 12 1.500z",
+};
+const pip = s => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PIP[s]}"/></svg>`;
+const rank = c => c[0] === "T" ? "10" : c[0];
+function face(card, code) {
+  const f = card.querySelector(".f");
+  card.dataset.code = code || "";
+  f.className = "f" + (code ? " su-" + code[1] : "");
+  f.innerHTML = code ? `<b>${rank(code)}</b>${pip(code[1])}` : "";
+  card.setAttribute("aria-label", code ? `${RANK[code[0]] || code[0]} of ${NAME[code[1]]}` : "face-down card");
+}
+function makeCard(code, down) {
+  const c = el("div", "cd" + (down ? " down" : ""));
+  c.setAttribute("role", "img");
+  c.innerHTML = `<div class="in"><div class="f"></div><div class="k"></div></div>`;
+  face(c, code);
+  return c;
+}
+const mini = cards => { const m = el("span", "mini"); for (const c of cards || []) { const i = el("i", "su-" + c[1]); i.innerHTML = rank(c) + pip(c[1]); i.title = `${RANK[c[0]] || c[0]} of ${NAME[c[1]]}`; m.append(i); } return m; };
+
+/* ---- chips ---- */
+const KINDS = [[1000, "#14213D", "#FFC933"], [500, "#7A3FF2", "#fff"], [100, "#FF5438", "#fff"], [25, "#17B890", "#fff"], [10, "#5B6CFF", "#fff"], [1, "#fff", "#5B6CFF"]];
+function column(color, dash, n) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const y = 46 - i * 6;
+    s += `<path d="M3 ${y}v6a17 7 0 0 0 34 0v-6z" fill="${color}"/><path d="M12 ${y + 7}v5M20 ${y + 8.5}v5M28 ${y + 7}v5" stroke="${dash}" stroke-width="4"/><ellipse cx="20" cy="${y}" rx="17" ry="7" fill="${color}"/>`;
+  }
+  return `<svg viewBox="0 0 40 60" aria-hidden="true"><g stroke="#14213D" stroke-width="2.600">${s}<ellipse cx="20" cy="${46 - (n - 1) * 6}" rx="9" ry="3.400" fill="${dash}" stroke-width="1.600"/></g></svg>`;
+}
+function pile(amount) {
+  let html = "", shown = 0;
+  for (const [value, color, dash] of KINDS) {
+    const n = Math.min(6, Math.floor(amount / value));
+    amount -= Math.floor(amount / value) * value;
+    if (n && shown < 4) { html += column(color, dash, n); shown++; }
+  }
+  return html;
+}
+
+/* ---- motion ---- */
+let skip = false, wake = new Set();
+const pace = () => calm.matches || skip ? 0 : $("quick").checked ? .4 : 1;
+const sleep = ms => new Promise(done => { const w = ms * pace(); if (w < 5) return done(); const go = () => { clearTimeout(t); wake.delete(go); done(); }, t = setTimeout(go, w); wake.add(go); });
+const hurry = () => { skip = true; for (const go of [...wake]) go(); };
+function move(node, frames, ms, easing = "cubic-bezier(.25,.9,.35,1)", delay = 0) {
+  const p = pace(); if (!p || document.hidden) return Promise.resolve();
+  return node.animate(frames, { duration: ms * p, delay: delay * p, easing, fill: "backwards" }).finished.catch(() => {});
+}
+const mid = n => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+function fly(from, to, amount) {
+  if (!pace() || document.hidden) return Promise.resolve();
+  const [ax, ay] = Array.isArray(from) ? from : mid(from), [bx, by] = mid(to), n = Math.min(7, 2 + Math.floor(Math.log10(Math.max(1, amount)) * 1.7));
+  const kind = KINDS.find(k => amount >= k[0]) || KINDS[5], all = [];
+  for (let i = 0; i < n; i++) {
+    const c = el("div", "fly"); c.innerHTML = column(kind[1], kind[2], 1); $("stage").append(c);
+    const w = c.offsetWidth / 2, h = c.offsetHeight / 2, j = () => (Math.random() - .5) * w * 1.6, sx = j(), sy = j();
+    all.push(move(c, [{ transform: `translate(${ax - w + sx}px,${ay - h + sy}px)` }, { transform: `translate(${(ax + bx) / 2 - w + sx}px,${Math.min(ay, by) - h * 1.5 + sy}px) rotate(${sx * 3}deg)`, offset: .5 }, { transform: `translate(${bx - w}px,${by - h}px)` }], 330, "ease-in-out", i * 24).then(() => c.remove()));
+  }
+  return Promise.all(all);
+}
+const jolt = () => { if (calm.matches) return; root.classList.remove("hit"); void root.offsetWidth; root.classList.add("hit"); };
+let rains = 0;
+function rain() {
+  if (calm.matches) return; const id = ++rains;
+  const c = $("rain"), g = c.getContext("2d"), k = devicePixelRatio || 1, w = c.width = c.offsetWidth * k, h = c.height = c.offsetHeight * k, r = Math.min(w, h) * .026;
+  const bits = Array.from({ length: 80 }, () => ({ x: Math.random() * w, y: -Math.random() * h * 1.3, v: h * (.45 + Math.random() * .4), a: Math.random() * 6, s: 3 + Math.random() * 5, c: KINDS[Math.random() * 6 | 0] }));
+  let last = 0, start = 0;
+  requestAnimationFrame(function draw(t) {
+    start ||= t; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; g.clearRect(0, 0, w, h); let left = false;
+    for (const b of bits) { b.y += b.v * dt; b.a += b.s * dt; if (b.y > h + r * 2) continue; left = true; g.save(); g.translate(b.x, b.y); g.scale(1, Math.max(.16, Math.abs(Math.cos(b.a)))); g.lineWidth = r * .22; g.strokeStyle = "#14213D"; g.fillStyle = b.c[1]; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.fillStyle = b.c[2]; g.beginPath(); g.arc(0, 0, r * .5, 0, 7); g.fill(); g.restore(); }
+    if (left && t - start < 7000 && id === rains) requestAnimationFrame(draw); else g.clearRect(0, 0, w, h);
+  });
+}
+
+/* ---- the table ---- */
+const guy = makeCharacter($("guy")), me = makeCharacter($("me"), { skin: "#FF9A3D", shade: "#E97A1C", hat: "cap" });
+makeCharacter($("emoteb"), { skin: "#FF9A3D", shade: "#E97A1C", hat: "cap" }).still("laugh");
+let T = null, shown = null, waitingFor = null, running = false, last = "", busy = false, since = 0, sizedFor = "", bet = 0, posts = 0, autoTimer = 0, saidAt = 0, note = "";
+let V = { stacks: { human: 0, ai: 0 }, bets: { human: 0, ai: 0 }, pot: 0 };
+const fmt = n => $("inbb").checked && T?.blinds ? (Math.round(n / T.blinds[1] * 10) / 10).toLocaleString("en") + " BB" : Math.round(n).toLocaleString("en");
+const slots = Array.from({ length: 5 }, () => { const s = el("div", "slot"); $("board").append(s); return s; });
+
+function money() {
+  for (const s of SEATS) {
+    const i = side(s), b = $("b" + i), n = V.bets[s];
+    $("s" + i).textContent = fmt(V.stacks[s]);
+    if (b.dataset.n !== n + "/" + fmt(n)) { b.dataset.n = n + "/" + fmt(n); b.innerHTML = n ? `<span class="pile">${pile(n)}</span><b>${fmt(n)}</b>` : ""; }
+  }
+  const p = $("pot"), all = V.pot + V.bets.human + V.bets.ai;
+  p.style.visibility = all ? "" : "hidden"; p.lastElementChild.textContent = "Pot " + fmt(all);
+  if (p.dataset.n !== String(V.pot)) { p.dataset.n = V.pot; p.firstElementChild.innerHTML = pile(V.pot); }
+}
+const lastMove = (s, text) => $("l" + side(s)).textContent = text;
+function hands(id, cards) {
+  const box = $(id); box.classList.remove("gone", "open");
+  if (box.children.length !== 2) box.replaceChildren(makeCard("", true), makeCard("", true));
+  [...box.children].forEach((c, i) => { const code = cards ? cards[i] : ""; if (c.dataset.code !== code) face(c, code); c.classList.toggle("down", !code); c.classList.remove("lit", "dim", "made"); });
+}
+function board(cards) { slots.forEach((s, i) => { const code = cards[i], c = s.firstChild; if (!code) s.replaceChildren(); else if (!c || c.dataset.code !== code) s.replaceChildren(makeCard(code)); else c.classList.remove("down", "lit", "dim", "made"); }); }
+function status(main, small, big) { const s = $("status"); s.className = big ? "big" : ""; s.replaceChildren(document.createTextNode(main)); if (small) s.append(el("small", "", small)); }
+function slam(text, small) { const s = $("slam"); s.innerHTML = ""; if (!text) return; s.append(text, el("small", "", small || "")); move(s, [{ transform: "rotate(-7deg) scale(3.4)", opacity: 0 }, { transform: "rotate(-7deg) scale(.92)", opacity: 1, offset: .7 }, { transform: "rotate(-7deg) scale(1)" }], 300, "ease-in"); }
+
+function verdict(t) {
+  const r = t.result, you = r.winner === "human";
+  const main = r.winner === "tie" ? `Split pot, ${fmt(r.pot)}` : `${you ? "You win" : "Your AI wins"} ${fmt(r.pot)}`;
+  let small = "";
+  if (r.how === "fold") small = you ? (t.opponent_cards ? "It folded, and chose to show you these cards." : "It folded.") : t.opponent_cards ? "You folded. It chose to show you these cards." : "You folded.";
+  else if (r.winner === "tie") small = `You both have ${r.hands.human}.`;
+  else { const w = r.hands[r.winner], l = r.hands[other(r.winner)]; small = r.why ? r.why : r.kicker ? `You both have ${w}. The ${r.kicker} kicker decided it.` : w === l ? `You both have ${w}, ${you ? "yours is" : "its is"} higher.` : `${cap(w)} beats ${l}.`; }
+  if (r.how === "fold" && t.you_showed) small += " You showed your cards.";
+  return [main, small, true];
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function idleStatus(t) {
+  if (t.hand_over) return verdict(t);
+  if (t.to_act === "ai") return t.ai_away ? ["Your AI has stopped playing", "Write “your turn” to it in the chat."] : [`Your AI is thinking  ${clock()}`];
+  const call = t.your_moves?.call;
+  return [`Your turn  ${clock()}`, call ? `${fmt(call)} to call. You need to win ${Math.round(100 * call / (contest(t) + call))}% of the time.` : ""];
+}
+/** The pot I can actually win: chips I could never match are not in it. */
+const contest = t => t.pot - Math.max(0, t.bets.ai - t.bets.human - (t.your_moves?.call || 0));
+const clock = () => Math.max(0, Math.floor((performance.now() - since) / 1000)) + "s";
+
+function controls(t) {
+  const m = t.your_moves, r = m && m.raise_to;
+  root.classList.toggle("done", t.hand_over); $("acts").hidden = t.hand_over; $("next").hidden = !t.hand_over || t.match_over;
+  $("sizes").hidden = !r; root.classList.toggle("sizing", !!r);
+  $("fold").disabled = !(m && m.fold); $("call").disabled = !m; $("raise").disabled = !r;
+  $("call").textContent = m && m.call ? "Call " + fmt(m.call) : "Check";
+  $("show").hidden = t.result?.how === "showdown"; $("show").disabled = t.you_showed; $("show").textContent = t.you_showed ? "Cards shown" : "Show my cards";
+  if (r) {
+    const key = t.match + ":" + t.hand + ":" + t.log.length;
+    if (key !== sizedFor) { sizedFor = key; presets(t); size(r.min); }
+  }
+  label();
+  for (const s of SEATS) $("t" + side(s)).classList.toggle("on", t.to_act === s);
+}
+function presets(t) {
+  const r = t.your_moves.raise_to, bb = t.blinds[1], top = Math.max(t.bets.human, t.bets.ai), call = t.your_moves.call || 0, part = f => top + f * (t.pot + call);
+  const list = t.street === "preflop" && top <= bb ? [["2.5 BB", 2.5 * bb], ["3 BB", 3 * bb], ["4 BB", 4 * bb], ["Pot", part(1)]] : [["⅓", part(1 / 3)], ["½", part(.5)], ["¾", part(.75)], ["Pot", part(1)]];
+  list.push(["All in", r.max]);
+  $("presets").replaceChildren(...list.map(([name, v]) => { const b = el("button", "", name); b.type = "button"; b.dataset.v = Math.max(r.min, Math.min(r.max, Math.round(v))); b.onclick = () => size(+b.dataset.v); return b; }));
+  $("slide").min = r.min; $("slide").max = r.max;
+}
+function size(v) {
+  const r = T?.your_moves?.raise_to; if (!r) return;
+  bet = v = Math.max(r.min, Math.min(r.max, Math.round(v) || r.min)); $("slide").value = v; $("size").value = $("inbb").checked ? fmt(v) : v;
+  let hit = false; for (const b of $("presets").children) { const same = !hit && +b.dataset.v === v; b.classList.toggle("sel", same); hit ||= same; }
+  label();
+}
+function label() {
+  const m = T?.your_moves, r = m?.raise_to, v = bet;
+  $("raise").textContent = !r ? "Raise" : v >= r.max ? "All in " + fmt(r.max) : (m.call || T.bets.human || T.bets.ai ? "Raise to " : "Bet ") + fmt(v);
+}
+
+function say(text, ms) { const b = $("bubble"); if (!text) { b.hidden = true; return; } b.hidden = true; b.className = text.length > 60 ? "long" : ""; b.textContent = text; void b.offsetWidth; b.hidden = false; saidAt = performance.now() + (ms || Math.max(6000, text.length * 95)); Sound.play("talk", text); }
+let mineTimer = 0;
+function talk(t, from) {
+  const fresh = from === undefined ? [] : t.talk.slice(Math.max(0, t.talk.length - (t.talk_count - from)));
+  for (const x of fresh) {
+    if (x.from === "ai") { if (x.text) say(x.text); if (x.emote) { guy.play(x.emote, 3600); Sound.emote(x.emote); } }
+    else { if (x.text) { const b = $("mybubble"); b.hidden = true; b.textContent = x.text; void b.offsetWidth; b.hidden = false; clearTimeout(mineTimer); mineTimer = setTimeout(() => b.hidden = true, 4500); } if (x.emote) { me.play(x.emote, 3000); Sound.emote(x.emote); } }
+  }
+}
+function mood(t) { guy.mood(t.hand_over ? "idle" : t.to_act === "ai" ? (t.ai_away ? "sleep" : "ponder") : "watch"); }
+
+/** Put everything where the table says it is. Animations only decorate the way here. */
+function paint(t) {
+  V = { stacks: { ...t.stacks }, bets: { ...t.bets }, pot: t.result ? t.result.pot : t.pot - t.bets.human - t.bets.ai };
+  money(); hands("mine", t.your_cards); hands("his", t.opponent_cards); board(t.board);
+  for (const s of SEATS) $("d" + side(s)).hidden = t.button !== s;
+  $("info").innerHTML = ""; $("info").append(el("span", "more", `Hand ${t.hand}. `), `Blinds ${t.blinds.join("/")}`, el("div", "more", `Blinds double in ${t.blinds_double_in} ${t.blinds_double_in === 1 ? "hand" : "hands"}`));
+  if (t.result) light(t);
+  holding(t);
+  $("odds").hidden = true; status(...idleStatus(t)); controls(t); mood(t);
+}
+function light(t) {
+  const r = t.result; if (r.how !== "showdown") return;
+  const best = new Set(r.winner === "tie" ? [...t.best.human, ...t.best.ai] : t.best[r.winner]);
+  for (const c of document.querySelectorAll("#board .cd,#mine .cd,#his .cd")) { const on = best.has(c.dataset.code); c.classList.toggle("lit", on); c.classList.toggle("dim", !on); }
+}
+
+/** What you hold right now, for anyone who is still learning the hands. Only on your own screen. */
+function holding(t) {
+  const h = t.your_hand, on = h && !t.hand_over && $("helper").checked;
+  $("made").hidden = !on; if (!on) return;
+  $("made").textContent = cap(h.name);
+  const made = new Set(h.cards), pair = h.cards.length > 1;
+  for (const c of document.querySelectorAll("#board .cd,#mine .cd")) c.classList.toggle("made", pair && made.has(c.dataset.code));
+}
+
+/* ---- playing out what happened ---- */
+async function newHand(t) {
+  clearTimeout(autoTimer); slam(); status(""); $("made").hidden = true; $("next").hidden = true; $("acts").hidden = false; root.classList.remove("done"); $("final").hidden = true; $("odds").hidden = true;
+  if (shown && shown.match === t.match && $("mine").children.length) { $("mine").classList.add("gone"); $("his").classList.add("gone"); await sleep(120); }
+  board([]);
+  const small = Math.min(t.blinds[0], V.stacks[t.button]), o = other(t.button), big = Math.min(t.blinds[1], V.stacks[o]);
+  V.pot = 0; V.bets[t.button] = small; V.bets[o] = big; V.stacks[t.button] -= small; V.stacks[o] -= big;
+  for (const s of SEATS) { $("d" + side(s)).hidden = t.button !== s; lastMove(s, (t.button === s ? "Small blind " : "Big blind ") + fmt(V.bets[s])); }
+  money(); $("mine").replaceChildren(makeCard("", true), makeCard("", true)); $("his").replaceChildren(makeCard("", true), makeCard("", true)); $("mine").className = $("his").className = "cards";
+  // It covers its eyes while your cards are on their way.
+  guy.play("cover_eyes", 1500 * Math.max(.5, pace()));
+  if (pace() && !document.hidden) {
+    const [x, y] = mid($("felt")), from = [x, innerHeight * .4];
+    const deal = (c, i) => { const [cx, cy] = mid(c); return move(c, [{ transform: `translate(${from[0] - cx + innerWidth * .32}px,${from[1] - cy}px) rotate(70deg) scale(.7)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: "none" }], 260, undefined, i * 85); };
+    const order = [$("mine").children[0], $("his").children[0], $("mine").children[1], $("his").children[1]];
+    order.forEach((c, i) => setTimeout(() => Sound.play("card"), i * 85 * pace()));
+    await Promise.all(order.map(deal));
+  }
+  [...$("mine").children].forEach((c, i) => { face(c, t.your_cards[i]); c.classList.remove("down"); }); Sound.play("flip");
+}
+async function act(e, t) {
+  const s = e.player, i = side(s), before = V.bets[s], added = e.action === "call" || e.action === "raise" ? e.street_total - before : 0, first = Math.max(V.bets.human, V.bets.ai) === 0;
+  const word = { fold: "Folds", check: "Checks", call: "Calls " + fmt(added), raise: (first ? "Bets " : "Raises to ") + fmt(e.street_total) }[e.action];
+  lastMove(s, `${word}, ${e.seconds}s`); slam();
+  if (e.action === "check") { Sound.play("check"); await move($("t" + i), [{ transform: "none" }, { transform: "translateY(.3rem)" }, { transform: "none" }], 140); }
+  else if (e.action === "fold") { Sound.play("fold"); if (!(s === "ai" && t.opponent_cards)) $(s === "ai" ? "his" : "mine").classList.add("gone"); await sleep(180); }
+  else {
+    V.stacks[s] -= added; const all = V.stacks[s] === 0;
+    Sound.play("chips", added / t.blinds[1]);
+    await fly($("s" + i), $("b" + i), added); V.bets[s] = e.street_total; money();
+    if (all) { slam("ALL IN", fmt(e.street_total)); Sound.play("allin"); jolt(); (s === "ai" ? guy : me).play("allin", 2400); (s === "ai" ? me : guy).play("alarm", 1900); await sleep(420); }
+    else if (e.action === "raise" && s === "ai") guy.play("bet", 1300);
+  }
+}
+async function collect() {
+  const extra = V.bets.human - V.bets.ai;
+  if (extra) { const rich = extra > 0 ? "human" : "ai"; V.stacks[rich] += Math.abs(extra); V.bets[rich] -= Math.abs(extra); }
+  const sum = V.bets.human + V.bets.ai; if (!sum) { money(); return; }
+  const go = SEATS.filter(s => V.bets[s]).map(s => fly($("b" + side(s)), $("pot"), V.bets[s]));
+  V.pot += sum; V.bets = { human: 0, ai: 0 }; for (const i of [0, 1]) { $("b" + i).innerHTML = ""; $("b" + i).dataset.n = ""; }
+  await Promise.all(go); Sound.play("chips", 2); money();
+}
+function chances(o) { $("odds").hidden = false; $("odds").firstElementChild.style.width = (o.human % 100 ? Math.max(16, Math.min(84, o.human)) : o.human) + "%"; /* room for both numbers */ $("odds").querySelector(".o0").textContent = `You ${o.human}%`; $("odds").querySelector(".o1").textContent = `${o.ai}% AI`; }
+async function street(cards, from, race) {
+  for (let i = from; i < cards.length; i++) {
+    const c = makeCard(cards[i], true), river = race && i === 4; slots[i].replaceChildren(c); Sound.play("card");
+    await move(c, [{ transform: "translate(26vw,-18vh) rotate(50deg)", opacity: 0 }, { transform: "none", opacity: 1 }], race ? 230 : 150);
+    if (river) {
+      // The last card: lift it, peel it slowly, then turn it over.
+      c.style.zIndex = 9; slots[i].style.zIndex = 9; Sound.play("heart"); guy.play("nervous", 1700); me.play("nervous", 1700); Sound.play("peel", 1.1);
+      const lift = c.animate([{ transform: "none" }, { transform: "translateY(-1rem) scale(1.5)" }], { duration: 260 * pace(), fill: "forwards", easing: "ease-out" });
+      setTimeout(() => skip || Sound.play("heart"), 620 * pace());
+      await Promise.race([move(c.querySelector(".in"), [{ transform: "rotateY(180deg)" }, { transform: "rotateY(140deg)", offset: .35 }, { transform: "rotateY(150deg)", offset: .5 }, { transform: "rotateY(97deg)" }], 1150, "ease-in-out"), new Promise(r => wake.add(r))]);
+      c.classList.remove("down"); Sound.play("flip"); jolt(); await sleep(330); lift.cancel(); slots[i].style.zIndex = "";
+    } else { c.classList.remove("down"); Sound.play("flip"); await sleep(race ? 170 : 60); }
+  }
+}
+async function finish(t) {
+  const r = t.result; await collect(); slam();
+  if (r.how === "showdown" && $("his").firstElementChild?.classList.contains("down")) { hands("his", t.opponent_cards); $("his").classList.add("open"); Sound.play("flip"); await sleep(320); }
+  $("odds").hidden = true; light(t); status(...verdict(t));
+  if (r.winner !== "tie") {
+    const won = r.winner === "human", big = r.how === "showdown" || r.pot >= 12 * t.blinds[1];
+    Sound.play(won ? "win" : "lose"); if (big) { me.play(won ? "win" : "lose", 2600); guy.play(won ? "lose" : "win", 2600); }
+    await fly($("pot"), $("s" + side(r.winner)), r.pot); Sound.play("chips", r.pot / t.blinds[1]);
+  }
+  V.stacks = { ...t.stacks }; money();
+}
+async function step(p, t) {
+  root.classList.remove("waiting"); skip = false;
+  const fresh = !p || p.match !== t.match || p.hand !== t.hand, ended = t.result && (fresh || !p.result);
+  if (!p) { paint(t); $("final").hidden = true; if (t.match_over) over(t, 0); return; }
+  const lastPlayer = t.log.findLastIndex(e => e.player), race = !!t.odds.length;
+  for (const b of ["fold", "call", "raise"]) $(b).disabled = true;
+  if (!ended) { talk(t, p.match === t.match ? p.talk_count : 0); mood(t); }
+  if (fresh) { if (p.match !== t.match) { const all = (t.stacks.human + t.stacks.ai + t.pot - (t.result ? t.pot : 0)) / 2; V = { stacks: { human: all, ai: all }, bets: { human: 0, ai: 0 }, pot: 0 }; $("review").open && $("review").close(); } else V.stacks = { ...p.stacks }; await newHand(t); }
+  else if (!p.result) $("status").className = "";
+  const start = fresh ? 0 : p.log.length;
+  if (ended) { $("acts").hidden = $("sizes").hidden = $("made").hidden = true; }
+  let stage = 0;
+  for (let i = start; i < t.log.length; i++) {
+    const e = t.log[i];
+    if (e.player) { await act(e, t); continue; }
+    await collect();
+    const from = slots.findIndex(s => !s.firstChild);
+    if (race && i > lastPlayer) {
+      if (!stage) { status(""); slam(); hands("his", t.opponent_cards); $("his").classList.add("open"); Sound.play("flip"); chances(t.odds[0]); await sleep(850); }
+      await street(e.board, from, true); stage++;
+      if (t.odds[stage]) { chances(t.odds[stage]); await sleep(t.odds[stage].cards === 4 ? 650 : 800); }
+    } else await street(e.board, from, false);
+  }
+  if (ended) { await finish(t); talk(t, p.match === t.match ? p.talk_count : 0); }
+  else if (t.result && !p.opponent_cards && t.opponent_cards) { Sound.play("flip"); talk(t, p.talk_count); }
+  skip = false; paint(t);
+  if (t.opponent_cards) $("his").classList.add("open");
+  if (ended && t.match_over) over(t, 1300);
+  else if (ended && $("autodeal").checked) autoTimer = setTimeout(() => T?.hand === t.hand && T.hand_over && post("deal"), 4200);
+  if (!t.hand_over && t.to_act === "human" && (fresh || p.to_act !== "human" || t.log.length !== p.log.length)) { Sound.play("turn"); since = performance.now(); fetch("/api/ready", { method: "POST", headers: { "X-No-Peek": "1" }, body: "{}" }).catch(() => {}); }
+}
+async function over(t, ms) {
+  await sleep(ms); if (T?.match !== t.match) return;
+  const won = t.stacks.human > 0, { human, ai } = t.series;
+  $("ftitle").textContent = won ? "You took every chip" : "Your AI took every chip";
+  const [what, how] = verdict(t);
+  $("ftext").textContent = `${what}. ${how} ${t.hand} ${t.hand === 1 ? "hand" : "hands"}, matches ${human} : ${ai}.` + (t.books_open || t.no_books ? "" : " If you open all cards, you see every hand it had, and it sees yours.");
+  $("open").textContent = t.books_open ? "Back to the coaching" : "Open all cards and coach me";
+  $("final").hidden = false; status("");
+  if (ms) { if (won) { rain(); Sound.play("match"); } me.play(won ? "dance" : "cry", 6000); guy.play(won ? "respect" : "dance", 6000); }
+}
+
+/* ---- talking to the server ---- */
+function show(t) {
+  if (t.waiting) return;
+  if (!t.lesson) since = performance.now() - t.turn_seconds * 1000;
+  const key = JSON.stringify({ ...t, turn_seconds: 0 }); if (key === last) return;
+  last = key; T = t.lesson ? null : t; waitingFor = t;
+  if (t.coach || t.books_open) coachNotes(t);
+  if (!running) run();
+}
+async function run() {
+  running = true;
+  try { while (waitingFor) { const t = waitingFor; waitingFor = null; try { if (t.lesson) await lessonStep(shown, t); else { if (shown?.lesson) { leaveLesson(); shown = null; } await step(shown, t); } } catch (err) { console.error(err); skip = false; t.lesson || paint(t); } shown = t; } } finally { running = false; }
+}
+async function post(path, body) {
+  if (busy) return; busy = true; posts++;
+  try { const r = await fetch("/api/" + path, { method: "POST", headers: { "X-No-Peek": "1" }, body: JSON.stringify(body || {}) }), j = await r.json(); if (j.error) flash(j.error); else show(j); return !j.error; }
+  catch { flash("The table is closed. Ask your AI to open it again."); } finally { busy = false; }
+}
+function flash(text) { note = text; status(text); setTimeout(() => note = "", 3500); }
+let lost = "";
+async function poll() {
+  const before = posts; // an answer that left before a click is older than the click
+  try { const r = await fetch("/api/table"); if (r.ok) { lost = ""; const t = await r.json(); if (!busy && before === posts) show(t); } else lost = "This seat was lost. Ask your AI to open the table again."; }
+  catch { lost = "The table is closed. Ask your AI to open it again."; }
+  setTimeout(poll, 400);
+}
+setInterval(() => {
+  if (saidAt && performance.now() > saidAt) { saidAt = 0; $("bubble").hidden = true; }
+  if (lost) return status(lost);
+  if (!T || running || note || !$("final").hidden) return;
+  if (!T.hand_over) status(...idleStatus(T));
+  
+}, 250);
+
+/* ---- notebook and review ---- */
+async function notebook() {
+  const t = T; if (!t || t.waiting) return;
+  const line = e => e.street ? el("li", "st", cap(e.street)) : el("li", "", `${e.player === "human" ? "You" : "AI"} ${{ fold: "fold", check: "check", call: "call, " + fmt(e.street_total) + " in this round", raise: "raise to " + fmt(e.street_total) }[e.action]} (${e.seconds}s)`);
+  $("log").replaceChildren(...(t.log.length ? t.log.map(line) : [el("li", "", "Nobody has acted yet.")]));
+  $("reads").replaceChildren(...["fold", "check", "call", "raise"].map(a => { const tr = el("tr"); tr.append(el("td", "", cap(a)), ...SEATS.map(s => { const x = t.scouting[s][a]; return el("td", "", x ? `${x.avg_seconds}s (${x.times}×)` : "not yet"); })); return tr; }));
+  $("notebook").open || $("notebook").showModal();
+  const n = await (await fetch("/api/notebook")).json();
+  $("seen").replaceChildren(...(n.seen.length ? n.seen.slice().reverse().map(h => { const d = el("div", "seenrow"); d.append(el("b", "", "Hand " + h.hand)); for (const s of SEATS) if (h.cards[s]) d.append(s === "human" ? "You" : "AI", mini(h.cards[s])); if (h.shown_by_choice) d.append(el("span", "small", "shown by choice")); return d; }) : [el("p", "small", "None yet. Cards appear here after a showdown, or when someone chooses to show.")]));
+}
+let books = null;
+const FLAG = { human: { too_expensive: "Low chance for the price", folded_best: "You folded the better hand", cheap_fold: "Worth a second look" }, ai: { too_expensive: "It called with a low chance", folded_best: "You pushed it off the better hand" } };
+function coachNotes(t) {
+  const box = $("coach"), key = JSON.stringify(t.coach) + t.match; if (box.dataset.key === key) return; box.dataset.key = key;
+  if (!t.coach) { const w = el("div", "wait"), f = el("div", "face"); w.append(f, el("p", "", "Your AI is going through every hand. Its notes will appear here. If nothing comes, write “coach me” to it in the chat.")); box.replaceChildren(el("h3", "", "Coaching"), w); makeCharacter(f).still("think"); return; }
+  const c = t.coach, out = [el("h3", "", "Coaching")], n = (title, text) => { const d = el("div", "note"), b = el("b", "", title), p = el("p", "", text); b.dir = p.dir = "auto"; d.append(b, p); return d; };
+  for (const p of c.points) { const d = n(p.title, p.advice); if (p.hand) { const b = el("button", "", "See hand " + p.hand); b.onclick = () => jump(p.hand); d.append(b); } out.push(d); }
+  out.push(n("What you did well", c.did_well)); const p = el("div", "practice"); p.dir = "auto"; p.append(el("b", "", "Try next match: "), c.practice); out.push(p); box.replaceChildren(...out);
+}
+function jump(hand) { const d = document.getElementById("hand" + hand); if (d) { d.open = true; d.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); } }
+async function review() {
+  $("review").open || $("review").showModal();
+  const r = await fetch("/api/books"); if (!r.ok) return; books = await r.json();
+  const l = books.all_in_luck, box = $("hands"), out = [el("h3", "", "Every hand")];
+  if (books.hands.some(h => h.odds.length)) out.push(el("p", "", l ? `All-in luck: ${l > 0 ? "+" : "−"}${fmt(Math.abs(l))}. Once all the chips were in, you ${l > 0 ? "won" : "lost"} that much ${l > 0 ? "more" : "beyond"} than your chances were worth.`.replace("beyond than", "more than") : "All-in luck: even."));
+  for (const h of books.hands) {
+    const d = el("details"), s = el("summary"), net = h.net.human; d.id = "hand" + h.hand;
+    const flags = h.decisions.filter(x => x.flag && FLAG[x.player][x.flag]), best = flags.find(x => x.player === "human") || flags[0];
+    s.append(el("b", "", h.hand), mini(h.cards.human), mini(h.cards.ai), el("span", "flag", best ? FLAG[best.player][best.flag] : ""), el("span", "net " + (net > 0 ? "up" : net < 0 ? "dn" : ""), net ? (net > 0 ? "+" : "−") + fmt(Math.abs(net)) : "0"));
+    const ol = el("ol"); let seen = 0;
+    for (const x of h.decisions) {
+      if (x.board.length > seen) { const b = el("li", "bd"); b.append(cap(x.street) + " ", mini(x.board)); ol.append(b); seen = x.board.length; }
+      const who = x.player === "human" ? "You" : "It", li = el("li", "", `${who} ${{ fold: "folded to " + fmt(x.to_call) + " more", check: "checked", call: "called " + fmt(x.to_call), raise: "raised to " + fmt(x.street_total) }[x.action]} after ${x.seconds}s, pot ${fmt(x.pot)}.`);
+      li.append(el("small", "", (x.price !== undefined ? `Price: ${x.price}%. ` : "") + `Chance against any hand ${x.chance_vs_random}%, against the real cards ${x.chance_vs_actual}%.` + (x.flag && FLAG[x.player][x.flag] ? " " + FLAG[x.player][x.flag] + "." : ""))); ol.append(li);
+    }
+    if (h.board.length > seen) { const b = el("li", "bd"); b.append("Final board ", mini(h.board)); ol.append(b); }
+    ol.append(el("li", "", h.result.winner === "tie" ? "Split pot." : `${h.result.winner === "human" ? "You" : "It"} won ${fmt(h.result.pot)}${h.result.hands ? " with " + h.result.hands[h.result.winner] : ""}.`)); d.append(s, ol); out.push(d);
+  }
+  out.push(el("p", "small", "“Any hand” means two random cards, not what your AI really plays. “Real cards” is hindsight: nobody could know it at the time.")); box.replaceChildren(...out);
+}
+
+/* ---- buttons and keys ---- */
+const press = { fold: () => !running && T?.your_moves?.fold && post("act", { action: "fold" }), call: () => !running && T?.your_moves && post("act", { action: T.your_moves.call ? "call" : "check" }), raise: () => { if (!running && T?.your_moves?.raise_to) post("act", { action: "raise", amount: bet }); }, deal: () => T?.hand_over && !T.match_over && !running && post("deal"), show: () => T?.hand_over && !T.you_showed && post("show") };
+for (const k of Object.keys(press)) $(k).onclick = press[k];
+$("slide").oninput = e => size(+e.target.value); const typed = () => size(+$("size").value.replace(/[^\d.]/g, "") * ($("inbb").checked ? T.blinds[1] : 1)); $("size").onchange = typed;
+$("size").onkeydown = e => { if (e.key === "Enter") { typed(); e.target.blur(); } };
+$("talk").onsubmit = e => { e.preventDefault(); const v = $("msg").value.trim(); if (v) { post("say", { text: v }).then(ok => ok && ($("msg").value = "")); } $("msg").blur(); };
+$("again").onclick = () => post("rematch"); $("open").onclick = async () => { if (T.books_open || await post("books")) { coachNotes(T); review(); $("open").textContent = "Back to the coaching"; } };
+$("bookb").onclick = notebook; for (const d of ["notebook", "review", "learn"]) { $(d).querySelector(".close").onclick = () => $(d).close(); $(d).onclick = e => e.target === $(d) && $(d).close(); }
+const soundIcon = () => { $("soundb").innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${Sound.on ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="M17 9.500l5 5M22 9.500l-5 5"/>'}</svg>`; $("soundb").setAttribute("aria-label", Sound.on ? "Sound is on" : "Sound is off"); };
+$("soundb").onclick = () => { Sound.toggle(); soundIcon(); }; soundIcon();
+$("helper").checked = localStorage.getItem("npp-helper") !== "0"; $("helper").onchange = e => { store.set("helper", e.target.checked); if (shown && !running) paint(shown); };
+for (const id of ["autodeal", "inbb", "quick"]) { $(id).checked = store.get(id); $(id).onchange = e => { store.set(id, e.target.checked); if (id === "inbb" && shown && !running) { $("b0").dataset.n = $("b1").dataset.n = ""; paint(shown); sizedFor = ""; controls(shown); } }; }
+let gestured = 0;
+function emotes(open) {
+  const box = $("emotes"); open ??= box.hidden;
+  if (open && !box.children.length) for (const [id, name] of EMOTES) { const b = el("button"), f = el("div", "face"); b.type = "button"; b.append(f, name); makeCharacter(f, { skin: "#FF9A3D", shade: "#E97A1C", hat: "cap" }).still(id); b.onclick = () => { emotes(false); if (performance.now() - gestured < 900) return; gestured = performance.now(); post("say", { emote: id }); }; box.append(b); }
+  box.hidden = !open; $("emoteb").setAttribute("aria-expanded", open);
+}
+$("emoteb").onclick = () => emotes();
+addEventListener("pointerdown", e => { if (!$("emotes").hidden && !e.target.closest("#emotes,#emoteb")) emotes(false); if (running && T?.odds?.length && !e.target.closest("button,input,dialog")) hurry(); });
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { emotes(false); return; }
+  if (e.repeat && !/^Arrow/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]") || e.target.matches("input[type=text]")) return;
+  if (lessonKey(e)) return;
+  const k = e.code.startsWith("Key") ? e.code[3].toLowerCase() : e.key, bb = T?.blinds?.[1] || 1, go = { f: press.fold, c: press.call, r: press.raise, s: press.show, m: () => $("soundb").click(), t: () => $("msg").focus(), e: () => emotes(), n: notebook, "?": learn, ArrowUp: () => size(bet + bb), ArrowDown: () => size(bet - bb) }[k];
+  if (go) { e.preventDefault(); go(); }
+  else if (/^[1-5]$/.test(k)) $("presets").children[k - 1]?.click();
+  else if (k === " " && !e.target.matches("button,a,summary")) { e.preventDefault(); if (running && T?.odds?.length) hurry(); else if (!$("next").hidden) press.deal(); }
+});
+guy.mood("wave"); addEventListener("load", poll);
+</script><script>"use strict";
+/* Poker school and the list of hands. The server owns the lessons; this file only shows them on the same table. */
+const RANKING = [
+  ["Royal flush", "Ah Kh Qh Jh Th", 5, "Ten to ace in one suit"], ["Straight flush", "9c 8c 7c 6c 5c", 5, "Five in a row in one suit"],
+  ["Four of a kind", "Qs Qh Qd Qc 7s", 4, "All four of one rank"], ["Full house", "Ts Th Td 4c 4s", 5, "Three of a kind and a pair"],
+  ["Flush", "Ad Jd 8d 6d 2d", 5, "Five of one suit"], ["Straight", "8s 7h 6d 5c 4s", 5, "Five in a row, any suits"],
+  ["Three of a kind", "7s 7h 7d Kc 2s", 3, "Three of one rank"], ["Two pair", "Jh Jc 5s 5d Ah", 4, "Two different pairs"],
+  ["Pair", "9s 9h Kd 6c 3s", 2, "Two of one rank"], ["High card", "As Qh 9d 5c 3s", 1, "None of the above"],
+];
+const kind = name => { const n = RANKING.length - 1; return !name ? -1 : /royal/.test(name) ? 0 : /straight flush/.test(name) ? 1 : /^four/.test(name) ? 2 : /full house/.test(name) ? 3 : /flush/.test(name) ? 4 : /straight/.test(name) ? 5 : /^three/.test(name) ? 6 : /^two pair/.test(name) ? 7 : /pair/.test(name) ? 8 : n; };
+let L = null;
+
+function learn() {
+  const t = shown; if (!t) return;
+  const mine = kind(t.lesson ? t.lesson.made?.human?.name : $("helper").checked && !t.hand_over ? t.your_hand?.name : "");
+  $("ranks").replaceChildren(...RANKING.map(([name, cards, n, what], i) => {
+    const li = el("li", i === mine ? "now" : ""), m = mini(cards.split(" ")), words = el("div");
+    [...m.children].forEach((c, j) => c.classList.toggle("off", j >= n)); words.append(el("b", "", name), el("small", "", i === mine ? "You have this now" : what));
+    li.append(words, m); return li;
+  }));
+  const list = t.lesson || t.lessons;
+  $("school").replaceChildren(...list.titles.map((title, i) => { const b = el("button", list.finished.includes(i + 1) ? "ok" : ""); b.type = "button"; b.append(el("i", "", String(i + 1)), title); b.dir = "auto"; b.onclick = () => { $("learn").close(); post("teach", { lesson: i + 1 }); }; return b; }));
+  $("learn").open || $("learn").showModal();
+}
+
+async function lessonStep(p, t) {
+  const old = p?.lesson; L = t.lesson; skip = false; clearTimeout(autoTimer);
+  const here = L.number + ":" + L.step, moved = !old || old.number + ":" + old.step !== here || old.waiting_for_words !== L.waiting_for_words;
+  root.classList.remove("waiting", "done", "sizing"); root.classList.add("lesson");
+  for (const id of ["acts", "next", "sizes", "final", "made"]) $(id).hidden = true;
+  $("review").open && $("review").close();
+  slam(); status(""); $("info").replaceChildren(); $("lesson").hidden = false; $("lend").hidden = !L.over; $("picks").hidden = L.over;
+  words(); talk(t, p ? p.talk_count : 0);
+  if (L.waiting_for_words) { hands("mine"); $("mine").replaceChildren(); $("his").replaceChildren(); board([]); V = { stacks: {}, bets: { human: 0, ai: 0 }, pot: 0 }; money(); $("odds").hidden = true; guy.mood("ponder"); return; }
+  if (moved) { rains++; await scene(old); }
+  marks();
+  if (L.over && !old?.over) { rain(); Sound.play("match"); guy.play("clap", 3000); me.play("dance", 3500); track(); }
+  else if (L.solved && L.tried.length && !old?.solved) { Sound.play("win"); guy.play("clap", 1600); }
+  else if (L.tried.length && L.tried.length !== old?.tried.length && !L.solved) { Sound.play("fold"); guy.play("think", 1800); }
+}
+/** Lay out the practice hand. Cards that were already there stay where they are. */
+async function scene(old) {
+  const same = old && old.number === L.number && !old.waiting_for_words, was = same ? old.board : [], { human, ai } = L.cards;
+  for (const s of SEATS) { $("d" + side(s)).hidden = true; $("t" + side(s)).classList.remove("on"); }
+  V = { stacks: { human: 0, ai: 0 }, bets: { ...L.bets }, pot: L.pot }; money();
+  const put = (id, cards) => { if (cards.length || (id === "his" && human.length)) hands(id, cards.length ? cards : null); else $(id).replaceChildren(); };
+  put("mine", human); put("his", ai); $("his").classList.toggle("open", !!ai.length); $("his").classList.toggle("gone", L.ai_cards_are === "Folded");
+  if (!same || String(old.cards.human) !== String(human)) Sound.play("card");
+  $("odds").hidden = !L.odds; if (L.odds) chances({ human: L.odds[0], ai: L.odds[1] });
+  if (was.length && was.length < L.board.length && was.every((c, i) => L.board[i] === c)) { board(was); await street(L.board, was.length, false); }
+  else if (L.board.length && !was.length) { board([]); await street(L.board, 0, false); }
+  else board(L.board);
+  guy.mood("watch"); if (!old && L.step === 0) guy.play("wave", 2200);
+}
+/** Names and highlights. The server sends them only when they give nothing away. */
+function marks() {
+  for (const s of SEATS) lastMove(s, L.made?.[s] ? cap(L.made[s].name) : s === "ai" ? L.ai_cards_are : "");
+  const best = L.best && new Set(L.best), made = new Set(L.made?.human?.cards.length > 1 ? L.made.human.cards : []);
+  for (const c of document.querySelectorAll("#board .cd,#mine .cd,#his .cd")) {
+    const on = !!best && best.has(c.dataset.code); c.classList.toggle("lit", on); c.classList.toggle("dim", !!best && !on);
+    c.classList.toggle("made", !best && !c.closest("#his") && made.has(c.dataset.code));
+  }
+}
+function words() {
+  const c = L.common, wait = L.waiting_for_words;
+  $("lwhere").textContent = `${L.number}/${L.of}`; $("ltitle").textContent = wait ? "" : L.title;
+  $("lesson").style.setProperty("--done", (L.step + (L.solved ? 1 : 0)) / L.steps);
+  $("lplay").textContent = L.match_waits ? c.resume : c.play; $("lplay").onclick = () => post("lesson", { do: "play" });
+  $("ltext").textContent = wait ? "Your AI is putting this lesson into your language. It takes a few seconds." : L.text;
+  $("lwhy").hidden = wait || !L.why; $("lwhy").textContent = L.why || ""; $("lwhy").className = L.solved ? "yes" : "no";
+  $("lesson").classList.toggle("answered", !!L.why && !wait); $("lesson").classList.toggle("solved", !!L.why && L.solved);
+  const button = (text, go, cls = "") => { const b = el("button", cls, text); b.type = "button"; b.dir = "auto"; b.onclick = go; return b; };
+  if (wait) $("picks").replaceChildren(button("Start in English", () => post("lesson", { do: "english" })));
+  else if (L.solved) $("picks").replaceChildren(button(c.next, () => post("lesson", { do: "next", at: L.step }), "hot"));
+  else $("picks").replaceChildren(...L.picks.map((name, i) => { const b = button(name, () => post("lesson", { do: "answer", at: L.step, pick: i })); b.disabled = L.tried.includes(i); return b; }));
+}
+function track() {
+  const c = L.common, all = L.finished.length === L.of, next = L.titles.findIndex((_, i) => i >= L.number && !L.finished.includes(i + 1)) + 1 || L.titles.findIndex((_, i) => !L.finished.includes(i + 1)) + 1;
+  $("ledone").textContent = all ? c.all_done : c.done;
+  $("ltrack").replaceChildren(...L.titles.map((title, i) => { const li = el("li", L.finished.includes(i + 1) ? "ok" : i + 1 === next ? "next" : "", title); return li; })); $("ltrack").dir = "auto";
+  $("lagain").hidden = all; $("lagain").textContent = c.again; $("lagain").onclick = () => post("teach", { lesson: next });
+  $("lreal").textContent = L.match_waits ? c.resume : c.play; $("lreal").className = all ? "hot" : ""; $("lreal").onclick = () => post("lesson", { do: "play" });
+}
+function leaveLesson() {
+  L = null; rains++; root.classList.remove("lesson"); for (const id of ["lesson", "picks", "lend", "odds"]) $(id).hidden = true;
+  for (const s of SEATS) { lastMove(s, ""); $("b" + side(s)).dataset.n = ""; } $("his").className = $("mine").className = "cards";
+}
+function lessonKey(e) {
+  if (!L) return false;
+  const n = +e.key, list = [...(L.over ? $("lend") : $("picks")).querySelectorAll("button:not([hidden])")];
+  if (n >= 1 && n <= list.length && !L.solved) list[n - 1].click();
+  else if ((e.key === " " || e.key === "Enter") && !e.target.matches("button,a,summary") && (L.solved || L.over)) list[list.length - 1].click();
+  else return false;
+  e.preventDefault(); return true;
+}
+$("learnb").onclick = learn;
+</script>
+</body>
+</html>
