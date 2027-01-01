@@ -307,7 +307,7 @@ async function over(t, ms) {
   const won = t.stacks.human > 0, { human, ai } = t.series;
   $("ftitle").textContent = won ? "You took every chip" : "Your AI took every chip";
   const [what, how] = verdict(t);
-  $("ftext").textContent = `${what}. ${how} ${t.hand} ${t.hand === 1 ? "hand" : "hands"}, matches ${human} : ${ai}.` + (t.books_open ? "" : " If you open all cards, you see every hand it had, and it sees yours.");
+  $("ftext").textContent = `${what}. ${how} ${t.hand} ${t.hand === 1 ? "hand" : "hands"}, matches ${human} : ${ai}.` + (t.books_open || t.no_books ? "" : " If you open all cards, you see every hand it had, and it sees yours.");
   $("open").textContent = t.books_open ? "Back to the coaching" : "Open all cards and coach me";
   $("final").hidden = false; status("");
   if (ms) { if (won) { rain(); Sound.play("match"); } me.play(won ? "dance" : "cry", 6000); guy.play(won ? "respect" : "dance", 6000); }

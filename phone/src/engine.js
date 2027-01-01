@@ -227,7 +227,7 @@ class Table {
     const m = this.match; if (!m) return { waiting: true };
     return { ...m.view(HUMAN), your_hand: this.holding(HUMAN), talk: this.talk.slice(-30), talk_count: this.talk.length, scouting: this.scouting(), match: this.number,
       turn_seconds: Math.round((this.now() - this.began) * 10) / 10, blinds_double_in: m.perLevel - (m.hand - 1) % m.perLevel, ai_away: false, series: { ...this.series },
-      odds: this.odds, best: this.best, books_open: false, coach: null, lessons: { titles: [], finished: [] } };
+      odds: this.odds, best: this.best, books_open: false, no_books: true, coach: null, lessons: { titles: [], finished: [] } };
   }
   notebook() { return { seen: this.seen(), hands: this.books.filter(b => b.how).map(b => ({ hand: b.hand, net: b.net, how: b.how, cards: b.cards })) }; }
   /* Phones drop a page that waits in the background, so the match can be kept and picked up again. */

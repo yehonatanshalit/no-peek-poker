@@ -518,7 +518,7 @@ class Table {
     const m = this.match; if (!m) return { waiting: true };
     return { ...m.view(HUMAN), your_hand: this.holding(HUMAN), talk: this.talk.slice(-30), talk_count: this.talk.length, scouting: this.scouting(), match: this.number,
       turn_seconds: Math.round((this.now() - this.began) * 10) / 10, blinds_double_in: m.perLevel - (m.hand - 1) % m.perLevel, ai_away: false, series: { ...this.series },
-      odds: this.odds, best: this.best, books_open: false, coach: null, lessons: { titles: [], finished: [] } };
+      odds: this.odds, best: this.best, books_open: false, no_books: true, coach: null, lessons: { titles: [], finished: [] } };
   }
   notebook() { return { seen: this.seen(), hands: this.books.filter(b => b.how).map(b => ({ hand: b.hand, net: b.net, how: b.how, cards: b.cards })) }; }
   /* Phones drop a page that waits in the background, so the match can be kept and picked up again. */
@@ -1125,7 +1125,7 @@ async function over(t, ms) {
   const won = t.stacks.human > 0, { human, ai } = t.series;
   $("ftitle").textContent = won ? "You took every chip" : "Your AI took every chip";
   const [what, how] = verdict(t);
-  $("ftext").textContent = `${what}. ${how} ${t.hand} ${t.hand === 1 ? "hand" : "hands"}, matches ${human} : ${ai}.` + (t.books_open ? "" : " If you open all cards, you see every hand it had, and it sees yours.");
+  $("ftext").textContent = `${what}. ${how} ${t.hand} ${t.hand === 1 ? "hand" : "hands"}, matches ${human} : ${ai}.` + (t.books_open || t.no_books ? "" : " If you open all cards, you see every hand it had, and it sees yours.");
   $("open").textContent = t.books_open ? "Back to the coaching" : "Open all cards and coach me";
   $("final").hidden = false; status("");
   if (ms) { if (won) { rain(); Sound.play("match"); } me.play(won ? "dance" : "cry", 6000); guy.play(won ? "respect" : "dance", 6000); }
