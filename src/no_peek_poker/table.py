@@ -418,7 +418,7 @@ class Table:
         if view["hand_over"]:
             return "The hand is over. The human deals the next one from the table. Call wait_for_human."
         if view["to_act"] == "ai":
-            return "Your turn. Call act."
+            return "Your turn. Call act. It also waits for the answer."
         return "The human is thinking. Call wait_for_human."
 
     def _ai_has_news(self) -> bool:
