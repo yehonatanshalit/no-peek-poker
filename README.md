@@ -28,6 +28,8 @@ It sets everything up and opens the table in your browser. Never played? End wit
 
 Find your case and do its steps. Nothing else in this repository is needed for a game.
 
+Did the human send only the link, without a word? Most likely they want to play. Offer a game in one short sentence in their language, and start when they say yes.
+
 ### You have a shell on the human's computer
 
 Claude Code, Codex, Cursor and similar. One command:
