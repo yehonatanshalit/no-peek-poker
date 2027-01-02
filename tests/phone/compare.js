@@ -37,4 +37,21 @@ for (let n = 0; n < 40; n++) {
     t.act(m.toAct, kind === "raise_to" ? "raise" : kind, moves.raise_to?.min);
   }
 }
+// Table talk outlives a match and a reload, and what is kept never holds cards that stayed hidden.
+{
+  let t = new E.Table(["laugh"]); t.start(); t.say(E.HUMAN, "first match"); t.say(E.AI, "hi");
+  const first = t.id; t.act(t.match.toAct, "fold");
+  for (const h of t.record().hands) assert(!h.cards, "hidden cards were kept");
+  while (!t.match.matchOver) { if (t.match.handOver) t.deal(); const l = t.match.legal(); t.act(t.match.toAct, l.raise_to ? "all_in" : l.call ? "call" : "check"); }
+  t.rematch(); t.say(E.HUMAN, "second match");
+  const again = new E.Table(["laugh"]); again.load(t.save());
+  assert.notStrictEqual(again.id, first); assert.strictEqual(again.id, t.id);
+  assert.deepStrictEqual(again.notebook().talk.map(m => m.talk.map(l => l.text)), [["first match", "hi"], ["second match"]]);
+  const news = again.aiNews();
+  assert(JSON.stringify(news.past_matches).includes("first match")); assert(["human", "ai"].includes(news.past_matches[0].winner));
+  assert(!("books" in again.record()) && !JSON.stringify(again.record().hands).includes(JSON.stringify(again.match.holes[E.HUMAN])), "hidden cards were kept");
+  const old = JSON.parse(t.save()); for (const k of ["past", "id", "trouble", "winner"]) delete old[k]; // a match saved by an older page
+  const late = new E.Table(["laugh"]); late.load(JSON.stringify(old)); late.start();
+  assert.strictEqual(late.past[0].talk[0].text, "second match");
+}
 console.log(positions);

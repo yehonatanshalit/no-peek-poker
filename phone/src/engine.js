@@ -186,10 +186,17 @@ function allInOdds(holes, board, log) {
   return (board.length === 5 ? [0, 3, 4].filter(n => start <= n) : []).map(n => { const s = Math.round(equity(holes[0], board.slice(0, n), holes[1]) * 100); return { cards: n, human: s, ai: 100 - s }; });
 }
 
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
 class Table {
-  constructor(emotes) { this.emotes = emotes; this.match = null; this.talk = []; this.history = []; this.books = []; this.series = { human: 0, ai: 0 }; this.number = 0; this.odds = []; this.best = {}; this.read = 0; this.began = 0; }
+  constructor(emotes) { this.emotes = emotes; this.match = null; this.talk = []; this.history = []; this.books = []; this.series = { human: 0, ai: 0 }; this.number = 0; this.odds = []; this.best = {}; this.read = 0; this.began = 0; this.past = []; this.trouble = []; this.id = newId(); }
   now() { return performance.now() / 1000; }
-  start(stack = 1000, small = 10) { this.settings = [stack, small]; this.match = new Match(stack, small); Object.assign(this, { talk: [], history: [], books: [], read: 0, sawShow: false, sawHand: 0 }); this.number++; this.deal(); }
+  start(stack = 1000, small = 10) { this.archive(); this.settings = [stack, small]; this.match = new Match(stack, small); Object.assign(this, { talk: [], history: [], books: [], read: 0, sawShow: false, sawHand: 0 }); this.number++; this.deal(); }
+  /* Table talk outlives the match. */
+  archive() {
+    if (this.talk.length) this.past = [...this.past, { hands: this.history.length, winner: this.winner, talk: this.talk }].slice(-50);
+    this.id = newId(); this.trouble = []; this.winner = null;
+  }
   rematch() { if (!this.match?.matchOver) no("The match is not over yet."); this.start(...this.settings); this.again = true; }
   deal(deck) {
     const m = this.match, before = { human: m.stacks[0], ai: m.stacks[1] };
@@ -213,7 +220,7 @@ class Table {
       this.best = { human: madeHand(all[0]).cards, ai: madeHand(all[1]).cards };
       if (m.result.winner !== "tie") { const w = SEATS.indexOf(m.result.winner); this.best[m.result.winner] = winningCards(all[w], all[1 - w]); }
     }
-    if (m.matchOver) this.series[SEATS[m.stacks.indexOf(Math.max(...m.stacks))]]++;
+    if (m.matchOver) { this.winner = SEATS[m.stacks.indexOf(Math.max(...m.stacks))]; this.series[this.winner]++; }
   }
   scouting() {
     const moves = this.history.flatMap(h => h.log); if (!this.match.handOver) moves.push(...this.match.log);
@@ -221,7 +228,7 @@ class Table {
       .map(([a, t]) => [a, { times: t.length, avg_seconds: Math.round(t.reduce((x, y) => x + y, 0) / t.length * 10) / 10 }]))]));
   }
   seen(last = 12) { return clone(this.history.filter(h => h.cards).slice(-last)); }
-  say(seat, text, emote) { text = String(text || "").split(/\s+/).join(" ").trim().slice(0, 280); emote = this.emotes.includes(emote) ? emote : ""; if (text || emote) this.talk.push({ from: SEATS[seat], text, ...(emote && { emote }) }); }
+  say(seat, text, emote) { text = String(text || "").split(/\s+/).join(" ").trim().slice(0, 280); emote = this.emotes.includes(emote) ? emote : ""; if (text || emote) this.talk.push({ from: SEATS[seat], text, ...(emote && { emote }), ...(this.match && { hand: this.match.hand }) }); }
   holding(seat) { const m = this.match; return m.handOver ? null : madeHand([...m.holes[seat], ...m.board]); }
   humanView() {
     const m = this.match; if (!m) return { waiting: true };
@@ -229,9 +236,15 @@ class Table {
       turn_seconds: Math.round((this.now() - this.began) * 10) / 10, blinds_double_in: m.perLevel - (m.hand - 1) % m.perLevel, ai_away: false, series: { ...this.series },
       odds: this.odds, best: this.best, books_open: false, no_books: true, coach: null, lessons: { titles: [], finished: [] } };
   }
-  notebook() { return { seen: this.seen(), hands: this.books.filter(b => b.how).map(b => ({ hand: b.hand, net: b.net, how: b.how, cards: b.cards })) }; }
+  /* What may be kept outside this page: talk, moves and cards that were face up. Never the cards a player kept hidden. */
+  record() {
+    const m = this.match, hands = this.history.map(h => h);
+    if (m && !m.handOver) hands.push({ hand: m.hand, board: m.board, log: m.log });
+    return clone({ talk: this.talk, hands, series: this.series, winner: this.winner ?? null, trouble: this.trouble });
+  }
+  notebook() { return { talk: [...this.past, { hands: this.history.length, talk: this.talk }], seen: this.seen(), hands: this.books.filter(b => b.how).map(b => ({ hand: b.hand, net: b.net, how: b.how, cards: b.cards })) }; }
   /* Phones drop a page that waits in the background, so the match can be kept and picked up again. */
-  save() { const { match: m, emotes, ...rest } = this; return JSON.stringify({ ...rest, match: { ...m, shown: [...m.shown], acted: [...m.acted] } }); }
+  save() { const { match: m, emotes, ...rest } = this; return JSON.stringify({ ...rest, match: m && { ...m, shown: [...m.shown], acted: [...m.acted] } }); }
   load(text) {
     const { match, ...rest } = JSON.parse(text);
     this.match = Object.assign(Object.create(Match.prototype), match, { shown: new Set(match.shown), acted: new Set(match.acted) });
@@ -248,7 +261,8 @@ class Table {
     if (showed && m.result.how === "fold") t.news = "The human chose to show you their cards. Ask yourself why.";
     if (this.again) { this.again = false; t.news = "The human asked for a rematch. This is a new match."; }
     if (news.length) { t.table_talk_from_human = news.map(x => x.text).filter(Boolean); t.human_emotes = news.map(x => x.emote).filter(Boolean); }
-    return { table: t, scouting: this.scouting(), hands_with_cards_shown: this.seen(6), earlier_talk: this.talk.slice(-10) };
+    return { table: t, scouting: this.scouting(), hands_with_cards_shown: this.seen(6), earlier_talk: this.talk.slice(-30),
+      past_matches: this.past.slice(-3).map(p => ({ hands: p.hands, winner: p.winner || "not finished", last_talk: p.talk.slice(-12) })) };
   }
 }
 return { Match, Table, Illegal, HUMAN, AI, madeHand, winningCards, allInOdds };
