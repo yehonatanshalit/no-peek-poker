@@ -28,8 +28,9 @@ It sets everything up and opens the table in your browser. Never played? End wit
 
 1. Get the file [`phone/table.html`](phone/table.html) from this repository, for example with `git clone --depth 1 https://github.com/yehonatanshalit/no-peek-poker`.
 2. Make an artifact from that file as it is. It is a finished page of about 150 KB, so publish the file itself instead of typing it again or writing your own version. Its readable sources are in [`phone/src`](phone/src) and [`src/no_peek_poker/ui`](src/no_peek_poker/ui).
-3. Let the page ask Claude for its moves. Where artifacts declare capabilities, declare `{"sample": {}, "ui": {"claims": "all"}}`.
+3. Let the page ask Claude for its moves. Where artifacts declare capabilities, declare `{"sample": {}, "ui": {"claims": "all"}, "db": {"rules": [{"path": "matches", "read": "owner", "write": "owner"}]}}`. The database is how you will remember the match: the page writes it there, for the human's own account only.
 4. Give the human the link and tell them to press *Sit down*. The page deals, counts the chips, and asks Claude for each move with only Claude's side of the table.
+5. That player is you. When the human talks to you about the game, in this chat or a new one, first read the collection `matches` in the artifact's database and take the one with the newest `played_at`. Then speak as the player who sat there. Do not look at the page, and do not change the data.
 
 Do not deal a hand in the chat instead: then you would be the dealer and know their cards. Each player needs their own copy, because in a page shared by someone else Claude does not answer. If you cannot make an artifact from a file, say so, and offer the way below for when they are at a computer.
 
@@ -116,7 +117,7 @@ The lessons are the basics: how a hand goes, what beats what, starting cards, th
 - **The AI is told nothing about your cards during a match.** Its tools have no way to ask. Tests check this at every step of thousands of random hands. Only you can open the cards, and only after the match is over.
 - **Lessons use their own cards.** If you open a lesson in the middle of a match, the match waits, and the AI is told nothing about it.
 - **The table is local.** It listens on `127.0.0.1` only, needs a cookie from a link that works once, and keeps everything in memory. The server itself sends nothing to the internet. Your AI client does send the AI's view, including your timing, gestures and table talk, to its model as usual.
-- **On the phone page, the page is the dealer.** Your cards stay in it, and Claude is sent only its own side, like in the full game. The page runs in your browser, so a player who opens the developer tools could look at the cards Claude holds. Don't. Table talk is kept on your device between matches, and you can read or copy it in the notebook. Claude gets the last lines of it, so it can remember you.
+- **On the phone page, the page is the dealer.** Your cards stay in it, and Claude is sent only its own side, like in the full game. The page runs in your browser, so a player who opens the developer tools could look at the cards Claude holds. Don't. Table talk is kept on your device between matches, and you can read or copy it in the notebook. Claude gets the last lines of it, so it can remember you. If the page has a database, the match is also saved in your own Claude account, so you can talk about it with Claude in a chat. Your cards are in it only if they were shown at the table. Claude's own cards are in it, so do not read it during a hand.
 - **It is not a vault.** An AI that can run commands on your computer could in theory dig through the program's memory. If no browser can be opened, the AI also has to pass you the one-time link to your seat. It is told not to peek. This is a friendly game, not a casino.
 - **No peeking goes both ways.** Your client may let you expand the AI's tool calls, and its cards are in there. Don't.
 
