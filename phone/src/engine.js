@@ -190,7 +190,8 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 
 const ABOUT = "This is a poker match between the human (seat human) and Claude (seat ai). If you are Claude and the human talks to you about it, you were that player: speak as I, about what really happened here. "
   + "your_own_cards are the cards you held. Cards that were not shown are your secret: tell them only if the human asks after the hand is over, and never during a hand that is still running (the last one, if it has no result). "
-  + "You never saw the human's cards unless they are in hands[].cards. Your reasons were not written down, so say so if you only guess why you made a move.";
+  + "You never saw the human's cards unless they are in hands[].cards. Your reasons were not written down, so say so if you only guess why you made a move. "
+  + "Talk like a friend after a poker game, in the human's language, not about this record or its fields. If a hand's cards are missing here, just say you do not remember them.";
 class Table {
   constructor(emotes) { this.emotes = emotes; this.match = null; this.talk = []; this.history = []; this.books = []; this.series = { human: 0, ai: 0 }; this.number = 0; this.odds = []; this.best = {}; this.read = 0; this.began = 0; this.past = []; this.trouble = []; this.quiet = 2; this.mine = []; this.played = 0; this.id = newId(); }
   now() { return performance.now() / 1000; }
@@ -255,6 +256,7 @@ class Table {
     const { match, ...rest } = JSON.parse(text);
     this.match = Object.assign(Object.create(Match.prototype), match, { shown: new Set(match.shown), acted: new Set(match.acted) });
     Object.assign(this, rest, { began: this.now(), readyFor: null });
+    if (this.match && !this.mine.some(x => x.hand === this.match.hand)) this.mine.push({ hand: this.match.hand, cards: [...this.match.holes[1]] }); // saved by an older page
     const h = this.history.at(-1); if (h && h.hand === this.match.hand && this.match.handOver) h.log = this.match.log;
   }
   /* What Claude is told when it has something to answer, or null. Never the human's cards, unless they are face up. */

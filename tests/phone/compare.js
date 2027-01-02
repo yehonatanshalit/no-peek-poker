@@ -60,7 +60,7 @@ for (let n = 0; n < 40; n++) {
   assert.deepStrictEqual(again.record().your_own_cards.at(-1).cards, again.match.holes[E.AI]);
   assert(!("books" in again.record()) && !JSON.stringify(again.record().hands).includes(JSON.stringify(again.match.holes[E.HUMAN])), "hidden cards were kept");
   const old = JSON.parse(t.save()); for (const k of ["mine", "played", "past", "id", "trouble", "winner"]) delete old[k]; // a match saved by an older page
-  const late = new E.Table(["laugh"]); late.load(JSON.stringify(old)); late.start();
+  const late = new E.Table(["laugh"]); late.load(JSON.stringify(old)); assert.deepStrictEqual(late.record().your_own_cards, [{ hand: 1, cards: late.match.holes[E.AI] }]); late.start();
   assert.strictEqual(late.past[0].talk[0].text, "second match");
 }
 console.log(positions);
