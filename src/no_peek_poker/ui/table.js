@@ -151,6 +151,12 @@ function controls(t) {
   label();
   for (const s of SEATS) $("t" + side(s)).classList.toggle("on", t.to_act === s);
 }
+/** What a raise must reach by the rules, also when you do not have it: the last bet, plus at least as much again. */
+function smallestRaise(t) {
+  let top = t.blinds[1], by = top;
+  for (const e of t.log) if (!e.player) { top = 0; by = t.blinds[1]; } else if (e.action === "raise") { by = Math.max(by, e.street_total - top); top = e.street_total; }
+  return top + by;
+}
 function presets(t) {
   const r = t.your_moves.raise_to, bb = t.blinds[1], top = Math.max(t.bets.human, t.bets.ai), call = t.your_moves.call || 0, part = f => top + f * (t.pot + call);
   const list = t.street === "preflop" && top <= bb ? [["2.5 BB", 2.5 * bb], ["3 BB", 3 * bb], ["4 BB", 4 * bb], ["Pot", part(1)]] : [["⅓", part(1 / 3)], ["½", part(.5)], ["¾", part(.75)], ["Pot", part(1)]];
@@ -160,6 +166,7 @@ function presets(t) {
   fits.push(["All in", r.max]);
   $("presets").replaceChildren(...fits.map(([name, v]) => { const b = el("button", "", name); b.type = "button"; b.dataset.v = v; b.onclick = () => size(v); return b; }));
   $("presets").hidden = $("slide").hidden = $("size").hidden = only; $("only").hidden = !only;
+  if (only) $("only").textContent = `The smallest raise is to ${fmt(smallestRaise(t))}. You have ${fmt(r.max)}, so you can only raise all in.`;
   $("slide").min = r.min; $("slide").max = r.max;
 }
 function size(v) {
