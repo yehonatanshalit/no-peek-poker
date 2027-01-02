@@ -37,6 +37,14 @@ for (let n = 0; n < 40; n++) {
     t.act(m.toAct, kind === "raise_to" ? "raise" : kind, moves.raise_to?.min);
   }
 }
+// The AI gets the price the human's screen shows, always may answer the human, and otherwise does not talk on every move.
+{
+  const t = new E.Table(["laugh"]); t.start(); t.match.button = 1; t.match.handOver = true; t.match.hand = 0; t.match.stacks = [1000, 1000]; t.match.deal();
+  const first = t.aiNews(); assert.strictEqual(first.table.price, "10 to call: right if you win more than 25% of the time"); assert(first.may_talk);
+  t.say(E.AI, "hi"); assert(!t.aiNews().may_talk); t.say(E.HUMAN, "hello"); assert(t.aiNews().may_talk);
+  t.act(E.AI, "call"); t.act(E.HUMAN, "check"); t.act(E.HUMAN, "check"); assert(!t.aiNews().may_talk);
+  t.act(E.AI, "check"); t.act(E.HUMAN, "check"); assert(t.aiNews().may_talk);
+}
 // Table talk outlives a match and a reload, and what is kept never holds cards that stayed hidden.
 {
   let t = new E.Table(["laugh"]); t.start(); t.say(E.HUMAN, "first match"); t.say(E.AI, "hi");
@@ -49,9 +57,10 @@ for (let n = 0; n < 40; n++) {
   assert.deepStrictEqual(again.notebook().talk.map(m => m.talk.map(l => l.text)), [["first match", "hi"], ["second match"]]);
   const news = again.aiNews();
   assert(JSON.stringify(news.past_matches).includes("first match")); assert(["human", "ai"].includes(news.past_matches[0].winner));
+  assert.deepStrictEqual(again.record().your_own_cards.at(-1).cards, again.match.holes[E.AI]);
   assert(!("books" in again.record()) && !JSON.stringify(again.record().hands).includes(JSON.stringify(again.match.holes[E.HUMAN])), "hidden cards were kept");
-  const old = JSON.parse(t.save()); for (const k of ["past", "id", "trouble", "winner"]) delete old[k]; // a match saved by an older page
-  const late = new E.Table(["laugh"]); late.load(JSON.stringify(old)); late.start();
+  const old = JSON.parse(t.save()); for (const k of ["mine", "played", "past", "id", "trouble", "winner"]) delete old[k]; // a match saved by an older page
+  const late = new E.Table(["laugh"]); late.load(JSON.stringify(old)); assert.deepStrictEqual(late.record().your_own_cards, [{ hand: 1, cards: late.match.holes[E.AI] }]); late.start();
   assert.strictEqual(late.past[0].talk[0].text, "second match");
 }
 console.log(positions);
