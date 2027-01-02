@@ -4,7 +4,7 @@
 
 It bluffs you, laughs when you fold the better hand, and then coaches you. Play chips only.
 
-*Are you an AI that was sent this link? Go straight to [your steps](#for-an-ai-that-was-sent-this-link). You do not need to read the code.*
+*Are you an AI that was sent this link? [Your steps](#for-an-ai-that-was-sent-this-link) are short.*
 
 ![A match against the AI: it goes all in with seven-two, shows the bluff and laughs, then loses a big pot on the last card](docs/demo.webp)
 
@@ -48,8 +48,8 @@ It opens the table in their browser and prints everything you need to play, so t
 Also when your only shell is a sandbox in the cloud. Give the human the one-page table:
 
 1. Get the page: `curl -fsSLo table.html https://raw.githubusercontent.com/yehonatanshalit/no-peek-poker/main/phone/table.html`
-2. Make a new artifact named *No Peek Poker* from that file, as it is. It is a finished page, so publish the file itself. Do not open it, retype it or write your own.
-3. Declare its capabilities: `{"sample": {}, "ui": {"claims": "all"}, "db": {"rules": [{"path": "matches", "read": "owner", "write": "owner"}]}}`
+2. Make a new artifact named *No Peek Poker* from that file, as it is. It is a finished page, and a test keeps it equal to its sources in this repository. Publish the file itself, without `capabilities` in this first call: it would be refused.
+3. Then declare its capabilities, in a second call: `{"sample": {}, "ui": {"claims": "all"}, "db": {"rules": [{"path": "matches", "read": "owner", "write": "owner"}]}}`
 4. Give the human the link and tell them to press *Sit down*.
 
 The page deals and asks Claude for each move with only Claude's side of the table. That player is you. When the human talks to you about the game, in this chat or a new one, find their artifacts named *No Peek Poker*, read the collection `matches` in the database of each, and take the match with the newest `played_at`. Then speak as the player who sat there. Do not change the data.
