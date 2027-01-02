@@ -355,7 +355,15 @@ async function notebook() {
   $("reads").replaceChildren(...["fold", "check", "call", "raise"].map(a => { const tr = el("tr"); tr.append(el("td", "", cap(a)), ...SEATS.map(s => { const x = t.scouting[s][a]; return el("td", "", x ? `${x.avg_seconds}s (${x.times}×)` : "not yet"); })); return tr; }));
   $("notebook").open || $("notebook").showModal();
   const n = await (await fetch("/api/notebook")).json();
+  saidBefore(n.talk);
   $("seen").replaceChildren(...(n.seen.length ? n.seen.slice().reverse().map(h => { const d = el("div", "seenrow"); d.append(el("b", "", "Hand " + h.hand)); for (const s of SEATS) if (h.cards[s]) d.append(s === "human" ? "You" : "AI", mini(h.cards[s])); if (h.shown_by_choice) d.append(el("span", "small", "shown by choice")); return d; }) : [el("p", "small", "None yet. Cards appear here after a showdown, or when someone chooses to show.")]));
+}
+/* Only the phone page sends talk here. In the full game the AI's own chat keeps it. */
+function saidBefore(matches) {
+  const some = (matches || []).filter(m => m.talk.length); $("talked").hidden = !some.length; if (!some.length) return;
+  const row = l => `${l.from === "human" ? "You" : "AI"}: ${l.text || "(" + l.emote + ")"}`, name = (m, i) => m === matches.at(-1) ? "This match" : `Match ${i + 1}`;
+  $("said").replaceChildren(...some.map((m, i) => { const d = el("details"); d.open = i === some.length - 1; d.append(el("summary", "", name(m, i)), ...m.talk.map(l => { const p = el("p", "", row(l)); p.dir = "auto"; return p; })); return d; }));
+  $("copytalk").onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(some.map((m, i) => [name(m, i), ...m.talk.map(row)].join("\n")).join("\n\n")); } catch { ok = false; } $("copytalk").textContent = ok ? "Copied" : "Could not copy. Select the text instead."; };
 }
 let books = null;
 const FLAG = { human: { too_expensive: "Low chance for the price", folded_best: "You folded the better hand", cheap_fold: "Worth a second look" }, ai: { too_expensive: "It called with a low chance", folded_best: "You pushed it off the better hand" } };
