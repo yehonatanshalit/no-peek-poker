@@ -3,13 +3,13 @@
   "name": "io.github.yehonatanshalit/no-peek-poker",
   "title": "No Peek Poker",
   "description": "Play heads-up poker against your AI at a real table. It never gets your cards.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "repository": { "url": "https://github.com/yehonatanshalit/no-peek-poker", "source": "github" },
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/yehonatanshalit/no-peek-poker/releases/download/v0.1.1/no-peek-poker.mcpb",
-      "fileSha256": "86a2d8d3ea13496648b0d7aae4f330418107be8443e4b4d541435953909ae683",
+      "identifier": "https://github.com/yehonatanshalit/no-peek-poker/releases/download/v0.1.2/no-peek-poker.mcpb",
+      "fileSha256": "70af021402149b07be364215176efb356eb9c7ad2306d57936058ab496f311f4",
       "transport": { "type": "stdio" }
     }
   ]
