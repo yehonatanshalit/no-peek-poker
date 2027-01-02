@@ -37,6 +37,14 @@ for (let n = 0; n < 40; n++) {
     t.act(m.toAct, kind === "raise_to" ? "raise" : kind, moves.raise_to?.min);
   }
 }
+// The AI gets the price the human's screen shows, always may answer the human, and otherwise does not talk on every move.
+{
+  const t = new E.Table(["laugh"]); t.start(); t.match.button = 1; t.match.handOver = true; t.match.hand = 0; t.match.stacks = [1000, 1000]; t.match.deal();
+  const first = t.aiNews(); assert.strictEqual(first.table.price, "10 to call: right if you win more than 25% of the time"); assert(first.may_talk);
+  t.say(E.AI, "hi"); assert(!t.aiNews().may_talk); t.say(E.HUMAN, "hello"); assert(t.aiNews().may_talk);
+  t.act(E.AI, "call"); t.act(E.HUMAN, "check"); t.act(E.HUMAN, "check"); assert(!t.aiNews().may_talk);
+  t.act(E.AI, "check"); t.act(E.HUMAN, "check"); assert(t.aiNews().may_talk);
+}
 // Table talk outlives a match and a reload, and what is kept never holds cards that stayed hidden.
 {
   let t = new E.Table(["laugh"]); t.start(); t.say(E.HUMAN, "first match"); t.say(E.AI, "hi");

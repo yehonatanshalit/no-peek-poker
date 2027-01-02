@@ -189,7 +189,7 @@ function allInOdds(holes, board, log) {
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
 class Table {
-  constructor(emotes) { this.emotes = emotes; this.match = null; this.talk = []; this.history = []; this.books = []; this.series = { human: 0, ai: 0 }; this.number = 0; this.odds = []; this.best = {}; this.read = 0; this.began = 0; this.past = []; this.trouble = []; this.id = newId(); }
+  constructor(emotes) { this.emotes = emotes; this.match = null; this.talk = []; this.history = []; this.books = []; this.series = { human: 0, ai: 0 }; this.number = 0; this.odds = []; this.best = {}; this.read = 0; this.began = 0; this.past = []; this.trouble = []; this.quiet = 2; this.id = newId(); }
   now() { return performance.now() / 1000; }
   start(stack = 1000, small = 10) { this.archive(); this.settings = [stack, small]; this.match = new Match(stack, small); Object.assign(this, { talk: [], history: [], books: [], read: 0, sawShow: false, sawHand: 0 }); this.number++; this.deal(); }
   /* Table talk outlives the match. */
@@ -204,7 +204,7 @@ class Table {
     this.books.push({ hand: m.hand, before, cards: [...m.holes[0]] }); this.began = this.now(); this.remember();
   }
   act(seat, action, amount) {
-    const m = this.match, n = m.log.length; m.act(seat, action, amount);
+    const m = this.match, n = m.log.length; m.act(seat, action, amount); if (seat === AI) this.quiet++;
     const now = this.now(); m.log[n].seconds = Math.round((now - this.began) * 10) / 10; this.began = now; this.remember();
   }
   ready() { const m = this.match, turn = [this.number, m.hand, m.log.length].join(), now = this.now(); if (m.toAct === HUMAN && this.readyFor !== turn && now - this.began < 4) this.began = now; this.readyFor = turn; }
@@ -228,7 +228,7 @@ class Table {
       .map(([a, t]) => [a, { times: t.length, avg_seconds: Math.round(t.reduce((x, y) => x + y, 0) / t.length * 10) / 10 }]))]));
   }
   seen(last = 12) { return clone(this.history.filter(h => h.cards).slice(-last)); }
-  say(seat, text, emote) { text = String(text || "").split(/\s+/).join(" ").trim().slice(0, 280); emote = this.emotes.includes(emote) ? emote : ""; if (text || emote) this.talk.push({ from: SEATS[seat], text, ...(emote && { emote }), ...(this.match && { hand: this.match.hand }) }); }
+  say(seat, text, emote) { text = String(text || "").split(/\s+/).join(" ").trim().slice(0, 280); if (seat === AI && text) this.quiet = 0; emote = this.emotes.includes(emote) ? emote : ""; if (text || emote) this.talk.push({ from: SEATS[seat], text, ...(emote && { emote }), ...(this.match && { hand: this.match.hand }) }); }
   holding(seat) { const m = this.match; return m.handOver ? null : madeHand([...m.holes[seat], ...m.board]); }
   humanView() {
     const m = this.match; if (!m) return { waiting: true };
@@ -261,7 +261,9 @@ class Table {
     if (showed && m.result.how === "fold") t.news = "The human chose to show you their cards. Ask yourself why.";
     if (this.again) { this.again = false; t.news = "The human asked for a rematch. This is a new match."; }
     if (news.length) { t.table_talk_from_human = news.map(x => x.text).filter(Boolean); t.human_emotes = news.map(x => x.emote).filter(Boolean); }
-    return { table: t, scouting: this.scouting(), hands_with_cards_shown: this.seen(6), earlier_talk: this.talk.slice(-30),
+    const call = t.your_moves?.call; // the human's screen shows the same number
+    if (call) { const pot = t.pot - Math.max(0, t.bets.human - t.bets.ai - call); t.price = `${call} to call: right if you win more than ${Math.round(100 * call / (pot + call))}% of the time`; }
+    return { table: t, may_talk: !!(news.length || showed || this.quiet >= 2), scouting: this.scouting(), hands_with_cards_shown: this.seen(6), earlier_talk: this.talk.slice(-30),
       past_matches: this.past.slice(-3).map(p => ({ hands: p.hands, winner: p.winner || "not finished", last_talk: p.talk.slice(-12) })) };
   }
 }
