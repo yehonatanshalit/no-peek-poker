@@ -273,7 +273,7 @@ class Table {
     if (call) { const pot = t.pot - Math.max(0, t.bets.human - t.bets.ai - call); t.price = `${call} to call: right if you win more than ${Math.round(100 * call / (pot + call))}% of the time`; }
     const owed = []; // what the human wrote since the AI last used words
     for (let i = this.talk.length - 1; i >= 0 && !(this.talk[i].from === "ai" && this.talk[i].text); i--) if (this.talk[i].from === "human" && this.talk[i].text) owed.unshift(this.talk[i].text);
-    return { table: t, ...(owed.length && { not_answered_yet: owed.slice(-8), must_answer: news.some(x => /[?؟？]/.test(x.text)) || (news.some(x => x.text) && owed.length > 1) }), may_talk: !!(news.length || showed || this.quiet >= 2), scouting: this.scouting(), hands_with_cards_shown: this.seen(6), earlier_talk: this.talk.slice(-30),
+    return { table: t, ...(owed.length && { not_answered_yet: owed.slice(-8), must_answer: news.some(x => x.text) }), may_talk: !!(news.length || showed || this.quiet >= 2), scouting: this.scouting(), hands_with_cards_shown: this.seen(6), earlier_talk: this.talk.slice(-30),
       past_matches: this.past.slice(-3).map(p => ({ hands: p.hands, winner: p.winner || "not finished", last_talk: p.talk.slice(-12) })) };
   }
 }
