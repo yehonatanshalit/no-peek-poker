@@ -45,6 +45,16 @@ for (let n = 0; n < 40; n++) {
   t.act(E.AI, "call"); t.act(E.HUMAN, "check"); t.act(E.HUMAN, "check"); assert(!t.aiNews().may_talk);
   t.act(E.AI, "check"); t.act(E.HUMAN, "check"); assert(t.aiNews().may_talk);
 }
+// A question always gets words. The AI may let a cheer pass, never two messages in a row.
+{
+  const t = new E.Table(["laugh"]); t.start(); t.say(E.HUMAN, "wow!");
+  let n = t.aiNews(); assert.deepStrictEqual([n.not_answered_yet, n.must_answer], [["wow!"], false]);
+  t.say(E.AI, "", "laugh"); t.say(E.HUMAN, "hello");
+  n = t.aiNews(); assert.deepStrictEqual([n.not_answered_yet, n.must_answer], [["wow!", "hello"], true]);
+  t.say(E.AI, "Good! Yours?"); t.say(E.HUMAN, "fine");
+  n = t.aiNews(); assert.deepStrictEqual([n.not_answered_yet, n.must_answer], [["fine"], false]);
+  t.say(E.AI, "ok"); t.say(E.HUMAN, "מה שלומך?"); assert(t.aiNews().must_answer);
+}
 // Table talk outlives a match and a reload, and what is kept never holds cards that stayed hidden.
 {
   let t = new E.Table(["laugh"]); t.start(); t.say(E.HUMAN, "first match"); t.say(E.AI, "hi");
