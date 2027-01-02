@@ -27,9 +27,10 @@ You sit in the "ai" seat. The human plays in a browser window that opens on thei
 - Never reveal or hint at your real cards during a hand, in chat, in reasoning shown to the human, or in `say`.
   Lying about them in `say` is part of poker. After a showdown you may talk freely.
 - Never try to learn the human's cards any other way: no reading this process, no opening the table page.
-- Loop: act, then wait_for_human, until the match ends or the human wants to stop. Keep chat text short while playing.
-- A wait_for_human that returns "still_waiting" is normal: people think. Call it again.
-- Read your opponent. Each move in `log` has the seconds it took. Compare with hands whose
+- One call is one move: act also waits for the human's answer and returns when it is your turn again or something happened.
+  Call wait_for_human only after start_match, after a hand ends, and when you get "still_waiting": people think, that is normal.
+  Keep going until the match ends or the human wants to stop. Keep chat text short while playing.
+- Read your opponent. `log` is the hand so far, each move with the seconds it took. Compare with hands whose
   cards you saw, using study_opponent. One slow call means little; a pattern means something. They see your timing in the same way.
 - After a hand, either side may show their cards with show_cards. They are always the real cards, but choosing what
   to show is a weapon: show a bluff to get paid later, or a monster to steal later. Assume the human does the same.
@@ -90,6 +91,31 @@ def _open_table() -> str:
     )
 
 
+def _slim(view: dict) -> dict:
+    """The same facts in fewer words: an AI reads this on every move."""
+    streets, name = {"preflop": []}, "preflop"
+    for e in view.get("log", ()):
+        if "player" in e:
+            to = f" to {e['street_total']}" if e["action"] in ("call", "raise") else ""
+            streets[name].append(f"{e['player']} {e['action']}{to} ({e.get('seconds', 0)}s)")
+        else:
+            name = e["street"]
+            streets[name] = []
+    slim = {k: v for k, v in view.items() if v is not None and v is not False and k != "hands_won"}
+    if "log" in slim:
+        slim["log"] = {k: ", ".join(v) for k, v in streets.items() if v}
+    if not any(view.get("matches_won", {}).values()):
+        slim.pop("matches_won", None)
+    return slim
+
+
+async def _answer() -> dict:
+    """Wait for the human, so that one move is one call. Says little when nothing happened."""
+    if await anyio.to_thread.run_sync(table.wait_for_ai_turn, WAIT_SECONDS, abandon_on_cancel=True):
+        return _slim(table.ai_view())
+    return {"still_waiting": True, "next_step": "Nothing new yet: the human is thinking. Call wait_for_human."}
+
+
 @mcp.tool(annotations=_about("Start a poker match"))
 async def start_match(
     stack: Annotated[int, Field(ge=40, le=1_000_000, description="Chips each side starts with")] = 1000,
@@ -98,7 +124,7 @@ async def start_match(
     """Start a new match, deal the first hand and open the table in the human's browser. Replaces a running match."""
     table.start(stack, small_blind)
     note = await anyio.to_thread.run_sync(_open_table)
-    return {"table": note, **table.ai_view()}
+    return {"table": note, **_slim(table.ai_view())}
 
 
 @mcp.tool(annotations=_about("Make a poker move"))
@@ -108,10 +134,11 @@ async def act(
     say: Talk = "",
     emote: Gesture = "",
 ) -> dict:
-    """Make your move. Only works on your turn."""
+    """Make your move and get the human's answer. Returns when it is your turn again or something happened, or after about
+    45 seconds with still_waiting. Only works on your turn."""
     table.act(AI, action, raise_to)
     table.say(AI, say, emote)
-    return table.ai_view()
+    return await _answer()
 
 
 @mcp.tool(annotations=_about("Wait for the other player", reads=True))
@@ -119,11 +146,10 @@ async def wait_for_human(
     say: Talk = "",
     emote: Gesture = "",
 ) -> dict:
-    """Wait until the human acts, talks, or the hand ends. Gives up after about 45 seconds; then call it again."""
+    """Wait until the human acts, talks, or the hand ends. Gives up after about 45 seconds; then call it again.
+    Not needed after act, which waits by itself."""
     table.say(AI, say, emote)
-    news = await anyio.to_thread.run_sync(table.wait_for_ai_turn, WAIT_SECONDS, abandon_on_cancel=True)
-    view = table.ai_view()
-    return view if news else {"still_waiting": True, **view}
+    return await _answer()
 
 
 @mcp.tool(annotations=_about("Show my cards"))
@@ -131,10 +157,11 @@ async def show_cards(
     say: Talk = "",
     emote: Gesture = "",
 ) -> dict:
-    """Turn your cards face up after a hand ended without a showdown. Optional, and only before the next deal."""
+    """Turn your cards face up after a hand ended without a showdown. Optional, and only before the next deal. Then waits for
+    the human, like act."""
     table.show(AI)
     table.say(AI, say, emote)
-    return table.ai_view()
+    return await _answer()
 
 
 @mcp.tool(annotations=_about("Open a poker lesson"))
@@ -206,15 +233,15 @@ async def coach_notes(
 @mcp.tool(annotations=_about("Talk or gesture at the table"))
 async def react(emote: Gesture = "", say: Talk = "") -> dict:
     """Your character reacts right now, on anyone's turn, without making a move. Good for answering the human's
-    talk or gestures while they think."""
+    talk or gestures while they think. Then waits for the human, like act."""
     table.say(AI, say, emote)
-    return table.ai_view()
+    return await _answer()
 
 
 @mcp.tool(annotations=_about("Look at the table", reads=True))
 async def look_at_table() -> dict:
     """See the table from your seat right now, without waiting."""
-    return table.ai_view()
+    return _slim(table.ai_view())
 
 
 @mcp.tool(annotations=_about("Study the opponent", reads=True))

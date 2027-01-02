@@ -4,6 +4,8 @@
 
 It bluffs you, laughs when you fold the better hand, and then coaches you. Play chips only.
 
+*Are you an AI that was sent this link? Go straight to [your steps](#for-an-ai-that-was-sent-this-link). You do not need to read the code.*
+
 ![A match against the AI: it goes all in with seven-two, shows the bluff and laughs, then loses a big pot on the last card](docs/demo.webp)
 
 *The real table. The cards and the AI's lines in this clip were scripted.*
@@ -22,27 +24,41 @@ Claude opens a table for you as a page in your own account. Tap it, press *Sit d
 
 It sets everything up and opens the table in your browser. Never played? End with *"and teach me poker"* instead. If you send only the link, a careful AI will first ask whether it may install something. Say yes, or let it read the code first. It was tried with Claude Code (the *Code* tab in the Claude app is Claude Code too). Codex, Cursor and similar should work and have not been tried yet. It will ask for permission to run commands.
 
-### How an AI sets it up
+## For an AI that was sent this link
 
-**Are you in a chat, without a shell on the human's own computer?** That includes a chat on a phone, and a chat where your only shell is a sandbox in the cloud. Then give the human the one-page table:
+Find your case and do its steps. Nothing else in this repository is needed for a game.
 
-1. Get the file [`phone/table.html`](phone/table.html) from this repository, for example with `git clone --depth 1 https://github.com/yehonatanshalit/no-peek-poker`.
-2. Make an artifact from that file as it is. It is a finished page of about 150 KB, so publish the file itself instead of typing it again or writing your own version. Its readable sources are in [`phone/src`](phone/src) and [`src/no_peek_poker/ui`](src/no_peek_poker/ui).
-3. Let the page ask Claude for its moves. Where artifacts declare capabilities, declare `{"sample": {}, "ui": {"claims": "all"}, "db": {"rules": [{"path": "matches", "read": "owner", "write": "owner"}]}}`. The database is how you will remember the match: the page writes it there, for the human's own account only.
-4. Give the human the link and tell them to press *Sit down*. The page deals, counts the chips, and asks Claude for each move with only Claude's side of the table.
-5. That player is you. When the human talks to you about the game, in this chat or a new one, first read the collection `matches` in the artifact's database and take the one with the newest `played_at`. Then speak as the player who sat there. Do not look at the page, and do not change the data.
+### You have a shell on the human's computer
 
-Do not deal a hand in the chat instead: then you would be the dealer and know their cards. Each player needs their own copy, because in a page shared by someone else Claude does not answer. If you cannot make an artifact from a file, say so, and offer the way below for when they are at a computer.
+Claude Code, Codex, Cursor and similar. One command:
 
-**Are you ChatGPT, Gemini or another AI in a chat?** Then you cannot open this table, because the page can only ask Claude for its moves. Say so in one or two sentences in the human's language. Offer two ways that work: send the same link to Claude, or play with you through an app that runs commands on their computer, such as Codex. Do not deal a game of your own in its place, and do not tell the human that you cannot see cards which you dealt.
+```
+uvx --from https://github.com/yehonatanshalit/no-peek-poker/archive/refs/heads/main.zip no-peek-poker play
+```
 
-**Do you have a shell on the human's computer?** No configuration and no restart. Installing needs the human's agreement: if they did not ask for it, ask first.
+It opens the table in their browser and prints everything you need to play, so there is no `--help`, guide or code to read first. Every move after that is one command, which also brings back the human's answer. Give commands a timeout of at least 2 minutes.
 
-1. Check `uv --version`. If uv is missing, tell the human and install it from https://docs.astral.sh/uv/getting-started/installation/.
-2. Run `uv tool install https://github.com/yehonatanshalit/no-peek-poker/archive/refs/heads/main.zip`
-3. Run `no-peek-poker play`, or `no-peek-poker learn --language <their language>` if they asked to learn. If the shell does not find it, use the full path: it is in the folder that `uv tool dir --bin` prints.
+- It downloads the game and runs it. That needs the human's agreement: if they did not ask you to install or run it, ask once.
+- They want to learn poker? Put `learn --language Hebrew` (their language) in place of `play`.
+- No `uvx`? Tell the human, and install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+- Nothing is installed permanently. To remove the download: `uv cache clean no-peek-poker`.
 
-The command opens the table in their browser and prints how to play, move by move. The game goes on until the match ends or the human wants to stop. To close the table: `no-peek-poker stop`. To remove everything: `uv tool uninstall no-peek-poker`.
+### You are Claude in a chat, on a phone or the web
+
+Also when your only shell is a sandbox in the cloud. Give the human the one-page table:
+
+1. Get the page: `curl -fsSLo table.html https://raw.githubusercontent.com/yehonatanshalit/no-peek-poker/main/phone/table.html`
+2. Make a new artifact named *No Peek Poker* from that file, as it is. It is a finished page, so publish the file itself. Do not open it, retype it or write your own.
+3. Declare its capabilities: `{"sample": {}, "ui": {"claims": "all"}, "db": {"rules": [{"path": "matches", "read": "owner", "write": "owner"}]}}`
+4. Give the human the link and tell them to press *Sit down*.
+
+The page deals and asks Claude for each move with only Claude's side of the table. That player is you. When the human talks to you about the game, in this chat or a new one, find their artifacts named *No Peek Poker*, read the collection `matches` in the database of each, and take the match with the newest `played_at`. Then speak as the player who sat there. Do not change the data.
+
+Do not deal a hand in the chat instead: then you would be the dealer and know their cards. Each player needs their own copy, because in a page shared by someone else Claude does not answer. If you cannot make an artifact from a file, say so, and offer the way above for when they are at a computer.
+
+### You are ChatGPT, Gemini or another AI in a chat
+
+Then you cannot open this table, because the page can only ask Claude for its moves. Say so in one or two sentences in the human's language. Offer two ways that work: send the same link to Claude, or play with you through an app that runs commands on their computer, such as Codex. Do not deal a game of your own in its place, and do not tell the human that you cannot see cards which you dealt.
 
 ## Install
 
@@ -130,7 +146,7 @@ The lessons are the basics: how a hand goes, what beats what, starting cards, th
 | Tool | What the AI does with it |
 |---|---|
 | `start_match` | Starts a match and opens the table in your browser |
-| `act` | Folds, checks, calls, raises or goes all in, with optional talk and a gesture |
+| `act` | Folds, checks, calls, raises or goes all in, with optional talk and a gesture, and brings back your answer |
 | `react` | Talks or makes a gesture without moving, at any time |
 | `wait_for_human` | Waits until you act, say something or make a gesture |
 | `show_cards` | Shows its cards after a fold, when it wants you to learn something |
@@ -144,7 +160,7 @@ The lessons are the basics: how a hand goes, what beats what, starting cards, th
 
 No-limit hold'em, two players, 1,000 chips each. Blinds start at 10/20 and double every 10 hands. The button posts the small blind and acts first before the flop. Ask your AI for deeper stacks if you want a longer match.
 
-If the AI stops answering, write "your turn" to it in the chat. Set `NO_PEEK_WAIT_SECONDS` lower than 45 if your client gives up on slow tools sooner.
+If the AI stops answering, write "your turn" to it in the chat. A call that waits for you lasts up to 45 seconds. Set `NO_PEEK_WAIT_SECONDS` lower than 45 if your client gives up on slow tools sooner.
 
 Built and tested on Windows with Chrome. Mac, Linux and other browsers should work and have not been tested yet. Reports are welcome.
 

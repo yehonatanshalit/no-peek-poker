@@ -11,6 +11,7 @@ import hmac
 import json
 import os
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,22 +25,24 @@ from pathlib import Path
 START_SECONDS = 90  # the first start on a slow computer
 IDLE_SECONDS = 3 * 3600  # a forgotten table closes itself
 GUIDE = """\
-You play from the shell. The human plays in the browser window that opened. Commands:
+This is everything you need. No --help, no source code. The human plays in the browser window that opened; you play from the shell.
+Every command starts with: {me}
+Each one waits for the human by itself, up to 100 seconds, and returns when it is your turn. Give it a timeout of 2 minutes or more.
 
-  no-peek-poker act fold|check|call|all_in          make a move, then wait for the human's answer
-  no-peek-poker act raise --to 60 --say "..." --emote smug      --say and --emote are optional
-  no-peek-poker wait                                wait for the human; repeat it while it says still_waiting
-  no-peek-poker react --emote laugh --say "..."     talk or gesture without moving, then wait
-  no-peek-poker show                                show your cards after a fold
-  no-peek-poker look | study                        look at the table | timing and shown hands of both players
-  no-peek-poker review, then notes --file x.json    coaching, only after the human opened all cards
-  no-peek-poker learn --language Hebrew             lessons for someone who asked to learn
-  no-peek-poker words 1 --file x.json               a translated lesson, as a JSON list of lines (UTF-8)
-  no-peek-poker play | open | stop                  new match | open the window again | close the table
+  act fold|check|call|all_in               make a move and get the human's answer
+  act raise --to 60 --say "..." --emote smug      --say and --emote are optional, also for wait, react and show
+  wait                                     after a hand ends, and whenever you get still_waiting
+  react --emote laugh --say "..."          talk or gesture without moving
+  show                                     show your cards after a fold
+  look | study                             the table now | timing and shown hands of both players
+  review, then notes --file x.json         coaching, only after the human opened all cards
+  learn --language Hebrew                  lessons, for someone who asked to learn
+  words 1 --file x.json                    a translated lesson, as a JSON list of lines (UTF-8)
+  play | open | stop                       new match | open the window again | close the table
 
 Keep going by yourself, move after move, until the match ends or the human wants to stop. Do not ask in chat between moves.
-If the tools are named in what follows, they are these commands: act, wait_for_human = wait, show_cards = show, teach = learn,
-lesson_words = words, look_at_table = look, study_opponent = study, review_match = review, coach_notes = notes.
+Below, tool names mean these commands: wait_for_human = wait, show_cards = show, teach = learn, lesson_words = words,
+study_opponent = study, review_match = review, coach_notes = notes.
 Gestures: {emotes}
 
 {rules}"""
@@ -207,15 +210,30 @@ def _load(path: str):
         sys.exit(f"error: {path}: {error}")
 
 
+def _me() -> str:
+    """How the AI's shell can run this program again. After uvx it is not on the PATH, so the full path is needed."""
+    found = shutil.which("no-peek-poker")
+    if found and not Path(found).is_relative_to(sys.prefix):
+        return "no-peek-poker"
+    own = Path(sys.executable).with_name("no-peek-poker.exe" if os.name == "nt" else "no-peek-poker")
+    path = own.as_posix() if own.exists() else f"{Path(sys.executable).as_posix()} -m no_peek_poker"
+    return path if " " not in str(own) else f'"{own.as_posix()}"   (in PowerShell: & "{own.as_posix()}")'
+
+
+def _wait(rounds: int = 2):
+    """Long enough to save the AI a few empty answers, short enough for the usual 2 minute limit of a shell tool."""
+    for _ in range(rounds):
+        view = _call("wait_for_human")
+        if not (isinstance(view, dict) and view.get("still_waiting")):
+            break
+    return view
+
+
 def _guide() -> str:
     from .server import INSTRUCTIONS
     from .table import EMOTES
 
-    return GUIDE.format(emotes=", ".join(EMOTES), rules=INSTRUCTIONS)
-
-
-def _my_turn(view) -> bool:
-    return isinstance(view, dict) and (view.get("to_act") == "ai" or view.get("hand_over") or "translate" in view)
+    return GUIDE.format(me=_me(), emotes=", ".join(EMOTES), rules=INSTRUCTIONS)
 
 
 def run(argv: list[str]) -> None:
@@ -231,6 +249,8 @@ def run(argv: list[str]) -> None:
         if tool == "start_match":
             view = _open(tool, {"stack": given.stack, "small_blind": given.small_blind})
             print(_guide(), end="\n\n")
+            if view["to_act"] == "human" and "link" not in view["table"]:  # a link has to reach the human first
+                view = {"table": view["table"], **_wait(1)}
         elif tool == "teach":
             view = _open(tool, {"lesson": given.lesson, "language": given.language})
             print(_guide(), end="\n\n")
@@ -242,8 +262,8 @@ def run(argv: list[str]) -> None:
             view = _call(tool, _load(given.file))
         else:
             view = _call(tool, talk)
-        if tool in ("act", "react") and not _my_turn(view):
-            view = _call("wait_for_human")
+        if isinstance(view, dict) and view.get("still_waiting"):
+            view = _wait(1)
     except NoTable:
         sys.exit("error: No table is open. Start one with: no-peek-poker play")
     print(view if isinstance(view, str) else json.dumps(view, ensure_ascii=False))

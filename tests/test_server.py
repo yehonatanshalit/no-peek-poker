@@ -1,4 +1,5 @@
 import json
+import random
 import sys
 import threading
 import time
@@ -180,10 +181,10 @@ def test_a_real_mcp_client_can_play_a_whole_hand():
             headers = (await anyio.to_thread.run_sync(ask, fake, link.split(str(port), 1)[1]))[2]
             cookie = headers["Set-Cookie"].split(";")[0]
             for _ in range(40):
-                if view["hand_over"]:
+                if view.get("hand_over"):
                     break
                 assert "opponent_cards" not in view
-                if view["to_act"] == "ai":
+                if view.get("to_act") == "ai":
                     move = "check" if "check" in view["your_moves"] else "call"
                     view = read(await session.call_tool("act", {"action": move, "say": "hi"}))
                 else:
@@ -196,3 +197,29 @@ def test_a_real_mcp_client_can_play_a_whole_hand():
             assert (await session.call_tool("act", {"action": "check"})).isError
 
     anyio.run(play)
+
+
+def test_the_short_view_keeps_every_fact():
+    from no_peek_poker.server import _slim
+
+    rng, longer, shorter = random.Random(5), 0, 0
+    table = Table()
+    table.start(1000, 10)
+    for _ in range(300):
+        match = table.match
+        if match.match_over:
+            table.start(1000, 10)
+        elif match.hand_over:
+            table.deal()
+        else:
+            full = table.ai_view()
+            view = _slim(full)
+            longer, shorter = longer + len(json.dumps(full)), shorter + len(json.dumps(view))
+            assert all(view[k] == full[k] for k in ("your_cards", "board", "pot", "bets", "stacks", "to_act", "street", "button", "blinds"))
+            moves = [m for street in view["log"].values() for m in street.split(", ")] if view["log"] else []
+            told = [f"{e['player']} {e['action']}" for e in full["log"] if "player" in e]
+            assert [" ".join(m.split(" ")[:2]) for m in moves] == told
+            legal = match.legal()
+            kind = rng.choice([k for k in legal if k != "fold"])
+            table.act(match.to_act, "raise" if kind == "raise_to" else kind, legal["raise_to"]["min"] if kind == "raise_to" else 0)
+    assert shorter < longer * 0.75

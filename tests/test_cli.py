@@ -33,8 +33,9 @@ def test_an_ai_with_a_shell_can_play_without_mcp(shell):
     view = run("play")
     assert view["hand"] == 1 and "opponent_cards" not in view
     first = ("act", "call") if view["to_act"] == "ai" else ("react",)
-    view = run(*first, "--say", "שלום, בהצלחה", "--emote", "wave")
-    assert view["to_act"] == "human" and view["still_waiting"]
+    quiet = run(*first, "--say", "שלום, בהצלחה", "--emote", "wave")
+    assert quiet["still_waiting"] and len(str(quiet)) < 200  # nothing happened, so little to read
+    assert run("look")["to_act"] == "human"
     assert "not your turn" in run("act", "call", ok=False)
     assert run("look_at_table")["your_cards"] == view["your_cards"]
     assert run("play", "--stack", "500")["stacks"]["ai"] <= 500  # the same table, a new match
@@ -55,4 +56,4 @@ def test_lessons_from_the_shell(shell, tmp_path):
 def test_the_guide_names_every_gesture_and_the_rules():
     env = {**os.environ, "PYTHONPATH": "src"}
     text = subprocess.run([sys.executable, "-m", "no_peek_poker", "guide"], env=env, capture_output=True, timeout=30).stdout.decode()
-    assert all(e in text for e in EMOTES) and "Never try to learn the human's cards" in text
+    assert all(e in text for e in EMOTES) and "Every command starts with: " in text and "Never try to learn the human's cards" in text
